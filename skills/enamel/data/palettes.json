@@ -1,0 +1,273 @@
+{
+  "version": "1.0.0",
+  "description": "Enamel tested physical pigment palettes — Showcase (web) and Utility (app) tokens.",
+  "palettes": {
+    "sunlit": {
+      "name": "Sunlit",
+      "mood": "Editorial, joyful, paper-and-sunlight",
+      "bestFor": "Consumer tools, document apps, creative products, landing pages",
+      "showcase": {
+        "scheme": "light",
+        "ground": "#FBF6EC",
+        "paper": "#FFFDF8",
+        "hero": "#F8DF83",
+        "ink": "#1E1A17",
+        "muted": "#5A5046",
+        "anchor": "#1E4282",
+        "onAnchor": "#FBF6EC",
+        "pigments": {
+          "sun": "#F8DF83",
+          "marigold": "#F6CF57",
+          "sky": "#9ACBE6",
+          "coral": "#EB7F64",
+          "rose": "#EBA69B",
+          "sage": "#AFCE98",
+          "peach": "#F5BFA0",
+          "lilac": "#DFC3DA"
+        }
+      },
+      "utility": {
+        "light": {
+          "canvas": "#F7F6F2",
+          "surface": "#FFFFFF",
+          "ink": "#172030",
+          "muted": "#5B6472",
+          "hairline": "#E6E4DC",
+          "primary": "#1B3B73",
+          "onPrimary": "#FFFFFF",
+          "primarySoft": "#ECF1FA",
+          "accent": "#E59A1A",
+          "onAccent": "#172030",
+          "error": "#BA1A1A",
+          "onError": "#FFFFFF"
+        },
+        "dark": {
+          "canvas": "#12151C",
+          "surface": "#1B202B",
+          "ink": "#F3F4F6",
+          "muted": "#9CA3AF",
+          "hairline": "#2B3242",
+          "primary": "#3B66B8",
+          "onPrimary": "#FFFFFF",
+          "primarySoft": "#222F49",
+          "accent": "#F5AD32",
+          "onAccent": "#12151C",
+          "error": "#FFB4AB",
+          "onError": "#690005"
+        }
+      }
+    },
+    "ceramic": {
+      "name": "Ceramic",
+      "mood": "Warm kiln clay, terracotta, chalk, studio calm",
+      "bestFor": "Architecture, design studios, hardware, portfolios",
+      "showcase": {
+        "scheme": "light",
+        "ground": "#F6F2EB",
+        "paper": "#FFFDF9",
+        "hero": "#EAD8C3",
+        "ink": "#231E1A",
+        "muted": "#5E534A",
+        "anchor": "#8C3F25",
+        "onAnchor": "#FFFDF9",
+        "pigments": {
+          "clay": "#EAD8C3",
+          "terracotta": "#E09A7E",
+          "olive": "#BCC49E",
+          "slate": "#B4C4D1",
+          "sand": "#E6D2A8",
+          "blush": "#E4BBB3"
+        }
+      },
+      "utility": {
+        "light": {
+          "canvas": "#F6F3EE",
+          "surface": "#FFFFFF",
+          "ink": "#231E1A",
+          "muted": "#5E534A",
+          "hairline": "#E5DDD2",
+          "primary": "#8C3F25",
+          "onPrimary": "#FFFFFF",
+          "primarySoft": "#F6EAE4",
+          "accent": "#C99A3B",
+          "onAccent": "#231E1A",
+          "error": "#B3261E",
+          "onError": "#FFFFFF"
+        },
+        "dark": {
+          "canvas": "#171513",
+          "surface": "#211E1B",
+          "ink": "#F2EDE7",
+          "muted": "#A69C92",
+          "hairline": "#332E29",
+          "primary": "#D47A59",
+          "onPrimary": "#171513",
+          "primarySoft": "#33231D",
+          "accent": "#D9B468",
+          "onAccent": "#171513",
+          "error": "#F2B8B5",
+          "onError": "#601410"
+        }
+      }
+    },
+    "botanical": {
+      "name": "Botanical",
+      "mood": "Linen, garden moss, butter yellow, pressed pigment",
+      "bestFor": "Education, publishing, food, wellness, reading apps",
+      "showcase": {
+        "scheme": "light",
+        "ground": "#F7F5EE",
+        "paper": "#FFFEFA",
+        "hero": "#D7E2BF",
+        "ink": "#1E241C",
+        "muted": "#505A4D",
+        "anchor": "#26533A",
+        "onAnchor": "#FFFEFA",
+        "pigments": {
+          "moss": "#D7E2BF",
+          "butter": "#F3DF93",
+          "sage": "#B7CFAF",
+          "plum": "#D4B8CC",
+          "apricot": "#F0C29F",
+          "mist": "#BFD7D4"
+        }
+      },
+      "utility": {
+        "light": {
+          "canvas": "#F5F5F0",
+          "surface": "#FFFFFF",
+          "ink": "#1C241D",
+          "muted": "#525E53",
+          "hairline": "#E1E4DB",
+          "primary": "#26533A",
+          "onPrimary": "#FFFFFF",
+          "primarySoft": "#E8F2EC",
+          "accent": "#D49B2A",
+          "onAccent": "#1C241D",
+          "error": "#B82424",
+          "onError": "#FFFFFF"
+        },
+        "dark": {
+          "canvas": "#131714",
+          "surface": "#1C221D",
+          "ink": "#EFF2EC",
+          "muted": "#9BA69B",
+          "hairline": "#2C352E",
+          "primary": "#6EB38A",
+          "onPrimary": "#131714",
+          "primarySoft": "#1E3326",
+          "accent": "#E3B24C",
+          "onAccent": "#131714",
+          "error": "#FFB4AB",
+          "onError": "#690005"
+        }
+      }
+    },
+    "maritime": {
+      "name": "Maritime",
+      "mood": "Salt paper, harbor blue, signal vermilion, crisp instrument",
+      "bestFor": "Developer tools, utilities, finance, technical products",
+      "showcase": {
+        "scheme": "light",
+        "ground": "#F6F6F2",
+        "paper": "#FFFFFF",
+        "hero": "#B8D4E6",
+        "ink": "#142030",
+        "muted": "#4C5A6B",
+        "anchor": "#183B6B",
+        "onAnchor": "#FFFFFF",
+        "pigments": {
+          "harbor": "#B8D4E6",
+          "sand": "#EDE0C4",
+          "signal": "#EE9B82",
+          "seafoam": "#B5D6CB",
+          "fog": "#D6DDE6",
+          "ochre": "#EED284"
+        }
+      },
+      "utility": {
+        "light": {
+          "canvas": "#F4F5F7",
+          "surface": "#FFFFFF",
+          "ink": "#142030",
+          "muted": "#4F5D6E",
+          "hairline": "#DFE3E8",
+          "primary": "#183B6B",
+          "onPrimary": "#FFFFFF",
+          "primarySoft": "#EAF0F8",
+          "accent": "#DF8E38",
+          "onAccent": "#142030",
+          "error": "#BA1A1A",
+          "onError": "#FFFFFF"
+        },
+        "dark": {
+          "canvas": "#11161D",
+          "surface": "#1A212B",
+          "ink": "#EFF3F8",
+          "muted": "#96A2B2",
+          "hairline": "#2A3442",
+          "primary": "#699CE0",
+          "onPrimary": "#11161D",
+          "primarySoft": "#1E2D42",
+          "accent": "#E89B5A",
+          "onAccent": "#11161D",
+          "error": "#FFB4AB",
+          "onError": "#690005"
+        }
+      }
+    },
+    "night-paper": {
+      "name": "Night Paper",
+      "mood": "Warm soot, bone ink, brass ochre — calm dark with zero neon",
+      "bestFor": "Dark-first workspaces, audio/video tools, developer docs",
+      "showcase": {
+        "scheme": "dark",
+        "ground": "#161514",
+        "paper": "#1F1D1B",
+        "hero": "#24211E",
+        "ink": "#EDEBE6",
+        "muted": "#A8A298",
+        "anchor": "#D9A441",
+        "onAnchor": "#161514",
+        "pigments": {
+          "ochre": "#D9A441",
+          "clay": "#D4886E",
+          "sage": "#9AB591",
+          "slate": "#8CA9C4",
+          "sand": "#D4C096",
+          "plum": "#BE9FB6"
+        }
+      },
+      "utility": {
+        "light": {
+          "canvas": "#F7F5F0",
+          "surface": "#FFFFFF",
+          "ink": "#1C1A18",
+          "muted": "#5E5850",
+          "hairline": "#E5E0D6",
+          "primary": "#3B342C",
+          "onPrimary": "#FFFFFF",
+          "primarySoft": "#EFECE6",
+          "accent": "#D9A441",
+          "onAccent": "#1C1A18",
+          "error": "#B3261E",
+          "onError": "#FFFFFF"
+        },
+        "dark": {
+          "canvas": "#161514",
+          "surface": "#1F1D1B",
+          "ink": "#EDEBE6",
+          "muted": "#A59F95",
+          "hairline": "#2F2D2A",
+          "primary": "#D9A441",
+          "onPrimary": "#161514",
+          "primarySoft": "#302819",
+          "accent": "#D4886E",
+          "onAccent": "#161514",
+          "error": "#F2B8B5",
+          "onError": "#601410"
+        }
+      }
+    }
+  }
+}

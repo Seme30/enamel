@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enamel — Human-First Design System &amp; Agent Skill</title>
+<style>
+  :root {
+    --ground: #FBF6EC;
+    --paper: #FFFDF8;
+    --hero: #F8DF83;
+    --ink: #1E1A17;
+    --muted: #5A5046;
+    --anchor: #1E4282;
+    --on-anchor: #FBF6EC;
+    --p1: #9ACBE6;
+    --p2: #EBA69B;
+    --p3: #AFCE98;
+    --p4: #F6CF57;
+    --p5: #DFC3DA;
+    --pearl: #FFFDF7;
+    --dentin: #F3E5CA;
+    --gingiva: #E89687;
+    --app-canvas: #F7F6F2;
+    --app-surface: #FFFFFF;
+    --app-ink: #172030;
+    --app-muted: #5B6472;
+    --app-hairline: #E6E4DC;
+    --app-primary: #1B3B73;
+    --app-on-primary: #FFFFFF;
+    --app-accent: #E59A1A;
+    --sans: 'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.38s var(--ease), color 0.38s var(--ease);
+  }
+
+  /* ── Full-Bleed Anatomical Poster Top Canvas ───────────────────────────── */
+  .poster-top {
+    position: relative;
+    width: 100%;
+    background: var(--hero);
+    transition: background 0.38s var(--ease);
+    overflow: hidden;
+  }
+
+  /* Subtle Matisse-inspired human posture contour floating in open air */
+  .body-contour {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .body-contour--left {
+    width: clamp(320px, 38vw, 560px);
+    left: -8vw;
+    top: 10%;
+    opacity: 0.42;
+    animation: breatheSlow 12s ease-in-out infinite;
+  }
+
+  .body-contour--right {
+    width: clamp(280px, 34vw, 520px);
+    right: -6vw;
+    bottom: 6%;
+    opacity: 0.34;
+    animation: breatheSlow 14s ease-in-out infinite reverse;
+  }
+
+  @keyframes breatheSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1.2deg); }
+  }
+
+  @keyframes floatCrown {
+    0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+    50% { transform: translateY(-9px) rotate(1deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .body-contour, .crown-sculpture, .hand-cutout { animation: none !important; }
+  }
+
+  /* ── Header ────────────────────────────────────────────────────────────── */
+  .header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    padding: clamp(18px, 2.2vw, 30px) 4.5vw 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: block;
+  }
+
+  .palette-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pal-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
+  }
+
+  .pal-btn:hover { transform: translateY(-2px); }
+  .pal-btn.active {
+    background: var(--anchor);
+    color: var(--on-anchor);
+  }
+
+  /* ── Hero: Typography + Living Enamel Crown & Human Hand Sculpture ─────── */
+  .hero {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: clamp(600px, 76vh, 840px);
+    padding: clamp(24px, 4vh, 56px) 4.5vw clamp(44px, 6vh, 76px);
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    align-items: center;
+    gap: 3.5vw;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 6.9vw, 112px);
+    font-weight: 800;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--anchor);
+  }
+
+  .whisper {
+    font-size: clamp(18px, 1.45vw, 24px);
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .install-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .install-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 11px 13px 11px 22px;
+    box-shadow: 0 14px 32px rgba(30, 26, 23, 0.1);
+  }
+
+  .install-box code {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .copy-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--anchor);
+    color: var(--on-anchor);
+    cursor: pointer;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .copy-btn:hover { transform: scale(1.04); }
+
+  .subskill-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sub-pill {
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(30, 26, 23, 0.08);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .sub-pill.active {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  /* ── Anatomical Sculpture Stage ────────────────────────────────────────── */
+  .anatomy-stage {
+    position: relative;
+    width: 100%;
+    min-height: clamp(420px, 52vh, 560px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .crown-sculpture {
+    position: relative;
+    z-index: 4;
+    width: clamp(270px, 28vw, 400px);
+    animation: floatCrown 9s ease-in-out infinite;
+    filter: drop-shadow(0 28px 46px rgba(30, 26, 23, 0.14));
+  }
+
+  .hand-cutout {
+    position: absolute;
+    z-index: 2;
+    left: 2%;
+    bottom: 2%;
+    width: clamp(180px, 19vw, 270px);
+    animation: breatheSlow 10s ease-in-out infinite;
+  }
+
+  .figure-cutout {
+    position: absolute;
+    z-index: 2;
+    right: 2%;
+    top: 2%;
+    width: clamp(150px, 16vw, 230px);
+    animation: breatheSlow 11s ease-in-out infinite reverse;
+  }
+
+  .callout-pill {
+    position: absolute;
+    z-index: 6;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1E1A17;
+    box-shadow: 0 12px 26px rgba(30, 26, 23, 0.12);
+    white-space: nowrap;
+  }
+
+  .callout-pill--outer {
+    top: 10%;
+    left: 6%;
+    background: var(--paper);
+    color: var(--ink);
+    transform: rotate(-4deg);
+  }
+
+  .callout-pill--core {
+    bottom: 10%;
+    right: 4%;
+    background: var(--p1);
+    transform: rotate(3.5deg);
+  }
+
+  /* ── Scalloped Dental Wave Divider ─────────────────────────────────────── */
+  .wave {
+    position: relative;
+    z-index: 4;
+    display: block;
+    width: 100%;
+    height: 6vw;
+    max-height: 92px;
+  }
+
+  /* ── Band Architecture ─────────────────────────────────────────────────── */
+  .band {
+    width: 100%;
+    padding: clamp(48px, 7.5vh, 96px) 4.5vw;
+  }
+
+  .band--paper { background: var(--paper); }
+  .band--ground { background: var(--ground); }
+
+  .band-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(28px, 4.5vh, 48px);
+  }
+
+  .band-head h2 {
+    font-size: clamp(36px, 4.5vw, 66px);
+    font-weight: 800;
+    letter-spacing: -0.038em;
+    line-height: 0.98;
+  }
+
+  .band-head span {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(18px, 1.45vw, 23px);
+    color: var(--muted);
+  }
+
+  /* ── Anatomy of Enamel: Outer Surface vs. Inner Core ───────────────────── */
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 3.5vw;
+    align-items: center;
+  }
+
+  .cross-section-card {
+    background: var(--ground);
+    border-radius: 44px;
+    padding: clamp(24px, 3vw, 42px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .cross-section-svg {
+    width: 100%;
+    max-width: 390px;
+    display: block;
+  }
+
+  .layer-legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+
+  .mode-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .specimen-vessel {
+    border-radius: 36px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 300px;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .specimen-vessel:hover { transform: translateY(-5px); }
+
+  .specimen-web {
+    background: var(--p2);
+    color: #1E1A17;
+  }
+
+  .specimen-app {
+    background: var(--app-canvas);
+    color: var(--app-ink);
+    border: 1px solid var(--app-hairline);
+  }
+
+  .specimen-label {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.72;
+  }
+
+  .specimen-title {
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+
+  .pigment-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pigment-tooth {
+    flex: 1;
+    height: 44px;
+    border-radius: 22px 22px 12px 12px;
+  }
+
+  .app-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-row {
+    background: var(--app-surface);
+    border: 1px solid var(--app-hairline);
+    border-radius: 13px;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .app-tag {
+    background: var(--app-accent);
+    color: #172030;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .app-dock {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .app-scan-btn {
+    background: var(--app-primary);
+    color: var(--app-on-primary);
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  /* ── Smile Row: Five Curved Enamel Crowns (The 5 Rules) ────────────────── */
+  .smile-row {
+    display: flex;
+    gap: 1.3vw;
+    align-items: flex-end;
+  }
+
+  .crown-arch {
+    flex: 1;
+    min-height: 255px;
+    border-radius: 140px 140px 44px 44px;
+    padding: 38px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    color: #1E1A17;
+    transition: flex 0.52s var(--ease), transform 0.42s var(--ease);
+  }
+
+  /* Gentle smile curvature across the 5 crowns */
+  .crown-arch--1 { background: var(--p1); transform: translateY(-14px); }
+  .crown-arch--2 { background: var(--p2); transform: translateY(-4px); }
+  .crown-arch--3 { background: var(--p3); transform: translateY(6px); }
+  .crown-arch--4 { background: var(--p4); transform: translateY(-4px); }
+  .crown-arch--5 { background: var(--p5); transform: translateY(-14px); }
+
+  .crown-arch:hover {
+    flex: 1.5;
+    transform: translateY(-18px);
+  }
+
+  .crown-glyph {
+    width: 44px;
+    height: 44px;
+    display: block;
+  }
+
+  .crown-arch h3 {
+    font-size: clamp(18px, 1.55vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .crown-arch small {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.78;
+  }
+
+  /* ── Interactive Brief Interpreter Demo ────────────────────────────────── */
+  .interpret-strip {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .prompt-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .prompt-choice {
+    text-align: left;
+    border: 1px solid rgba(128, 120, 110, 0.24);
+    border-radius: 22px;
+    padding: 16px 20px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
+  }
+
+  .prompt-choice:hover { transform: translateX(4px); }
+  .prompt-choice.active {
+    background: var(--anchor);
+    color: var(--on-anchor);
+    border-color: transparent;
+  }
+
+  .brief-card {
+    background: var(--paper);
+    border: 1px solid rgba(128, 120, 110, 0.22);
+    border-radius: 30px;
+    padding: 26px 28px;
+    display: grid;
+    gap: 14px;
+    align-content: center;
+  }
+
+  .brief-row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    font-size: 14.5px;
+  }
+
+  .brief-key {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .brief-val { font-weight: 600; }
+
+  /* ── Token Compiler & Audit Workbench ──────────────────────────────────── */
+  .workbench {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid rgba(128, 120, 110, 0.22);
+    border-radius: 30px;
+    padding: 24px;
+  }
+
+  .tab-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .tab-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(128, 120, 110, 0.14);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .tab-btn.active {
+    background: var(--anchor);
+    color: var(--on-anchor);
+  }
+
+  pre.code-view {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.62;
+    background: #1A1816;
+    color: #EDEBE6;
+    padding: 20px;
+    border-radius: 20px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .audit-line { color: #E89B5A; }
+  .audit-ok { color: #9AB591; }
+
+  .footer {
+    width: 100%;
+    padding: 36px 4.5vw 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 960px) {
+    .hero, .anatomy-grid, .interpret-strip, .workbench, .mode-pair {
+      grid-template-columns: 1fr;
+    }
+    .anatomy-stage { min-height: 360px; }
+    .hand-cutout, .figure-cutout { opacity: 0.55; }
+    .smile-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .crown-arch {
+      border-radius: 36px;
+      min-height: 175px;
+      padding: 22px 16px;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="poster-top">
+    <!-- Matisse-inspired human posture & hip/shoulder silhouette contours -->
+    <svg class="body-contour body-contour--left" viewBox="0 0 420 520" fill="none" aria-hidden="true">
+      <path d="M188 32C224 26 254 58 248 96C242 132 214 146 218 178C224 226 312 246 336 314C360 382 312 468 232 492C146 518 68 462 52 384C36 306 106 252 134 196C156 152 132 108 144 68C152 44 168 35 188 32Z" fill="#FFF8E6"/>
+    </svg>
+    <svg class="body-contour body-contour--right" viewBox="0 0 420 460" fill="none" aria-hidden="true">
+      <path d="M94 94C138 36 226 18 292 54C358 90 398 174 374 252C350 330 282 372 222 414C162 456 76 436 46 364C16 292 50 152 94 94Z" fill="#EBA69B"/>
+    </svg>
+
+    <header class="header">
+      <a href="#" class="brand">
+        <!-- Minimal sculpted enamel crown brand mark -->
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M13 7C8 7 5 11.5 5 17.5C5 25 8.5 34 13.5 34C16.2 34 17.6 28.5 20 28.5C22.4 28.5 23.8 34 26.5 34C31.5 34 35 25 35 17.5C35 11.5 32 7 27 7C24 7 22 8.8 20 8.8C18 8.8 16 7 13 7Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.4"/>
+          <path d="M12.5 13.5C11 15.5 10.5 18.5 11.2 21.5" stroke="var(--anchor)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>Enamel</span>
+      </a>
+      <nav class="palette-bar" aria-label="Palette switcher">
+        <button type="button" class="pal-btn active" data-pal="sunlit">Sunlit</button>
+        <button type="button" class="pal-btn" data-pal="ceramic">Ceramic</button>
+        <button type="button" class="pal-btn" data-pal="botanical">Botanical</button>
+        <button type="button" class="pal-btn" data-pal="maritime">Maritime</button>
+        <button type="button" class="pal-btn" data-pal="night-paper">Night Paper</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>The outer<br>layer of <em>craft.</em></h1>
+        <p class="whisper">Matte pigment · Human forms · Quiet apps.</p>
+
+        <div class="install-row">
+          <div class="install-box">
+            <code id="install-cmd">npx skills add arkias/enamel</code>
+            <button type="button" class="copy-btn" id="copy-install">Copy</button>
+          </div>
+        </div>
+
+        <div class="subskill-pills" role="group" aria-label="Skill target">
+          <button type="button" class="sub-pill active" data-cmd="npx skills add arkias/enamel">enamel</button>
+          <button type="button" class="sub-pill" data-cmd="npx skills add arkias/enamel --skill enamel-web">enamel-web</button>
+          <button type="button" class="sub-pill" data-cmd="npx skills add arkias/enamel --skill enamel-app">enamel-app</button>
+          <button type="button" class="sub-pill" data-cmd="npx skills add arkias/enamel --skill enamel-copy">enamel-copy</button>
+        </div>
+      </div>
+
+      <div class="anatomy-stage">
+        <div class="callout-pill callout-pill--outer">Enamel · Smooth outer shell</div>
+
+        <!-- Abstract organic human hand cradling the crown -->
+        <svg class="hand-cutout" viewBox="0 0 260 220" fill="none" aria-hidden="true">
+          <path d="M26 176C48 130 92 108 142 114C178 118 214 134 242 122C252 118 256 132 246 144C224 170 184 196 128 202C76 208 38 198 20 186C16 183 22 180 26 176Z" fill="var(--p2)"/>
+          <path d="M56 122C66 84 82 54 96 52C110 50 112 78 106 110" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M98 112C108 72 126 42 140 44C154 46 152 80 144 112" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M142 114C154 80 174 58 186 64C198 70 188 102 178 122" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Minimal standing human torso & shoulder curve in living cobalt -->
+        <svg class="figure-cutout" viewBox="0 0 210 240" fill="none" aria-hidden="true">
+          <circle cx="118" cy="42" r="24" fill="var(--anchor)"/>
+          <path d="M68 104C78 76 112 68 142 78C172 88 186 122 178 164C170 206 144 226 106 224C68 222 50 184 56 142C59 124 62 116 68 104Z" fill="var(--p3)"/>
+          <path d="M44 148C58 116 86 96 118 96" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Sculpted Porcelain Tooth Enamel Crown (hero centerpiece) -->
+        <svg class="crown-sculpture" viewBox="0 0 360 400" fill="none" role="img" aria-label="Sculpted tooth enamel crown diagram">
+          <!-- Soft living gingiva cushion beneath -->
+          <path d="M44 268C96 226 142 254 180 254C218 254 264 226 316 268C326 276 322 316 296 328C248 350 112 350 64 328C38 316 34 276 44 268Z" fill="var(--gingiva)"/>
+          <!-- Outer luminous Enamel Crown -->
+          <path d="M114 34C62 34 34 80 38 148C42 222 76 334 126 352C154 362 162 288 180 288C198 288 206 362 234 352C284 334 318 222 322 148C326 80 298 34 246 34C216 34 198 54 180 54C162 54 144 34 114 34Z" fill="var(--pearl)" stroke="var(--ink)" stroke-width="5"/>
+          <!-- Inner Dentin warm core -->
+          <path d="M124 88C92 88 76 118 78 162C80 212 104 282 132 292C150 298 160 250 180 250C200 250 210 298 228 292C256 282 280 212 282 162C284 118 268 88 236 88C214 88 198 104 180 104C162 104 146 88 124 88Z" fill="var(--dentin)"/>
+          <!-- Living heart / pulp pulse in single solid cobalt -->
+          <path d="M148 150C148 130 166 122 180 134C194 122 212 130 212 150C212 184 196 222 180 222C164 222 148 184 148 150Z" fill="var(--anchor)"/>
+          <!-- Crisp daylight enamel glint curve -->
+          <path d="M86 84C72 106 66 138 70 174" stroke="var(--anchor)" stroke-width="6" stroke-linecap="round" opacity="0.28"/>
+        </svg>
+
+        <div class="callout-pill callout-pill--core">Core · WCAG + OKLCH</div>
+      </div>
+    </section>
+
+    <!-- Scalloped Enamel Cusp Wave -->
+    <svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+      <path id="wave-path" d="M0,62 C220,104 380,6 540,46 C700,86 780,86 900,46 C1060,6 1220,104 1440,50 L1440,100 L0,100 Z" fill="#FFFDF8"></path>
+    </svg>
+  </div>
+
+  <main>
+    <!-- ── Band 1: Anatomy of Two Modes ──────────────────────────────────── -->
+    <section class="band band--paper">
+      <div class="band-head">
+        <h2>Two layers. One body.</h2>
+        <span>Showcase web · Utility app</span>
+      </div>
+
+      <div class="anatomy-grid">
+        <div class="cross-section-card">
+          <svg class="cross-section-svg" viewBox="0 0 380 250" fill="none" role="img" aria-label="Enamel cross-section layers">
+            <!-- Gingiva base -->
+            <path d="M24 224C90 176 290 176 356 224L356 244L24 244Z" fill="var(--gingiva)"/>
+            <!-- Outer Enamel Layer -->
+            <path d="M56 184C42 102 82 28 148 28C172 28 180 42 190 42C200 42 208 28 232 28C298 28 338 102 324 184C282 206 98 206 56 184Z" fill="var(--pearl)" stroke="var(--ink)" stroke-width="4"/>
+            <!-- Dentin Layer -->
+            <path d="M92 178C84 118 112 66 156 66C174 66 182 76 190 76C198 76 206 66 224 66C268 66 296 118 288 178C252 194 128 194 92 178Z" fill="var(--dentin)"/>
+            <!-- Core Pulp -->
+            <path d="M148 182C146 138 164 108 190 108C216 108 234 138 232 182Z" fill="var(--anchor)"/>
+            <!-- Clean leader lines -->
+            <circle cx="94" cy="72" r="5" fill="var(--ink)"/>
+            <circle cx="190" cy="148" r="5" fill="var(--pearl)"/>
+          </svg>
+          <div class="layer-legend">
+            <span class="legend-chip"><span class="legend-dot" style="background: var(--pearl); border: 1px solid var(--ink)"></span>Enamel · Visible Surface</span>
+            <span class="legend-chip"><span class="legend-dot" style="background: var(--dentin)"></span>Dentin · Token Parity</span>
+            <span class="legend-chip"><span class="legend-dot" style="background: var(--anchor)"></span>Core · Real Utility</span>
+          </div>
+        </div>
+
+        <div class="mode-pair">
+          <div class="specimen-vessel specimen-web">
+            <span class="specimen-label">Showcase · Web</span>
+            <div class="specimen-title">Joyful pigment. Zero gradient slop.</div>
+            <div class="pigment-row" aria-hidden="true">
+              <div class="pigment-tooth" style="background: var(--p1)"></div>
+              <div class="pigment-tooth" style="background: var(--p3)"></div>
+              <div class="pigment-tooth" style="background: var(--p4)"></div>
+              <div class="pigment-tooth" style="background: var(--p5)"></div>
+            </div>
+          </div>
+
+          <div class="specimen-vessel specimen-app">
+            <span class="specimen-label">Utility · Compose &amp; SwiftUI</span>
+            <div class="app-list">
+              <div class="app-row">
+                <span>Invoice 2026.pdf</span>
+                <span class="app-tag">1.4 MB</span>
+              </div>
+              <div class="app-row">
+                <span>Passport Scan</span>
+                <span style="opacity: 0.6; font-size: 12px;">2 pages</span>
+              </div>
+            </div>
+            <div class="app-dock">
+              <span style="font-size: 12px; color: var(--app-muted); font-weight: 600;">Library · Tools</span>
+              <span class="app-scan-btn">Scan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Band 2: The Smile Row (Five Enamel Rules) ─────────────────────── -->
+    <section class="band band--ground">
+      <div class="band-head">
+        <h2>Five crowns.</h2>
+        <span>Every rule enforced in code</span>
+      </div>
+
+      <div class="smile-row">
+        <article class="crown-arch crown-arch--1">
+          <svg class="crown-glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <circle cx="22" cy="22" r="14" fill="#FFFDF8" stroke="#1E1A17" stroke-width="2.5"/>
+            <circle cx="22" cy="22" r="6" fill="#1E4282"/>
+          </svg>
+          <h3>Solid Pigment</h3>
+          <small>OKLCH matte ceiling</small>
+        </article>
+
+        <article class="crown-arch crown-arch--2">
+          <svg class="crown-glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M10 22H34" stroke="#1E1A17" stroke-width="3" stroke-linecap="round"/>
+            <path d="M16 14H28" stroke="#1E1A17" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+          </svg>
+          <h3>Mute Copy</h3>
+          <small>Cut subtitles first</small>
+        </article>
+
+        <article class="crown-arch crown-arch--3">
+          <svg class="crown-glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M14 10C10 10 8 14 8 20C8 27 12 34 16 34C18.5 34 19.5 29 22 29C24.5 29 25.5 34 28 34C32 34 36 27 36 20C36 14 34 10 30 10C27 10 25 12 22 12C19 12 17 10 14 10Z" fill="#FFFDF8" stroke="#1E1A17" stroke-width="2.4"/>
+          </svg>
+          <h3>Living Forms</h3>
+          <small>Metaphor over boxes</small>
+        </article>
+
+        <article class="crown-arch crown-arch--4">
+          <svg class="crown-glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <path d="M8 28C15 16 29 16 36 28" stroke="#1E1A17" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="14" r="4.5" fill="#1E1A17"/>
+          </svg>
+          <h3>Hand CSS</h3>
+          <small>Fluid full-bleed bands</small>
+        </article>
+
+        <article class="crown-arch crown-arch--5">
+          <svg class="crown-glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="10" y="12" width="24" height="20" rx="10" fill="#FFFDF8" stroke="#1E1A17" stroke-width="2.5"/>
+          </svg>
+          <h3>Pre-AI Names</h3>
+          <small>One concrete noun</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Band 3: Live Design Brief Interpreter ─────────────────────────── -->
+    <section class="band band--paper">
+      <div class="band-head">
+        <h2>Reads the intent.</h2>
+        <span>Translates human prompts into design terms</span>
+      </div>
+
+      <div class="interpret-strip">
+        <div class="prompt-buttons" role="tablist">
+          <button type="button" class="prompt-choice active" data-brief="scanner">“Make our offline scanner site joyful and simple.”</button>
+          <button type="button" class="prompt-choice" data-brief="dental">“Build an extraordinary site for a dental care brand.”</button>
+          <button type="button" class="prompt-choice" data-brief="mobile">“Redesign our Android &amp; iOS library screen.”</button>
+          <button type="button" class="prompt-choice" data-brief="studio">“Portfolio for an architecture studio, dark mode, no neon.”</button>
+        </div>
+
+        <div class="brief-card" id="brief-output"></div>
+      </div>
+    </section>
+
+    <!-- ── Band 4: Multi-Platform Compiler & Audit ───────────────────────── -->
+    <section class="band band--ground">
+      <div class="band-head">
+        <h2>Compile &amp; audit.</h2>
+        <span>Pure Python stdlib · Zero dependencies</span>
+      </div>
+
+      <div class="workbench">
+        <div class="panel">
+          <div class="tab-row" role="tablist">
+            <button type="button" class="tab-btn active" data-fmt="css">CSS</button>
+            <button type="button" class="tab-btn" data-fmt="compose">Compose</button>
+            <button type="button" class="tab-btn" data-fmt="swiftui">SwiftUI</button>
+            <button type="button" class="tab-btn" data-fmt="flutter">Flutter</button>
+            <button type="button" class="tab-btn" data-fmt="design">DESIGN.md</button>
+          </div>
+          <pre class="code-view" id="token-preview"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="tab-row">
+            <span class="tab-btn active">audit.py</span>
+          </div>
+          <pre class="code-view">$ python3 scripts/audit.py ./src --mode auto
+
+<span class="audit-line">Hero.tsx:14 [gradient-text]</span>
+  Use solid ink or one anchor pigment.
+<span class="audit-line">Hero.tsx:22 [tailwind-box-trap]</span>
+  Use fluid full-bleed bands.
+<span class="audit-line">Theme.kt:18 [oklch-neon]</span>
+  #8BAEFF fails daylight ceiling.
+<span class="audit-line">Card.tsx:41 [subtitle-bloat]</span>
+  28 words (limit &lt;= 20).
+
+$ python3 scripts/audit.py --check-palettes
+<span class="audit-ok">Enamel audit clean: 0 findings</span></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Enamel · MIT License</span>
+    <span>Pure handwritten CSS · Passes its own audit</span>
+  </footer>
+
+<script>
+const PALETTES = {
+  sunlit: {
+    name: 'Sunlit',
+    ground: '#FBF6EC', paper: '#FFFDF8', hero: '#F8DF83', ink: '#1E1A17', muted: '#5A5046',
+    anchor: '#1E4282', onAnchor: '#FBF6EC', pearl: '#FFFDF7', dentin: '#F3E5CA', gingiva: '#E89687',
+    p: ['#9ACBE6', '#EBA69B', '#AFCE98', '#F6CF57', '#DFC3DA'],
+    app: { canvas: '#F7F6F2', surface: '#FFFFFF', ink: '#172030', muted: '#5B6472', hairline: '#E6E4DC', primary: '#1B3B73', onPrimary: '#FFFFFF', accent: '#E59A1A' }
+  },
+  ceramic: {
+    name: 'Ceramic',
+    ground: '#F6F2EB', paper: '#FFFDF9', hero: '#EAD8C3', ink: '#231E1A', muted: '#5E534A',
+    anchor: '#8C3F25', onAnchor: '#FFFDF9', pearl: '#FFFDF9', dentin: '#EEDEC8', gingiva: '#E09A7E',
+    p: ['#B4C4D1', '#E09A7E', '#BCC49E', '#E6D2A8', '#E4BBB3'],
+    app: { canvas: '#F6F3EE', surface: '#FFFFFF', ink: '#231E1A', muted: '#5E534A', hairline: '#E5DDD2', primary: '#8C3F25', onPrimary: '#FFFFFF', accent: '#C99A3B' }
+  },
+  botanical: {
+    name: 'Botanical',
+    ground: '#F7F5EE', paper: '#FFFEFA', hero: '#D7E2BF', ink: '#1E241C', muted: '#505A4D',
+    anchor: '#26533A', onAnchor: '#FFFEFA', pearl: '#FFFEFA', dentin: '#EFE5C6', gingiva: '#E8A594',
+    p: ['#BFD7D4', '#F0C29F', '#B7CFAF', '#F3DF93', '#D4B8CC'],
+    app: { canvas: '#F5F5F0', surface: '#FFFFFF', ink: '#1C241D', muted: '#525E53', hairline: '#E1E4DB', primary: '#26533A', onPrimary: '#FFFFFF', accent: '#D49B2A' }
+  },
+  maritime: {
+    name: 'Maritime',
+    ground: '#F6F6F2', paper: '#FFFFFF', hero: '#B8D4E6', ink: '#142030', muted: '#4C5A6B',
+    anchor: '#183B6B', onAnchor: '#FFFFFF', pearl: '#FFFFFF', dentin: '#EDE0C4', gingiva: '#EE9B82',
+    p: ['#B8D4E6', '#EE9B82', '#B5D6CB', '#EED284', '#D6DDE6'],
+    app: { canvas: '#F4F5F7', surface: '#FFFFFF', ink: '#142030', muted: '#4F5D6E', hairline: '#DFE3E8', primary: '#183B6B', onPrimary: '#FFFFFF', accent: '#DF8E38' }
+  },
+  'night-paper': {
+    name: 'Night Paper',
+    ground: '#161514', paper: '#1F1D1B', hero: '#24211E', ink: '#EDEBE6', muted: '#A8A298',
+    anchor: '#D9A441', onAnchor: '#161514', pearl: '#F3EFE6', dentin: '#D9C7A7', gingiva: '#D4886E',
+    p: ['#8CA9C4', '#D4886E', '#9AB591', '#D9A441', '#BE9FB6'],
+    app: { canvas: '#161514', surface: '#1F1D1B', ink: '#EDEBE6', muted: '#A59F95', hairline: '#2F2D2A', primary: '#D9A441', onPrimary: '#161514', accent: '#D4886E' }
+  }
+};
+
+const BRIEFS = {
+  scanner: [
+    ['MODE', 'Showcase (Web)'],
+    ['METAPHOR', 'Sunlit paper sheets & wet ink stamps'],
+    ['PALETTE', 'sunlit — #F8DF83 sun top, #FBF6EC cream, #1E4282 cobalt'],
+    ['HIERARCHY', '3-word headline + real phone clip -> 6 expanding color arches'],
+    ['COPY CUT', 'Zero feature paragraphs; replace compression copy with 12 MB -> 1.4 MB']
+  ],
+  dental: [
+    ['MODE', 'Showcase (Web)'],
+    ['METAPHOR', 'Sculpted porcelain enamel crowns & warm human figure silhouettes'],
+    ['PALETTE', 'ceramic — #FFFDF9 pearl, #E09A7E living coral, #8C3F25 terracotta'],
+    ['HIERARCHY', 'Anatomical crown centerpiece -> smile-curved service arches -> direct booking'],
+    ['COPY CUT', 'Cut stock clinic clichés, trust-badge strips, and 3-sentence procedure blurbs']
+  ],
+  mobile: [
+    ['MODE', 'Utility (Compose & SwiftUI)'],
+    ['METAPHOR', 'Clean ivory workbench with stacked real pages'],
+    ['PALETTE', 'sunlit utility — #F7F6F2 ivory, #FFFFFF cards, #1B3B73 navy, #E59A1A amber'],
+    ['HIERARCHY', 'Real page-1 thumbnails -> crisp titles -> bottom thumb-zone Scan pill'],
+    ['COPY CUT', 'Delete welcome banners, gradient app bars, and explanatory row subtitles']
+  ],
+  studio: [
+    ['MODE', 'Showcase (Web · Dark)'],
+    ['METAPHOR', 'Warm charcoal drafting table & brass scale ruler'],
+    ['PALETTE', 'night-paper — #161514 soot, #EDEBE6 bone ink, #D9A441 brass ochre'],
+    ['HIERARCHY', 'Full-bleed architectural photography -> single-line project titles'],
+    ['COPY CUT', 'No glowing borders, no blue-black slate, no manifesto paragraphs']
+  ]
+};
+
+let currentPal = 'sunlit';
+let currentFmt = 'css';
+
+function renderCode() {
+  const p = PALETTES[currentPal];
+  const a = p.app;
+  const map = {
+    css: `:root {\n  --enamel-ground: ${p.ground};\n  --enamel-hero:   ${p.hero};\n  --enamel-ink:    ${p.ink};\n  --enamel-anchor: ${p.anchor};\n  --app-canvas:    ${a.canvas};\n  --app-primary:   ${a.primary};\n}`,
+    compose: `lightColorScheme(\n  primary      = Color(0xFF${a.primary.slice(1)}),\n  secondary    = Color(0xFF${a.accent.slice(1)}),\n  background   = Color(0xFF${a.canvas.slice(1)}),\n  surface      = Color(0xFF${a.surface.slice(1)}),\n  onBackground = Color(0xFF${a.ink.slice(1)}),\n  outline      = Color(0xFF${a.hairline.slice(1)})\n)`,
+    swiftui: `enum EnamelTheme {\n  static let canvas  = Color(hex: 0x${a.canvas.slice(1)})\n  static let surface = Color(hex: 0x${a.surface.slice(1)})\n  static let ink     = Color(hex: 0x${a.ink.slice(1)})\n  static let primary = Color(hex: 0x${a.primary.slice(1)})\n  static let accent  = Color(hex: 0x${a.accent.slice(1)})\n}`,
+    flutter: `ColorScheme(\n  primary: Color(0xFF${a.primary.slice(1)}),\n  secondary: Color(0xFF${a.accent.slice(1)}),\n  surface: Color(0xFF${a.surface.slice(1)}),\n  onSurface: Color(0xFF${a.ink.slice(1)}),\n  outline: Color(0xFF${a.hairline.slice(1)}),\n)`,
+    design: `# DESIGN.md — Enamel (${p.name})\n\n- Palette:  ${currentPal}\n- Ground:   ${p.ground}\n- Anchor:   ${p.anchor}\n- App UI:   ${a.canvas} / ${a.primary}\n- Rule:     Solid pigment, living form, zero subtitles`
+  };
+  document.getElementById('token-preview').textContent = map[currentFmt];
+}
+
+function renderBrief(key) {
+  const el = document.getElementById('brief-output');
+  el.innerHTML = BRIEFS[key].map(([k, v]) =>
+    `<div class="brief-row"><span class="brief-key">${k}</span><span class="brief-val">${v}</span></div>`
+  ).join('');
+}
+
+function applyPalette(key) {
+  currentPal = key;
+  const p = PALETTES[key];
+  const r = document.documentElement.style;
+  r.setProperty('--ground', p.ground);
+  r.setProperty('--paper', p.paper);
+  r.setProperty('--hero', p.hero);
+  r.setProperty('--ink', p.ink);
+  r.setProperty('--muted', p.muted);
+  r.setProperty('--anchor', p.anchor);
+  r.setProperty('--on-anchor', p.onAnchor);
+  r.setProperty('--pearl', p.pearl);
+  r.setProperty('--dentin', p.dentin);
+  r.setProperty('--gingiva', p.gingiva);
+  p.p.forEach((c, i) => r.setProperty(`--p${i + 1}`, c));
+  Object.entries(p.app).forEach(([k, v]) => {
+    const cssKey = k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+    r.setProperty(`--app-${cssKey}`, v);
+  });
+  document.getElementById('wave-path').setAttribute('fill', p.paper);
+  document.querySelectorAll('.pal-btn').forEach((b) => b.classList.toggle('active', b.dataset.pal === key));
+  renderCode();
+}
+
+document.querySelectorAll('.pal-btn').forEach((btn) => {
+  btn.addEventListener('click', () => applyPalette(btn.dataset.pal));
+});
+document.querySelectorAll('.tab-btn[data-fmt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentFmt = btn.dataset.fmt;
+    document.querySelectorAll('.tab-btn[data-fmt]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderCode();
+  });
+});
+document.querySelectorAll('.prompt-choice').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.prompt-choice').forEach((b) => b.classList.toggle('active', b === btn));
+    renderBrief(btn.dataset.brief);
+  });
+});
+document.querySelectorAll('.sub-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sub-pill').forEach((b) => b.classList.toggle('active', b === btn));
+    document.getElementById('install-cmd').textContent = btn.dataset.cmd;
+  });
+});
+document.getElementById('copy-install').addEventListener('click', (e) => {
+  const text = document.getElementById('install-cmd').textContent;
+  navigator.clipboard?.writeText(text);
+  e.target.textContent = 'Copied';
+  setTimeout(() => { e.target.textContent = 'Copy'; }, 1400);
+});
+
+applyPalette('sunlit');
+renderBrief('scanner');
+</script>
+</body>
+</html>

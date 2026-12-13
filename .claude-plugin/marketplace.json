@@ -1,0 +1,17 @@
+{
+  "name": "enamel",
+  "owner": {
+    "name": "Arkias"
+  },
+  "metadata": {
+    "description": "Enamel — human-first design system and anti-AI-slop skill suite for colorful handwritten-CSS websites and quiet native apps."
+  },
+  "plugins": [
+    {
+      "name": "enamel",
+      "source": "./",
+      "description": "Core Enamel design system + enamel-web, enamel-app, and enamel-copy skills, 5-palette token compiler, and zero-dependency OKLCH/WCAG auditor.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "enamel",
+  "version": "1.0.0",
+  "description": "Human-first design system, multi-platform token compiler, and anti-AI-slop auditor for websites and native apps.",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "anti-ai-slop",
+    "css",
+    "compose",
+    "swiftui",
+    "flutter",
+    "copywriting",
+    "oklch",
+    "wcag"
+  ],
+  "skills": [
+    "./skills/enamel",
+    "./skills/enamel-web",
+    "./skills/enamel-app",
+    "./skills/enamel-copy"
+  ]
+}
