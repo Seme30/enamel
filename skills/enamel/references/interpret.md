@@ -1,83 +1,74 @@
 # Interpreting User Requests in Design Terms
 
-Great human designers do not stamp the same template onto every brief. Before
-picking a hex value or writing a line of CSS, translate what the user asked for
-into **concrete design terms**: mode, physical metaphor, pigment family, layout
-rhythm, and copy posture.
+Great human designers never stamp one aesthetic onto every project. Before
+choosing a hex color or opening an editor, translate what the user wants—often
+spoken in feelings, metaphors, or plain goals—into concrete spatial, optical,
+and typographic decisions.
 
 ---
 
-## Step 0: The 5-Line Enamel Brief
+## The 5-Line Creative Brief
 
-Write this brief silently (or concisely to the user) before generating UI code:
+Draft this brief before touching code:
 
 ```text
-Mode:       Showcase (Web) | Utility (App) | Both
-Metaphor:   <one physical material, craft object, or human/natural form>
-Palette:    <sunlit | ceramic | botanical | maritime | night-paper | custom OKLCH>
-Hierarchy:  <what the eye hits first, second, third — real media over text>
-Copy Cut:   <what subtitles, eyebrows, and filler cards we refuse to render>
+Posture:   <Expressive <-> Instrumental> · <Sculptural/Tactile <-> Crisp/Quiet>
+Metaphor:  <one physical object, human ritual, or natural surface>
+Space:     <spatial architecture from space.md — never default stacked boxes>
+Light:     <light temperature + pigment study or bespoke OKLCH palette>
+Copy Cut:  <what filler, eyebrows, and redundant labels we refuse to render>
 ```
 
-Never skip the **Metaphor** line. A real physical or biological metaphor (tooth
-enamel & human contour, folded folio paper, kiln terracotta, harbor brass,
-woven linen) is what gives a design unforgettable shape instead of generic
-rounded rectangles.
-
 ---
 
-## Translation Table: Human Words -> Design Decisions
+## Translating Plain Human Words into Design Decisions
 
-When a user describes a feeling or goal in plain language, translate it like
-this:
-
-| What the User Says | What It Means in Enamel Design Terms |
+| What the User Says | Concrete Enamel Design Translation |
 | --- | --- |
-| *"Straightforward / easy to use"* | Direct entry (skip onboarding carousels), 1 primary action in the thumb zone, delete every explanatory subtitle under obvious rows, hairline borders over heavy elevation. |
-| *"Colorful, not AI slop"* | Showcase mode with 4–6 **matte daylight pigments** (OKLCH chroma `<= 0.22` warm, `<= 0.16` cool), one flat fill per vessel or band, warm ink (`#1E1A17`), zero multi-stop neon gradients or glow shadows. |
-| *"Extraordinary / memorable / bold"* | Derive custom organic SVG silhouettes and container geometry directly from the subject's real anatomy or material (e.g., enamel tooth crowns & human hand/figure cutouts, paper folds, archways). Pair massive tight sans display (`clamp()`, `-0.04em`) with one italic serif emphasis word. |
-| *"Calm / I use this every day"* | Utility mode: warm ivory (`#F7F6F2`) or warm charcoal (`#161514`) ground, crisp paper cards, 1 steady primary, 1 earned accent, real user thumbnails instead of giant icons. |
-| *"Trustworthy / private / serious"* | Warm neutral ground, high-contrast ink (`>= 7:1`), one deep anchor (cobalt, forest, or terracotta), real concrete proof (`12 MB -> 1.4 MB`), zero hype adjectives (`next-gen`, `AI-powered`). |
-| *"Playful / editorial / human"* | Slight physical tilt on media frames (`-5deg` / `+5deg`) that straightens on hover, asymmetric grids (`0.85fr 1.15fr`), curved SVG band transitions, tactile sticker orbs. |
-| *"Dark mode, not sci-fi"* | Warm soot (`#161514`) + bone text (`#EDEBE6`) + muted brass ochre (`#D9A441`) — zero `#06091A` blue-black and zero glowing borders. |
+| *"Colorful, blissful, alive"* | Use the **60 / 25 / 12 / 3 proportion law**: 60% sunlit warm ground (*ma*), 25% joyful matte-gloss pigments unified under morning sunlight, 12% rich ink & deep anchor, 3% sunlit specular glint. Never saturate 100% of the viewport or use electric RGB neon. |
+| *"Unconstrained, floating, not boxed"* | Drop stacked horizontal bands and symmetric columns. Choose an **Atelier Table** (draggable floating objects with inertia), **Z-Plane Editorial Collage** (type interleaving behind and in front of sculptural imagery), or **Orbital Field** with generous open air. |
+| *"Extraordinary, sculptural, 3D"* | Never draw thick-stroked flat vector clipart. Use sunlit studio macro photography, generated tactile porcelain/clay/glass imagery, or physical optical CSS layering (directional 135° sunlight sheen, glazed lip highlight, warm umber contact + ambient shadows). |
+| *"Straightforward, effortless to use"* | Direct entry into the user's real content (no marketing carousel), primary action in the natural thumb/cursor zone, 1px hairline separation, zero helper sentences under obvious controls. |
+| *"Human, warm, personal"* | Introduce organic asymmetry (slight `-3°` to `+4°` resting angles), subtle cotton-paper/plaster grain (`3–4%`), spring-settled motion, and real human presence (hands, breath, daylight shadows). |
+| *"Dark, moody, not sci-fi"* | Warm charcoal/soot (`#171513`) + warm bone ink (`#EFECE6`) + kiln brass or ember accent—never `#06091A` midnight-blue slate or glowing neon borders. |
+| *"Editorial, thoughtful"* | Generous negative space, deliberate long-form prose where the reader expects to read, expressive serif/sans contrast, zero hype badges or fake telemetry. |
 
 ---
 
-## Domain-to-Design Worked Examples
+## Four Independent Worked Briefs
 
-### 1. "Build a landing page for an offline document scanner"
-- **Mode:** Showcase (Web)
-- **Metaphor:** Sunlit paper sheets & ink stamps
-- **Palette:** `sunlit` (`#F8DF83` sun top, `#FBF6EC` cream ground, `#1E4282` cobalt CTA)
-- **Hierarchy:** 3-word display headline + looping real phone video -> 6 expanding color arches with 1-word clip labels -> tilted screenshots
-- **Copy Cut:** Zero feature paragraphs, zero `// PRIVACY` eyebrows, replace "fast compression" copy with one orb: `12 MB -> 1.4 MB`.
+### 1. "A home for a neighborhood sourdough & flour mill"
+- **Posture:** Expressive · Tactile
+- **Metaphor:** Warm stone-milled flour dusted on oak, crust crackling in morning light
+- **Space:** *Z-Plane Editorial Collage* — oversized serif headline bleeding across the top, warm loaf photography overlapping the letterforms, daily bake schedule pinned loosely in open margin space
+- **Light:** `kiln` — sunlit chalk ground, terracotta crust, warm butter, espresso ink
+- **Copy Cut:** No "Artisanal AI-crafted heritage" blurb; just today's bake times and grain origin.
 
-### 2. "Redesign our mobile PDF library screen"
-- **Mode:** Utility (App)
-- **Metaphor:** Clean wooden desk with stacked white sheets
-- **Palette:** `sunlit` utility (`#F7F6F2` ivory canvas, `#FFFFFF` paper cards, `#1B3B73` Oxford Navy primary, `#E59A1A` Amber accent)
-- **Hierarchy:** Real page-1 thumbnails -> short document titles -> thumb-zone `Scan` action
-- **Copy Cut:** Remove "Welcome back!" header, remove gradient app bar, remove row subtitles explaining file types.
+### 2. "A quiet breathwork & sleep companion app"
+- **Posture:** Instrumental · Tactile-Soft
+- **Metaphor:** Smooth river stone warming in the palm at dusk
+- **Space:** *Orbital Field* — one softly breathing sculptural pebble centered in generous open air, surrounded by 3 bare session lengths (`4 min`, `10 min`, `Sleep`)
+- **Light:** `dusk` — warm soot ground, bone ink, muted sage & brass glow (zero electric cyan)
+- **Copy Cut:** Delete streak counters, motivational quotes, and onboarding slides.
 
-### 3. "Create a showcase site for Enamel itself"
-- **Mode:** Showcase (Web)
-- **Metaphor:** Human tooth enamel (luminous ivory outer crown + warm coral gum + human silhouette contours)
-- **Palette:** `sunlit` / switcher across all 5 palettes, opening on warm pearl-ivory & living coral/cobalt accents
-- **Hierarchy:** Sculpted enamel crown & human figure poster hero -> anatomical cross-section explaining Outer Surface vs. Inner Core -> 5 curved cusp arches -> live token compiler & `audit.py` proof
-- **Copy Cut:** Zero SaaS pitch paragraphs; let the silhouette, palette switcher, and terminal diff speak.
+### 3. "A botanical field-notes journal for hikers"
+- **Posture:** Instrumental · Crisp/Quiet
+- **Metaphor:** Pressed leaves inside a linen field notebook
+- **Space:** *Quiet Workbench* — real specimen photos first, crisp date/elevation stamps, thumb-zone `+ Entry` button
+- **Light:** `garden` — warm linen ground, crisp paper cards, forest green primary, ochre tag
+- **Copy Cut:** Remove welcome banners and explanatory subtitles on obvious fields (`Location`, `Notes`).
 
-### 4. "Design a personal finance & budgeting app"
-- **Mode:** Utility (App)
-- **Metaphor:** Crisp ledger paper & maritime instrument dial
-- **Palette:** `maritime` utility (`#F4F5F7` canvas, `#183B6B` navy primary, `#DF8E38` signal accent)
-- **Hierarchy:** Current balance in tabular numerals -> recent transactions as plain hairline rows -> single `+ Add` action
-- **Copy Cut:** No "AI financial insights!" cards, no glowing neon sparkline gradients.
+### 4. "An interactive monograph for a ceramic artist"
+- **Posture:** Expressive · Sculptural
+- **Metaphor:** Kiln shelf and sunlit studio worktable
+- **Space:** *Sunlit Atelier Table* — draggable glazed vessel photographs, tactile pigment tiles, handwritten firing notes resting at natural angles with a calm `Tidy / Scatter` toggle
+- **Light:** `sunlit` / `kiln` daylight studio photography with warm umber cast shadows
+- **Copy Cut:** Zero bio clichés; vessel title, clay body, firing temperature, year.
 
 ---
 
-## Self-Check Before Writing Code
+## Three Pre-Code Questions
 
-Ask three questions after drafting the 5-line brief:
-1. **If you hid the logo, could someone still recognize the subject from its shapes and palette?** (If not, deepen the physical metaphor.)
-2. **Did I pick colors a human could mix in matte paint, or synthetic RGB light?** (Run `audit.py` to check OKLCH chroma.)
-3. **Can I delete half the text without losing meaning?** (If yes, delete it now.)
+1. **Could you guess the subject with the logo removed?** If not, strengthen the physical metaphor and imagery.
+2. **Does this layout look like a stacked row-and-column template?** If yes, break the grid with Z-depth, floating placement, or asymmetric negative space.
+3. **Is every word earning its seat?** Cut anything that merely narrates what the eye already sees.

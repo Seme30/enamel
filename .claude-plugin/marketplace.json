@@ -4,14 +4,14 @@
     "name": "Arkias"
   },
   "metadata": {
-    "description": "Enamel — human-first design system and anti-AI-slop skill suite for colorful handwritten-CSS websites and quiet native apps."
+    "description": "Enamel — unconstrained human-first design philosophy, design-brief interpreter, blissful daylight pigment system, and zero-dependency anti-AI-slop auditor."
   },
   "plugins": [
     {
       "name": "enamel",
       "source": "./",
-      "description": "Core Enamel design system + enamel-web, enamel-app, and enamel-copy skills, 5-palette token compiler, and zero-dependency OKLCH/WCAG auditor.",
-      "version": "1.0.0"
+      "description": "Core Enamel design skill + enamel-web, enamel-native (optional mobile adapter), and enamel-copy lenses, 5 pigment studies, and pure-Python OKLCH/WCAG auditor.",
+      "version": "2.0.0"
     }
   ]
 }

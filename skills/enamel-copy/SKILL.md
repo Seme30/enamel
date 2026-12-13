@@ -1,44 +1,26 @@
 ---
 name: enamel-copy
-description: >-
-  Mute-button UI copywriting and pre-AI naming discipline. Use when writing,
-  editing, or reviewing product copy, landing page headlines, mobile screen
-  labels, empty states, button text, or naming new tools, themes, and features
-  to remove LLM over-explanation and synthetic compound names.
+description: Copywriting and naming lens for the Enamel design system. Use when cutting AI-generated UI bloat, deleting redundant subtitles, writing crisp headlines, or choosing human pre-AI product names.
 ---
 
-# Enamel Copy & Naming
+# Enamel Copy — Start Silent, Earn Every Word
 
-Language models over-explain because text is cheap. Good interfaces stop
-talking the second the user knows what to do.
+A focused copywriting and naming lens for `enamel`. Use it whenever an interface feels wordy, over-explained, or named by a marketing committee.
 
-## The Mute-Button Pass
+## Rules (Full Reference: `../enamel/references/copy.md`)
 
-1. **Delete every eyebrow, badge pill, subtitle, and helper sentence.**
-2. **Enforce hard budgets:**
-   - Hero headline: **2–5 words** (`Paper, set free.`)
-   - Hero whisper (optional): **<= 8 words** (`Scan · Sign · Shrink · 100% offline.`)
-   - Section heading: **2–4 words** (`Watch it work.`)
-   - Visual card / feature label: **1–2 words** (`Forms`, `Ink-Lift`, `Pages`)
-   - Action button: **1–3 words** (`Scan`, `Save PDF`)
-   - Card subtitle: **0 words** unless removing it leaves the user confused.
-3. **Strip banned AI tropes:**
-   - `// SECTION` code-comment eyebrows and `AI-POWERED · ZERO CLOUD` pills
-   - Empty verbs/adjectives: `effortlessly`, `seamless`, `supercharge`,
-     `revolutionize`, `elevate`, `streamline`, `next-generation`, `unlock`
-   - Fake telemetry (`99.9% accuracy`, `10x faster`) — replace with real
-     measurements (`12 MB -> 1.4 MB`) or cut.
-4. **Apply Pre-AI Naming:**
-   - Ban two-word `[Vibe]+[Tech]` compounds (`SunlitCraft`, `LuminaFlow`,
-     `AuraUI`, `NexusKit`, `SyncPulse`).
-   - Use **one concrete, real-world noun** drawn from materials (`Enamel`,
-     `Carbon`, `Primer`, `Ochre`), print/craft (`Folio`, `Loupe`, `Press`),
-     or real places/actions.
+1. **Start silent.** Remove every paragraph, subtitle, tooltip, and helper line first. Add a word back only when a real human would genuinely stall without it.
+2. **Hard word budgets:**
+   - Primary display line: 2–6 words.
+   - Button or action label: 1–3 concrete verbs (`Order a loaf`, `Open kiln`, `Press leaf`).
+   - Empty state: 1 honest sentence + 1 action.
+   - Decorative `// EYEBROW` tags above headings: **0**.
+3. **Never narrate the obvious.** If the button reads `Save`, do not add *"Click here to securely save your progress to the cloud."*
+4. **Ban AI buzzwords and hype.** Delete `seamless`, `elevate`, `unlock`, `empower`, `next-gen`, `effortless`, `AI-powered`, `hyper-personalized`, `cutting-edge`, `unprecedented`, `game-changer`, `workflow`, `transform your`.
+5. **Pre-AI Naming:** Choose a single real-world noun from craft, geology, botany, light, or the human body (`Enamel`, `Kiln`, `Hearth`, `Loom`, `Marrow`, `Vellum`, `Chalk`, `Reed`). Ban `[Vibe]+[Tech]` compounds (`LuminaFlow`, `AuraCraft`, `NexusAI`, `PixelSpark`).
 
-## Verify
+## Verification
 
 ```bash
-python3 ../enamel/scripts/audit.py <target-dir> --mode auto
+python3 skills/enamel/scripts/audit.py <target> --mode web
 ```
-
-Full copy tables and examples: [../enamel/references/copy.md](../enamel/references/copy.md).

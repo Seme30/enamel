@@ -1,100 +1,78 @@
-# Enamel Color Laws
+# Blissful Color & Sculptural Daylight
 
-AI models fail at color in a predictable way: they pick hyper-specific,
-over-saturated combinations no human would mix in daylight (midnight indigo +
-glowing periwinkle + neon amber + gradient headlines + colored drop shadows).
+AI models make two opposite color mistakes: either **synthetic RGB neon slop**
+(electric purple-cyan gradients, laser glow shadows, `#06091A` sci-fi dark
+mode), or **flat, lifeless vector clipart** trying too hard to avoid gradients.
 
-Humans can be **bold and colorful** without tripping the AI-slop alarm by
-following one rule: **treat color like physical enamel or gouache pigment, not
-RGB light.**
-
----
-
-## The Paint-Tube Test
-
-Before accepting any color:
-1. **Could you buy it as matte paint or ceramic glaze?** If it looks like a
-   laser or a gaming keyboard, pull down saturation and shift slightly warm.
-2. **Does it stand alone as a flat fill?** If a surface only looks interesting
-   with a `linear-gradient(...)` or colored `box-shadow` glow, the base color is
-   wrong.
-3. **Is every dark/light neutral slightly warm or honest?** Avoid sterile
-   `#000000` / `#0F172A` Tailwind slate on marketing pages unless an industrial
-   brief demands it. Prefer warm ink (`#1E1A17`), paper (`#FFFDF8`), cream
-   (`#FBF6EC`), or ivory (`#F7F6F2`).
+Enamel achieves **joyful, blissful, dimensional color** by grounding every
+choice in **physical light on real materials**: kiln-fired ceramic glaze,
+sunlit porcelain enamel, gouache on cotton paper, warm skin, and raw clay.
 
 ---
 
-## Mode A: Showcase / Web Palettes (Colorful)
+## The 60 / 25 / 12 / 3 Blissful Proportion Law
 
-Colorful does **not** mean chaotic. You can use 6–8 vibrant colors on a single
-page when they share the same chalky, daylight value range and sit against one
-warm ink and one deep anchor color.
+You can use rich, uplifting color without visual chaos when proportions follow
+painters and ceramicists (Matisse, Hockney, Noguchi, Gio Ponti, Dieter Rams):
 
-### Reference Sunlit Enamel Set
+- **60% Quiet Sunlit Ground (*Ma*):** Warm porcelain, chalk, linen, or warm
+  charcoal—uncluttered breathing space that makes neighboring color sing
+  (Albers' *simultaneous contrast*).
+- **25% Living Daylight Pigments:** 2–4 joyful pigments unified under **one
+  shared daylight temperature** (warm morning sun or crisp coastal light).
+- **12% Deep Structural Ink & Anchor:** Rich warm ink (`#1E1A17`) plus one deep
+  mineral anchor (cobalt, terracotta, forest, deep navy) carrying authority and
+  high readability.
+- **3% Radiant Glint / Tactile Signal:** Pure sunlit specular lip highlight +
+  one vivid interactive accent (like a Dieter Rams physical switch).
+
+---
+
+## Physical Light vs. Synthetic AI Slop
+
+**Do NOT confuse realistic optical modeling with AI slop gradients.**
+Real tooth enamel and glazed ceramics have subtle 3D curvature, specular
+sheen, and warm cast shadows.
+
+### Celebrated: Physical Optical Glaze (Allowed & Encouraged)
+- **Single directional studio light** (~135° upper-left morning window)
+- **Soft porcelain sheen:** Subtle radial light lift (`rgba(255, 253, 248, 0.48)`
+  fading to `0`) over a solid mineral pigment
+- **Glazed lip glint & underside curve:** Delicate `inset` white top highlight +
+  gentle warm underside shading
+- **Warm umber layered shadows:** Tight contact shadow + soft wide ambient
+  shadow tinted with warm brown/ochre (`rgba(56, 38, 22, 0.10)`), never muddy
+  pure black
+- **Subtle tactile grain:** `3–4%` paper/plaster grain on matte grounds so
+  glazed objects feel physically distinct from matte surfaces
+
 ```css
-:root {
-  /* Paper & Ink */
-  --cream:    #FBF6EC;
-  --paper:    #FFFDF8;
-  --ink:      #1E1A17;
-  --muted:    #5A5046;
-
-  /* Matte Daylight Pigments (one solid fill per vessel/band) */
-  --sun:      #F8DF83;
-  --marigold: #F6CF57;
-  --sky:      #9ACBE6;
-  --coral:    #EB7F64;
-  --rose:     #EBA69B;
-  --sage:     #AFCE98;
-  --peach:    #F5BFA0;
-  --lilac:    #DFC3DA;
-
-  /* Single Deep Anchor (primary CTA & links) */
-  --cobalt:   #1E4282;
+.enamel-piece {
+  background:
+    radial-gradient(120% 90% at 24% 18%, rgba(255, 253, 248, 0.50) 0%, rgba(255, 253, 248, 0) 58%),
+    var(--pigment);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 6px rgba(42, 30, 20, 0.08),
+    0 2px 4px rgba(56, 38, 22, 0.08),
+    0 16px 34px -8px rgba(56, 38, 22, 0.14);
 }
 ```
 
-**Why this works:**
-- Every pigment is flat, slightly warm, and readable with `--ink` (`#1E1A17`).
-- No two neon colors fight each other; `--cobalt` is the only dark chromatic
-  anchor.
-- Each section or card carries **one solid pigment**—never a multi-color wash.
+### Banned: Synthetic AI Slop Color Habits
+- **Gradient headline text:** `background-clip: text` with multi-color rainbow
+  or indigo-to-cyan fills
+- **Electric RGB neon chrome:** Luminous cyan (`#00F0FF`), electric magenta
+  (`#FF00FF`), or glowing purple-indigo (`#6366F1 -> #06B6D4`) on dark slate
+- **Laser glow shadows:** High-opacity chromatic `box-shadow: 0 0 40px rgba(59, 102, 246, 0.4)`
+- **Midnight-blue sci-fi dark mode:** `#06091A` or `#0F172A` backgrounds paired
+  with glowing neon borders
 
 ---
 
-## Mode B: Utility / App Palettes (Quiet)
+## Starter Pigment Studies (Not a Rigid Cage)
 
-In daily-use apps, the user's documents, photos, messages, or data are the
-color. Chrome should step back like a clean desk.
-
-### Reference Paper & Navy Set
-
-| Role | Light | Dark |
-| --- | --- | --- |
-| Canvas ground | `#F7F6F2` (Ivory) | `#12151C` (Charcoal) |
-| Surface / card | `#FFFFFF` (Paper) | `#1B202B` (Slate Ink) |
-| Primary text | `#172030` (Ink) | `#F3F4F6` (Off-white) |
-| Secondary text | `#68707E` (Muted) | `#9CA3AF` (Muted) |
-| Hairline border | `#E6E4DC` | `#2B3242` |
-| Primary action | `#1B3B73` (Oxford Navy) | `#3B66B8` |
-| Soft tint | `#ECF1FA` | `#222F49` |
-| Earned accent | `#E59A1A` (Amber) | `#F5AD32` |
-
-**Rules for App Color:**
-- **1 primary, 1 earned accent.** Use the accent only for active highlights,
-  badges that matter, or real status—never for random decorative borders.
-- **No gradient backgrounds on scaffolds, buttons, or headers.**
-- **No colored glow shadows.** Use hairline 1px borders or subtle neutral
-  elevation (`rgba(0, 0, 0, 0.08)`).
-
----
-
-## Banned AI-Slop Color Habits
-
-- `background: linear-gradient(90deg, ...); -webkit-background-clip: text; color: transparent;`
-- Purple-to-cyan or blue-to-pink SaaS hero gradients (`#6366F1` -> `#06B6D4`)
-- Glowing colored shadows (`box-shadow: 0 0 40px rgba(59, 102, 184, 0.35)`)
-- 4+ competing accent colors inside a single settings card or modal
-- Lore-heavy dark themes with blue-tinted blacks (`#06091A`) and neon yellow
-  text everywhere
+See [../data/palettes.json](../data/palettes.json) for five WCAG-verified
+starter studies (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**). Treat
+them as starting palettes—or mix a bespoke palette for your subject and verify
+contrast and daylight chroma with `scripts/audit.py`.

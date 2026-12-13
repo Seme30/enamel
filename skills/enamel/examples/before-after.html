@@ -1,188 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enamel — Before &amp; After Specimen</title>
-<style>
-  :root {
-    --cream: #FBF6EC;
-    --paper: #FFFDF8;
-    --sun: #F8DF83;
-    --sky: #9ACBE6;
-    --rose: #EBA69B;
-    --sage: #AFCE98;
-    --cobalt: #1E4282;
-    --ink: #1E1A17;
-    --muted: #5A5046;
-    --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-    --sans: 'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enamel — Before &amp; After</title>
+  <style>
+    :root {
+      --ground: #fbf6ec;
+      --ink: #171512;
+      --ink-muted: #5a5248;
+      --primary: #1d4ed8;
+      --sun: #f4b942;
+      --terracotta: #d96b43;
+      --sage: #3d7a5a;
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: var(--sans);
-    background: var(--cream);
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-  }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 100vh;
-  }
-  @media (max-width: 900px) {
-    .split { grid-template-columns: 1fr; }
-  }
+    body {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: clamp(28px, 5vw, 72px);
+      line-height: 1.5;
+    }
 
-  .pane {
-    padding: clamp(32px, 4.5vw, 68px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 24px;
-  }
-  .tag {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    opacity: 0.7;
-  }
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
 
-  /* ── BEFORE: AI Slop ───────────────────────────────────────────────────── */
-  .slop {
-    background: #0B1020;
-    color: #F3F4F6;
-  }
-  .slop .eyebrow {
-    font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.12em;
-    color: #F5AD32;
-  }
-  .slop .pill {
-    align-self: flex-start;
-    font: 600 11px ui-monospace, Menlo, monospace;
-    letter-spacing: 0.08em;
-    color: #8BAEFF;
-    border: 1px solid rgba(139, 174, 255, 0.35);
-    background: rgba(59, 102, 184, 0.16);
-    border-radius: 999px;
-    padding: 6px 14px;
-  }
-  .slop h1 {
-    font-size: clamp(32px, 3.6vw, 48px);
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    background: linear-gradient(90deg, #FFFFFF, #8BAEFF, #F5AD32);
-    -webkit-background-clip: text;
-    color: transparent;
-  }
-  .slop p {
-    color: #9CA3AF;
-    font-size: 16px;
-    line-height: 1.65;
-    max-width: 48ch;
-  }
-  .slop .card {
-    background: #141B30;
-    border: 1px solid #26314F;
-    border-left: 4px solid #3B66B8;
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: 0 0 42px rgba(59, 102, 184, 0.28);
-  }
-  .slop .card h2 { font-size: 17px; color: #8BAEFF; margin-bottom: 6px; }
-  .slop .card p { font-size: 14px; color: #CBD5E1; }
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
 
-  /* ── AFTER: Enamel ─────────────────────────────────────────────────────── */
-  .enamel {
-    background: var(--sun);
-    color: var(--ink);
-  }
-  .enamel h1 {
-    font-size: clamp(44px, 5vw, 76px);
-    line-height: 0.96;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-  }
-  .enamel h1 em {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 400;
-    color: var(--cobalt);
-  }
-  .enamel .whisper {
-    font-size: clamp(17px, 1.35vw, 21px);
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .enamel .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .enamel .btn {
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 14px 26px;
-    border-radius: 999px;
-    background: var(--cobalt);
-    color: var(--cream);
-  }
-  .enamel .btn--paper {
-    background: var(--paper);
-    color: var(--ink);
-  }
-  .enamel .swatches {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding-top: 8px;
-  }
-  .enamel .swatch {
-    padding: 12px 20px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .swatch--sky { background: var(--sky); }
-  .swatch--rose { background: var(--rose); }
-  .swatch--sage { background: var(--sage); }
-</style>
+    /* BEFORE: Synthetic dark-mode AI slop (for visual contrast only — flagged by audit.py) */
+    .before {
+      background: #0b0d17;
+      color: #f8fafc;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .before .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin-bottom: 16px;
+    }
+
+    .before h2 {
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #a855f7, #ec4899, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .before p {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      max-width: 40ch;
+      margin: 0 auto 22px;
+    }
+
+    .before .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .before .box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .before .cta {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.65);
+    }
+
+    /* AFTER: Unconstrained Enamel — daylight ground, porcelain glaze, floating spatial craft, quiet copy */
+    .after {
+      position: relative;
+      min-height: 440px;
+      border-radius: 28px;
+      padding: clamp(28px, 4vw, 48px);
+      background:
+        radial-gradient(circle at 86% 18%, rgba(244, 185, 66, 0.34), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(29, 78, 216, 0.14), transparent 48%),
+        #fbf6ec;
+      overflow: hidden;
+      border: 1px solid rgba(23, 21, 18, 0.08);
+    }
+
+    .after .wordmark {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .after h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      max-width: 9ch;
+      margin-top: 28px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .after .action {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 26px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      position: relative;
+      z-index: 3;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 24px -10px rgba(28, 22, 14, 0.34);
+    }
+
+    /* Floating organic ceramic pebbles — zero grid boxes */
+    .pebble {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: -0.01em;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.72),
+        inset 0 -10px 20px rgba(32, 22, 10, 0.09),
+        0 18px 34px -16px rgba(32, 22, 10, 0.28);
+    }
+
+    .pebble-sun {
+      top: 34px;
+      right: 32px;
+      width: 142px;
+      height: 112px;
+      border-radius: 56% 44% 52% 48% / 48% 58% 42% 52%;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.55), transparent 52%),
+        var(--sun);
+      color: var(--ink);
+      transform: rotate(7deg);
+    }
+
+    .pebble-clay {
+      bottom: 42px;
+      right: 48px;
+      width: 158px;
+      height: 82px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 24% 22%, rgba(255, 255, 255, 0.42), transparent 54%),
+        var(--terracotta);
+      color: #fffdf8;
+      transform: rotate(-5deg);
+    }
+
+    .pebble-sage {
+      bottom: 138px;
+      right: 14px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.45), transparent 52%),
+        var(--sage);
+      color: #fffdf8;
+      transform: rotate(4deg);
+    }
+  </style>
 </head>
 <body>
-  <main class="split">
-    <section class="pane slop">
-      <div class="tag">Before · AI Slop</div>
-      <div class="eyebrow">// NEXT-GEN DOCUMENT WORKSPACE</div>
-      <div class="pill">AI-POWERED · ZERO CLOUD · 100% SEAMLESS</div>
-      <h1>Transform Physical Paper Into Intelligent Digital Assets</h1>
-      <p>Experience effortless, next-generation scanning and streamline your workflow with our powerful offline engine designed for modern productivity.</p>
-      <div class="card">
-        <h2>Smart Auto-Trim Technology</h2>
-        <p>Automatically detects document boundaries with intelligent edge recognition so every scan looks clean.</p>
+  <div class="compare">
+    <section>
+      <div class="label">Before — Generic AI Slop</div>
+      <div class="before">
+        <div class="pill">// NEXT-GEN ARTISAN PLATFORM</div>
+        <h2>Elevate Your Seamless Bakery Workflow</h2>
+        <p>Harness cutting-edge fermentation telemetry to unlock effortless, hyper-personalized sourdough experiences at unprecedented scale.</p>
+        <a class="cta" href="#">Get Started Free</a>
+        <div class="grid3">
+          <div class="box">AI Crumb Analytics</div>
+          <div class="box">Smart Oven Sync</div>
+          <div class="box">Cloud Levain OS</div>
+        </div>
       </div>
     </section>
 
-    <section class="pane enamel">
-      <div class="tag">After · Enamel</div>
-      <h1>Paper,<br>set <em>free.</em></h1>
-      <p class="whisper">Scan · Sign · Shrink · 100% offline.</p>
-      <div class="actions">
-        <a class="btn" href="#">App Store</a>
-        <a class="btn btn--paper" href="#">Google Play</a>
-      </div>
-      <div class="swatches">
-        <span class="swatch swatch--sky">Forms</span>
-        <span class="swatch swatch--rose">Ink-Lift</span>
-        <span class="swatch swatch--sage">Auto-Trim</span>
+    <section>
+      <div class="label">After — Enamel (Daylight + Porcelain Glaze + Floating Space)</div>
+      <div class="after">
+        <div class="wordmark">Hearth</div>
+        <h2>Stone-milled flour, baked at dawn.</h2>
+        <a class="action" href="#">Order a loaf</a>
+
+        <div class="pebble pebble-sun">06:00 bake</div>
+        <div class="pebble pebble-sage">Red Fife</div>
+        <div class="pebble pebble-clay">Wild starter</div>
       </div>
     </section>
-  </main>
+  </div>
 </body>
 </html>

@@ -1,15 +1,15 @@
 {
   "name": "enamel",
-  "version": "1.0.0",
-  "description": "Human-first design system, multi-platform token compiler, and anti-AI-slop auditor for websites and native apps.",
+  "version": "2.0.0",
+  "description": "Unconstrained human-first design philosophy, design-brief interpreter, porcelain glaze optics, and zero-dependency anti-AI-slop auditor (with optional platform adapters).",
   "license": "MIT",
   "keywords": [
     "design-system",
     "anti-ai-slop",
+    "unconstrained-layout",
+    "spatial-design",
+    "porcelain-glaze",
     "css",
-    "compose",
-    "swiftui",
-    "flutter",
     "copywriting",
     "oklch",
     "wcag"
@@ -17,7 +17,7 @@
   "skills": [
     "./skills/enamel",
     "./skills/enamel-web",
-    "./skills/enamel-app",
+    "./skills/enamel-native",
     "./skills/enamel-copy"
   ]
 }

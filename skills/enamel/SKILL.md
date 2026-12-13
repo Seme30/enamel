@@ -1,74 +1,76 @@
 ---
 name: enamel
 description: >-
-  Human-first design system, design-brief interpreter, and anti-AI-slop craft
-  for websites and native apps. Use when designing, building, or redesigning
-  landing pages, web apps, mobile apps (Android Compose, iOS SwiftUI, React
-  Native, Flutter), color palettes, CSS layouts, DESIGN.md files, or UI copy so
-  interfaces feel colorful, extraordinary, and human-made instead of
-  template-generated AI slop.
+  Unconstrained, human-first design philosophy and anti-AI-slop craft.
+  Use when designing, building, or redesigning websites, digital products,
+  color palettes, spatial layouts, visual craft, or UI copy so interfaces feel
+  joyful, sculptural, straightforward, and unmistakably made by a human rather
+  than generated from rigid templates.
 ---
 
 # Enamel
 
-Enamel is a design approach for interfaces that feel made by a person: solid,
-opaque color like enamelware and tooth enamel, organic human-rooted forms
-written by hand, and copy that stops talking the moment the user understands.
+Enamel is a human-first design craft named after natural tooth enamel and
+kiln-fired ceramic glaze: smooth, luminous, joyful color on the surface;
+honest, durable structure underneath.
+
+Enamel is **not** a fixed layout template. Never repeat the same stacked
+sections, rows, or columns across projects. Interpret each request from human
+nature, physical light, and unconstrained space.
 
 ## Step 1: Interpret the Request in Design Terms
 
-Never jump straight to code or stamp a single template onto every prompt. First
-read [references/interpret.md](./references/interpret.md) and write a 5-line
-**Enamel Brief** translating the user's plain-language intent into concrete
-design decisions:
+Before writing code, read [references/interpret.md](./references/interpret.md)
+and write a concise **5-Line Creative Brief**:
 
-1. **Mode** — **Showcase (Web)** for colorful full-bleed storytelling
-   ([references/web.md](./references/web.md)), or **Utility (App)** for quiet,
-   content-first daily software ([references/app.md](./references/app.md)).
-2. **Physical Metaphor** — One tangible material, craft object, or human/natural
-   form that drives custom SVG silhouettes, vessels, and rhythm (never generic
-   3D blobs or identical bento rectangles).
-3. **Palette** — Choose from [data/palettes.json](./data/palettes.json)
-   (`sunlit`, `ceramic`, `botanical`, `maritime`, `night-paper`) or a custom
-   OKLCH-verified daylight pigment set ([references/color.md](./references/color.md)).
-4. **Hierarchy** — What real media, specimen, or user content speaks first.
-5. **Copy Cut** — Which eyebrows, badges, and subtitles you will refuse to write
+1. **Posture** — Two continuous axes (not a rigid binary):
+   *Expressive ↔ Instrumental* and *Sculptural/Tactile ↔ Crisp/Quiet*.
+2. **Physical Metaphor** — One tangible material, natural form, or human ritual
+   that gives the work its geometry, light, and motion.
+3. **Spatial Architecture** — Pick an unconstrained topology from
+   [references/space.md](./references/space.md) (Atelier Table, Z-Plane Collage,
+   Pinned Depth Stage, Specimen Wall, Orbital Field, Horizon Drift, or Quiet
+   Workbench). Never default to stacked rectangular rows and columns.
+4. **Light & Pigment** — Unify color under one real-world light temperature
+   ([references/color.md](./references/color.md) and optional starter studies in
+   [data/palettes.json](./data/palettes.json)).
+5. **Copy Cut** — Start silent, earn every word
    ([references/copy.md](./references/copy.md)).
 
-## Five Non-Negotiable Rules
+## Five Pillars of Enamel Craft
 
-1. **Solid pigment, never synthetic gradients.** Matte daylight pigments with
-   verified OKLCH chroma ceilings. No gradient headlines, no chromatic glow
-   shadows, no neon dark-slate themes.
-2. **Cut every subtitle first.** Delete `// EYEBROW` labels, ALL-CAPS pills,
-   hero paragraphs, and helper text under obvious controls.
-3. **Show the real thing.** Real screenshots, looping product clips, custom
-   physical/anatomical SVG craft, and real user thumbnails beat icon-plus-text
-   feature cards.
-4. **Write fluid CSS by hand (web).** Skip Tailwind utility walls and fixed
-   `max-w-7xl mx-auto` boxes on showcase sites. Use semantic CSS with `clamp()`,
-   `vw` rhythm, and full-bleed `width: 100%` bands.
-5. **Use pre-AI names.** Name products, themes, and components with one plain
-   real-world noun (`Enamel`, `Carbon`, `Folio`) instead of two-word
-   `[Vibe]+[Tech]` compounds (`LuminaFlow`, `AuraUI`, `SunlitCraft`).
+1. **Unconstrained Space:** Treat the viewport as a physical room, gallery
+   wall, or studio table—not a vertical stack of `max-w-7xl` boxes. Use Z-depth,
+   overlap, negative space (*ma*), floating objects, and organic drift.
+2. **Blissful Daylight Pigment & Sculptural Light:** Colorful does not mean
+   neon AI slop. Use mineral and gouache pigments unified by real sunlight,
+   layered warm shadows, and subtle porcelain specular luster—never electric
+   purple-cyan text gradients or laser glow shadows.
+3. **Real Tactile Artifacts:** Prefer sunlit photography, sculptural 3D-lit
+   forms, living typography, and real user content over flat cartoon clipart or
+   icon-plus-paragraph feature cards.
+4. **Mute-Button Copy:** Delete decorative `// EYEBROW` labels, ALL-CAPS hype
+   pills, and helper subtitles under obvious controls. Keep honest prose only
+   where the subject genuinely invites reading.
+5. **Pre-AI Naming:** Name products, themes, and classes with single grounded
+   real-world nouns (`Enamel`, `Kiln`, `Loom`, `Folio`) instead of two-word
+   `[Vibe]+[Tech]` compounds (`LuminaFlow`, `AuraUI`, `NexusKit`).
 
 ## Workflow
 
-1. **Write the 5-line Enamel Brief** ([references/interpret.md](./references/interpret.md)).
-2. **Compile platform tokens & `DESIGN.md`** (CSS, Compose, SwiftUI, Flutter,
-   React Native, `DESIGN.md`):
+1. **Write the 5-Line Creative Brief** ([references/interpret.md](./references/interpret.md)).
+2. **Choose a spatial composition** that fits the subject—never recycle a
+   previous layout ([references/space.md](./references/space.md)).
+3. **Craft tactile light, pigment, and typography by hand**—skip Tailwind
+   utility walls on expressive web work.
+4. **Optional platform adapters:** Only when exporting tokens or targeting
+   specific mobile/web frameworks, load [adapters/web-css.md](./adapters/web-css.md)
+   or [adapters/native-mobile.md](./adapters/native-mobile.md), or run
+   `./adapters/compile_tokens.py`.
+5. **Audit against real AI slop** (never blocks sculptural lighting or genuine
+   editorial prose):
    ```bash
-   python3 ./scripts/compile_tokens.py --list
-   python3 ./scripts/compile_tokens.py --palette sunlit --mode showcase --out ./theme
+   python3 ./scripts/audit.py <target-dir>
    ```
-3. **Build with real media, metaphor-driven shapes, and bare labels** — zero
-   filler paragraphs, zero decorative badges.
-4. **Run the Enamel audit** (pure Python stdlib: OKLCH neon guard, WCAG
-   contrast, Tailwind box/utility-wall checks, copy bloat, native mobile checks):
-   ```bash
-   python3 ./scripts/audit.py <target-dir> --mode auto
-   python3 ./scripts/audit.py --check-palettes
-   ```
-5. **Human check** — inspect the rendered UI (calibrate against
-   [examples/before-after.html](./examples/before-after.html)) and delete any
-   element that cannot explain its job in five words.
+6. **Human check** — inspect the rendered view, verify every element earns its
+   space, and ensure nothing feels boxed into a generic grid.
