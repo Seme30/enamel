@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canopy — Living Greenery Civilization · Enamel Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --limestone: #f3f6ee;
+      --cream: #fafdf6;
+      --cedar: #142419;
+      --moss-muted: #4b6150;
+      --leaf: #1e6b47;
+      --pollen: #e5b43b;
+      --clay: #cf663f;
+      --water: #3a7b82;
+      --hairline: rgba(20, 36, 25, 0.12);
+      --display: "Fraunces", Georgia, serif;
+      --body: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--limestone); }
+
+    body {
+      background: var(--limestone);
+      color: var(--cedar);
+      font-family: var(--body);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 120px;
+    }
+
+    /* Filtered morning sunlight through foliage */
+    .sunbeams {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(56vw 56vw at 80% 10%, rgba(229, 180, 59, 0.22), transparent 60%),
+        radial-gradient(50vw 50vw at 12% 68%, rgba(30, 107, 71, 0.11), transparent 62%);
+    }
+
+    /* UNIQUE NAV PARADIGM: Floating Bottom-Center Botanical Glass Dock */
+    .botanical-dock {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(18px, 3vw, 30px);
+      transform: translateX(-50%);
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(250, 253, 246, 0.88);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 20px 44px -14px rgba(20, 36, 25, 0.28);
+    }
+
+    .dock-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      background: var(--limestone);
+      text-decoration: none;
+      color: var(--cedar);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .dock-link {
+      text-decoration: none;
+      color: var(--moss-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .dock-link:hover {
+      background: var(--leaf);
+      color: #ffffff;
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--hairline);
+      margin: 0 2px;
+    }
+
+    /* Subtle top-right world switcher */
+    .world-hop {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      z-index: 65;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(250, 253, 246, 0.84);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline);
+    }
+
+    .world-hop a {
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--moss-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .world-hop a.active { background: var(--leaf); color: #ffffff; }
+
+    main { position: relative; z-index: 2; }
+
+    /* VALLEY CREST HERO */
+    .valley-hero {
+      padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 56px) 48px;
+    }
+
+    .arch-panorama {
+      position: relative;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 32px 70px -24px rgba(20, 36, 25, 0.34);
+    }
+
+    .arch-panorama img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 76svh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .arch-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(16, 28, 20, 0.72) 0%, rgba(16, 28, 20, 0.12) 48%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(28px, 5vw, 64px);
+      color: #fafdf6;
+    }
+
+    .arch-veil h1 {
+      font-family: var(--display);
+      font-size: clamp(3.6rem, 9vw, 8rem);
+      font-weight: 600;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+    }
+
+    .arch-veil p {
+      font-size: clamp(1.06rem, 1.7vw, 1.32rem);
+      max-width: 38ch;
+      margin-top: 14px;
+      opacity: 0.92;
+    }
+
+    /* INTERACTIVE TERRACED ELEVATION EXPLORER */
+    .terraces {
+      padding: clamp(48px, 7vh, 88px) clamp(24px, 5vw, 76px);
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .terrace-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .terrace-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-radius: 26px;
+      border: 1px solid var(--hairline);
+      background: var(--cream);
+      color: var(--cedar);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.35s var(--ease), background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .terrace-tab:hover { transform: translateX(8px); }
+
+    .terrace-tab[aria-pressed="true"] {
+      background: var(--leaf);
+      color: #ffffff;
+      border-color: transparent;
+      transform: translateX(12px);
+    }
+
+    .terrace-name {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    .terrace-elev {
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .terrace-plate {
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+      border-radius: 36px;
+      padding: clamp(28px, 4vw, 48px);
+      box-shadow: 0 24px 50px -22px rgba(20, 36, 25, 0.22);
+    }
+
+    .plate-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--pollen);
+      color: var(--cedar);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .terrace-plate h2 {
+      font-family: var(--display);
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      line-height: 1.04;
+      margin-bottom: 14px;
+    }
+
+    .terrace-plate p {
+      color: var(--moss-muted);
+      font-size: 1.05rem;
+      margin-bottom: 26px;
+      max-width: 44ch;
+    }
+
+    .living-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .living-pill {
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: var(--limestone);
+      border: 1px solid var(--hairline);
+    }
+
+    .living-pill strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 1.3rem;
+      color: var(--leaf);
+    }
+
+    .living-pill span {
+      font-size: 0.78rem;
+      color: var(--moss-muted);
+    }
+
+    /* FLOATING GARDEN COMMONS STONES */
+    .commons {
+      padding: clamp(24px, 5vh, 56px) clamp(24px, 5vw, 76px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .garden-stone {
+      flex: 1 1 260px;
+      padding: 28px;
+      border-radius: 34px 12px 34px 12px;
+      background: var(--cream);
+      border: 1px solid var(--hairline);
+    }
+
+    .garden-stone:nth-child(2) {
+      background: var(--clay);
+      color: #fffdf8;
+      border-color: transparent;
+      border-radius: 12px 34px 12px 34px;
+      transform: translateY(14px);
+    }
+
+    .garden-stone:nth-child(3) {
+      background: var(--water);
+      color: #fafdf6;
+      border-color: transparent;
+    }
+
+    .garden-stone h3 {
+      font-family: var(--display);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .garden-stone p {
+      font-size: 0.94rem;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 860px) {
+      .terraces { grid-template-columns: 1fr; }
+      .garden-stone:nth-child(2) { transform: none; }
+      .world-hop { display: none; }
+      .botanical-dock { max-width: 94vw; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sunbeams" aria-hidden="true"></div>
+
+  <nav class="world-hop" aria-label="Switch showcase world">
+    <a href="galactic.html">Astrolabe</a>
+    <a href="desert.html">Silt</a>
+    <a class="active" href="greenery.html">Canopy</a>
+    <a href="wasteland.html">Rust</a>
+  </nav>
+
+  <!-- Floating Bottom-Center Botanical Glass Dock -->
+  <nav class="botanical-dock" aria-label="Canopy elevation navigation">
+    <a class="dock-home" href="../index.html">
+      <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M15 9C10 9 7 13.5 7 19.5C7 27 10.5 36 15.5 36C18.2 36 19.6 30.5 22 30.5C24.4 30.5 25.8 36 28.5 36C33.5 36 37 27 37 19.5C37 13.5 34 9 29 9C26 9 24 10.8 22 10.8C20 10.8 18 9 15 9Z" fill="#FAFDF6" stroke="#142419" stroke-width="2.6"/>
+        <path d="M14.3 15.2C12.7 17.3 12.2 20.5 13.0 23.6" stroke="#1E6B47" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span>Enamel</span>
+    </a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <a class="dock-link" href="#valley">Valley</a>
+    <a class="dock-link" href="#terraces">Terraces</a>
+    <a class="dock-link" href="#commons">Commons</a>
+  </nav>
+
+  <main>
+    <section class="valley-hero" id="valley">
+      <div class="arch-panorama">
+        <img src="../assets/world-greenery.jpg" alt="Sunlit terraced limestone arches, hanging moss gardens, wooden footbridges, and misty waterfalls" />
+        <div class="arch-veil">
+          <h1>Canopy</h1>
+          <p>Limestone arches, gravity-fed waterfalls, and living cedar terraces where architecture grows at the pace of rain.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="terraces" id="terraces" aria-label="Living civilization layers">
+      <div class="terrace-stack">
+        <button class="terrace-tab" data-layer="crown" aria-pressed="true" type="button">
+          <span class="terrace-name">Orchard Crown</span>
+          <span class="terrace-elev">180m · Sun</span>
+        </button>
+        <button class="terrace-tab" data-layer="bridge" aria-pressed="false" type="button">
+          <span class="terrace-name">Timber Bridges</span>
+          <span class="terrace-elev">95m · Mist</span>
+        </button>
+        <button class="terrace-tab" data-layer="aqueduct" aria-pressed="false" type="button">
+          <span class="terrace-name">Falls &amp; Aqueducts</span>
+          <span class="terrace-elev">35m · Flow</span>
+        </button>
+        <button class="terrace-tab" data-layer="vault" aria-pressed="false" type="button">
+          <span class="terrace-name">Limestone Vaults</span>
+          <span class="terrace-elev">0m · Shade</span>
+        </button>
+      </div>
+
+      <article class="terrace-plate">
+        <span class="plate-badge" id="lBadge">180m · Morning Light</span>
+        <h2 id="lTitle">Orchard Crown</h2>
+        <p id="lDesc">Fig, olive, and laurel groves line the cliff rim. Terracotta catch-basins guide morning dew directly into the stone irrigation channels below.</p>
+        <div class="living-metrics">
+          <div class="living-pill">
+            <strong id="lMetric1">11.4 hrs</strong>
+            <span id="lLabel1">Direct sun</span>
+          </div>
+          <div class="living-pill">
+            <strong id="lMetric2">42 species</strong>
+            <span id="lLabel2">Edible canopy</span>
+          </div>
+          <div class="living-pill">
+            <strong id="lMetric3">19°C</strong>
+            <span id="lLabel3">Leaf shade</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="commons" id="commons">
+      <div class="garden-stone">
+        <h3>Hand-cut stone</h3>
+        <p>Every balustrade is quarried from the gorge itself—warm cream limestone that holds moss without crumbling.</p>
+      </div>
+      <div class="garden-stone">
+        <h3>Kiln-fired vessels</h3>
+        <p>Terracotta jars cool drinking water by evaporation along every shaded colonnade.</p>
+      </div>
+      <div class="garden-stone">
+        <h3>Zero engines</h3>
+        <p>Gravity moves every drop of river mist from upper orchard springs down to the cool mill pools.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LAYERS = {
+        crown:    { badge: "180m · Morning Light", title: "Orchard Crown", desc: "Fig, olive, and laurel groves line the cliff rim. Terracotta catch-basins guide morning dew directly into the stone irrigation channels below.", m1: "11.4 hrs", l1: "Direct sun", m2: "42 species", l2: "Edible canopy", m3: "19°C", l3: "Leaf shade" },
+        bridge:   { badge: "95m · Canyon Crossing", title: "Timber Bridges", desc: "Mortise-and-tenon cedar spans link east and west cloisters above the waterfall spray, flexing gently in canyon breezes.", m1: "4 spans", l1: "Cedar joinery", m2: "68%", l2: "Mist humidity", m3: "17°C", l3: "Breeze cool" },
+        aqueduct: { badge: "35m · Hydro Commons", title: "Falls & Aqueducts", desc: "Stepped stone spillways aerate mountain snowmelt while turning quiet wooden grain wheels tucked beneath the arches.", m1: "3,400 L/m", l1: "Spring flow", m2: "3 tiers", l2: "Stone cascades", m3: "13°C", l3: "River water" },
+        vault:    { badge: "0m · Seed Library", title: "Limestone Vaults", desc: "Cool vaulted cellars carved behind the arches store heirloom seeds, dried herbs, and clay amphorae year-round.", m1: "12°C", l1: "Cellar steady", m2: "1,800+", l2: "Seed jars", m3: "320 yrs", l3: "Vault age" }
+      };
+
+      document.querySelectorAll("[data-layer]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const d = LAYERS[btn.dataset.layer];
+          if (!d) return;
+          document.querySelectorAll("[data-layer]").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          document.getElementById("lBadge").textContent = d.badge;
+          document.getElementById("lTitle").textContent = d.title;
+          document.getElementById("lDesc").textContent = d.desc;
+          document.getElementById("lMetric1").textContent = d.m1;
+          document.getElementById("lLabel1").textContent = d.l1;
+          document.getElementById("lMetric2").textContent = d.m2;
+          document.getElementById("lLabel2").textContent = d.l2;
+          document.getElementById("lMetric3").textContent = d.m3;
+          document.getElementById("lLabel3").textContent = d.l3;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

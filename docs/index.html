@@ -839,7 +839,167 @@
     }
 
     /* =====================================================================
-       PART III: QUIET COLOPHON + FLOATING TOKENS & AUDIT DRAWER
+       PART III: FOUR WORLDS — UNCONSTRAINED SPECIMEN WALL (ZERO UNIFORM GRID)
+       ===================================================================== */
+    .worlds-stage {
+      position: relative;
+      z-index: 2;
+      padding: clamp(44px, 7vh, 88px) clamp(22px, 5vw, 72px) clamp(64px, 9vh, 112px);
+    }
+
+    .worlds-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+
+    .worlds-head h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .worlds-head p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 34ch;
+    }
+
+    /* Asymmetric staggered specimen field — 4 distinct shapes, tilts & materials */
+    .worlds-field {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(24px, 3.6vw, 48px);
+      align-items: start;
+    }
+
+    .world-portal {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      transition: transform 0.55s var(--ease-glaze), box-shadow 0.55s var(--ease-glaze);
+    }
+
+    .world-portal img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-glaze);
+    }
+
+    .world-portal:hover img {
+      transform: scale(1.04);
+    }
+
+    .portal-media {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portal-meta {
+      padding: 18px 22px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+
+    .portal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .portal-sub {
+      font-size: 0.84rem;
+      margin-top: 6px;
+      opacity: 0.82;
+    }
+
+    .nav-tag {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      opacity: 0.82;
+    }
+
+    /* 1. Astrolabe — Galactic Observatory Dome */
+    .portal-galactic {
+      grid-column: 1 / 7;
+      background: #121726;
+      color: #f3ebd8;
+      border-radius: 220px 220px 28px 28px / 150px 150px 28px 28px;
+      border: 1px solid rgba(223, 176, 76, 0.36);
+      overflow: hidden;
+      transform: rotate(-1.6deg);
+      box-shadow: 0 32px 64px -22px var(--umber-deep);
+    }
+
+    .portal-galactic .portal-media img { aspect-ratio: 16 / 10; }
+    .portal-galactic:hover { transform: rotate(-0.4deg) translateY(-8px); }
+
+    /* 2. Silt — Soulless Desert Horizon Slab (offset downward) */
+    .portal-desert {
+      grid-column: 7 / 13;
+      margin-top: clamp(36px, 6vw, 84px);
+      background: #faf6ee;
+      color: #211a14;
+      border-radius: 8px;
+      border: 1px solid rgba(33, 26, 20, 0.18);
+      overflow: hidden;
+      transform: rotate(1.4deg);
+      box-shadow: 0 28px 56px -22px var(--umber-deep);
+    }
+
+    .portal-desert .portal-media img { aspect-ratio: 16 / 9; }
+    .portal-desert:hover { transform: rotate(0.3deg) translateY(-8px); }
+
+    /* 3. Canopy — Lush Greenery Terraced Arch */
+    .portal-greenery {
+      grid-column: 2 / 8;
+      margin-top: clamp(-12px, -2vw, -28px);
+      background: #fafdf6;
+      color: #142419;
+      border-radius: 54px 16px 54px 16px;
+      border: 1px solid rgba(20, 36, 25, 0.14);
+      overflow: hidden;
+      transform: rotate(1.1deg);
+      box-shadow: 0 30px 60px -22px var(--umber-deep);
+    }
+
+    .portal-greenery .portal-media img { aspect-ratio: 16 / 10; }
+    .portal-greenery:hover { transform: rotate(0deg) translateY(-8px); }
+
+    /* 4. Rust — Post-Apocalyptic Welded Steel Plate */
+    .portal-wasteland {
+      grid-column: 8 / 13;
+      margin-top: clamp(18px, 3vw, 44px);
+      background: #1b1815;
+      color: #f4ecd9;
+      border-radius: 4px;
+      border: 3px solid #1b1815;
+      box-shadow: 10px 10px 0 #b8431f;
+      overflow: hidden;
+      transform: rotate(-2.2deg);
+    }
+
+    .portal-wasteland .portal-media img { aspect-ratio: 16 / 10; }
+    .portal-wasteland .nav-tag { border-radius: 2px; background: #e69f22; color: #1b1815; border-color: #1b1815; opacity: 1; font-weight: 700; }
+    .portal-wasteland:hover { transform: rotate(-0.6deg) translate(-2px, -8px); box-shadow: 13px 13px 0 #b8431f; }
+
+    /* =====================================================================
+       PART IV: QUIET COLOPHON + FLOATING TOKENS & AUDIT DRAWER
        ===================================================================== */
     .colophon {
       position: relative;
@@ -1087,6 +1247,17 @@
       .table-controls {
         display: none;
       }
+
+      .worlds-field {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .world-portal {
+        margin-top: 0 !important;
+        transform: none !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1199,6 +1370,7 @@
           <span class="copy-tag" id="copyTag">Copy</span>
         </button>
         <a class="studio-cue" href="#atelier">Touch the table ↓</a>
+        <a class="studio-cue" href="#worlds">Four worlds ↓</a>
       </div>
     </section>
 
@@ -1277,6 +1449,68 @@
             <li><span class="brief-key">Copy cut</span><span class="brief-val" id="bCopy">Bake time, grain, price. Zero origin essays.</span></li>
           </ul>
         </aside>
+      </div>
+    </section>
+
+    <!-- PART III: Four Worlds, One Philosophy (Unconstrained Specimen Wall) -->
+    <section class="worlds-stage" id="worlds" aria-label="Four distinct Enamel world showcases">
+      <header class="worlds-head">
+        <h2>Four worlds, one craft</h2>
+        <p>Same human-first discipline—four completely different sectors, spatial architectures, and floating navs. Step inside any world.</p>
+      </header>
+
+      <div class="worlds-field">
+        <a class="world-portal portal-galactic" href="worlds/galactic.html">
+          <div class="portal-media">
+            <img src="assets/world-galactic.jpg" alt="Astrolabe galactic observatory: brushed brass armillary sphere under deep starry mountain night" loading="lazy" />
+          </div>
+          <div class="portal-meta">
+            <div>
+              <div class="portal-title">Astrolabe</div>
+              <div class="portal-sub">Galactic observatory · Brass, alabaster &amp; mineral night</div>
+            </div>
+            <span class="nav-tag">Orbital compass</span>
+          </div>
+        </a>
+
+        <a class="world-portal portal-desert" href="worlds/desert.html">
+          <div class="portal-media">
+            <img src="assets/world-desert.jpg" alt="Silt alkali desert: solitary sandstone monolith casting crisp shadow across empty salt flats" loading="lazy" />
+          </div>
+          <div class="portal-meta">
+            <div>
+              <div class="portal-title">Silt</div>
+              <div class="portal-sub">Soulless alkali desert · Vast silence &amp; sun azimuth</div>
+            </div>
+            <span class="nav-tag">Margin spine</span>
+          </div>
+        </a>
+
+        <a class="world-portal portal-greenery" href="worlds/greenery.html">
+          <div class="portal-media">
+            <img src="assets/world-greenery.jpg" alt="Canopy greenery civilization: sunlit limestone arches, hanging gardens, wooden bridges, and waterfalls" loading="lazy" />
+          </div>
+          <div class="portal-meta">
+            <div>
+              <div class="portal-title">Canopy</div>
+              <div class="portal-sub">Living greenery civilization · Terraced stone &amp; mist</div>
+            </div>
+            <span class="nav-tag">Floating dock</span>
+          </div>
+        </a>
+
+        <a class="world-portal portal-wasteland" href="worlds/wasteland.html">
+          <div class="portal-media">
+            <img src="assets/world-wasteland.jpg" alt="Rust post-apocalyptic wasteland: welded steel V8 desert interceptor kicking up sunlit golden dust" loading="lazy" />
+          </div>
+          <div class="portal-meta">
+            <div>
+              <div class="portal-title">RUST</div>
+              <div class="portal-sub">Post-apocalyptic wasteland · Welded iron &amp; dust</div>
+            </div>
+            <span class="nav-tag">Riveted rail</span>
+          </div>
+        </a>
       </div>
     </section>
   </main>

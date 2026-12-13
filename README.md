@@ -60,8 +60,9 @@ enamel/
 │   ├── marketplace.json
 │   └── plugin.json
 ├── docs/
-│   ├── index.html                           # Unconstrained floating spatial showcase
-│   └── assets/                              # Sunlit porcelain & human studio imagery
+│   ├── index.html                           # Unconstrained floating studio showcase
+│   ├── worlds/                              # 4 distinct live worlds (galactic, desert, greenery, wasteland)
+│   └── assets/                              # Sunlit porcelain, human & world studio imagery
 ├── skills/
 │   ├── enamel/
 │   │   ├── SKILL.md                         # Universal core design skill

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-hour="noon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silt — Alkali Desert · Enamel Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sand: #f3ece0;
+      --salt: #faf6ee;
+      --umber: #211a14;
+      --dust: #695c4f;
+      --ochre: #c8984e;
+      --rust: #a94726;
+      --line: rgba(33, 26, 20, 0.14);
+      --shadow-angle: 18deg;
+      --serif: "Newsreader", Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-hour="dawn"] {
+      --sand: #efe8df;
+      --salt: #f8f4ee;
+      --umber: #231e1b;
+      --dust: #6c625b;
+      --ochre: #b78e66;
+      --rust: #994932;
+    }
+
+    [data-hour="dusk"] {
+      --sand: #e8d5c1;
+      --salt: #f4e6d6;
+      --umber: #261710;
+      --dust: #6e4f3f;
+      --ochre: #c77b3d;
+      --rust: #963518;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--sand); }
+
+    body {
+      background: var(--sand);
+      color: var(--umber);
+      font-family: var(--serif);
+      line-height: 1.5;
+      overflow-x: hidden;
+      transition: background-color 0.8s var(--ease), color 0.6s ease;
+    }
+
+    /* UNIQUE NAV PARADIGM: Floating Vertical Left Margin Spine (Zero horizontal header!) */
+    .margin-spine {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 62px;
+      z-index: 70;
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--sand) 82%, transparent);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 24px;
+    }
+
+    .spine-home {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--salt);
+      text-decoration: none;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .spine-home:hover { transform: scale(1.1); }
+
+    .spine-ticks {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .spine-ticks a {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--dust);
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+
+    .spine-ticks a:hover { color: var(--rust); }
+
+    .spine-lat {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--dust);
+      letter-spacing: 0.1em;
+    }
+
+    /* Quiet world switcher tucked top-right */
+    .world-hop {
+      position: fixed;
+      top: 22px;
+      right: 28px;
+      z-index: 65;
+      display: flex;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+    }
+
+    .world-hop a {
+      text-decoration: none;
+      color: var(--dust);
+      padding-bottom: 3px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .world-hop a:hover { color: var(--umber); }
+    .world-hop a.active { color: var(--umber); border-color: var(--rust); }
+
+    main {
+      margin-left: 62px;
+    }
+
+    /* VAST HORIZON OPENING — Extreme Silence & Negative Space */
+    .horizon-opening {
+      min-height: 92svh;
+      padding: clamp(72px, 11vh, 128px) clamp(28px, 6vw, 96px) clamp(48px, 7vh, 84px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .monolith-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .monolith-head h1 {
+      font-size: clamp(4.8rem, 13vw, 12rem);
+      font-weight: 300;
+      line-height: 0.84;
+      letter-spacing: -0.04em;
+    }
+
+    .desert-whisper {
+      max-width: 30ch;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      font-style: italic;
+      color: var(--dust);
+      padding-bottom: 10px;
+    }
+
+    /* Wide sunlit horizon frame */
+    .salt-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .salt-frame img {
+      width: 100%;
+      aspect-ratio: 21 / 10;
+      object-fit: cover;
+      object-position: center 54%;
+      display: block;
+      transition: filter 0.8s var(--ease);
+    }
+
+    [data-hour="dawn"] .salt-frame img { filter: contrast(0.95) brightness(1.03) saturate(0.84); }
+    [data-hour="dusk"] .salt-frame img { filter: sepia(0.22) contrast(1.08) brightness(0.93); }
+
+    /* Interactive Sun Azimuth Ribbon */
+    .sun-ribbon {
+      padding: clamp(56px, 9vh, 112px) clamp(28px, 6vw, 96px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(32px, 6vw, 92px);
+      align-items: start;
+    }
+
+    .hour-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hour-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      width: 100%;
+      padding: 16px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      color: var(--dust);
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.25s ease, padding-left 0.35s var(--ease);
+    }
+
+    .hour-btn span {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    .hour-btn[aria-pressed="true"] {
+      color: var(--umber);
+      border-bottom-color: var(--rust);
+      padding-left: 12px;
+    }
+
+    .field-reading {
+      padding: clamp(28px, 4vw, 52px);
+      background: var(--salt);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+
+    .reading-coords {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--rust);
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+
+    .reading-quote {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 300;
+      line-height: 1.24;
+      margin-bottom: 28px;
+    }
+
+    .reading-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--dust);
+    }
+
+    /* DIAGONAL MARKER STONES */
+    .distance-band {
+      padding: clamp(48px, 8vh, 96px) clamp(28px, 6vw, 96px) clamp(88px, 12vh, 140px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .marker {
+      padding-top: 22px;
+      border-top: 2px solid var(--umber);
+    }
+
+    .marker:nth-child(2) { margin-top: 44px; }
+    .marker:nth-child(3) { margin-top: 88px; }
+
+    .marker-km {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--rust);
+      margin-bottom: 10px;
+    }
+
+    .marker h3 {
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .marker p {
+      color: var(--dust);
+      font-size: 1.04rem;
+    }
+
+    @media (max-width: 860px) {
+      .margin-spine {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: 54px;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 0 18px;
+      }
+      .spine-ticks { flex-direction: row; gap: 16px; }
+      .spine-ticks a { writing-mode: horizontal-tb; transform: none; }
+      .spine-lat, .world-hop { display: none; }
+      main { margin-left: 0; padding-top: 54px; }
+      .sun-ribbon, .distance-band { grid-template-columns: 1fr; }
+      .marker:nth-child(2), .marker:nth-child(3) { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Vertical Margin Spine Nav -->
+  <aside class="margin-spine" aria-label="Desert milepost navigation">
+    <a class="spine-home" href="../index.html" title="Back to Enamel">
+      <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M15 9C10 9 7 13.5 7 19.5C7 27 10.5 36 15.5 36C18.2 36 19.6 30.5 22 30.5C24.4 30.5 25.8 36 28.5 36C33.5 36 37 27 37 19.5C37 13.5 34 9 29 9C26 9 24 10.8 22 10.8C20 10.8 18 9 15 9Z" fill="#FAF6EE" stroke="#211A14" stroke-width="2.6"/>
+        <path d="M14.3 15.2C12.7 17.3 12.2 20.5 13.0 23.6" stroke="#A94726" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav class="spine-ticks">
+      <a href="#horizon">00 KM · Flat</a>
+      <a href="#sun">18 KM · Light</a>
+      <a href="#stones">42 KM · Stones</a>
+    </nav>
+    <div class="spine-lat">23.4° N · 05.1° E</div>
+  </aside>
+
+  <nav class="world-hop" aria-label="Switch showcase world">
+    <a href="galactic.html">Astrolabe</a>
+    <a class="active" href="desert.html">Silt</a>
+    <a href="greenery.html">Canopy</a>
+    <a href="wasteland.html">Rust</a>
+  </nav>
+
+  <main>
+    <section class="horizon-opening" id="horizon">
+      <div class="monolith-head">
+        <h1>Silt</h1>
+        <p class="desert-whisper">Forty kilometers of dry salt crust, one standing stone, and wind that erases every footprint by noon.</p>
+      </div>
+
+      <figure class="salt-frame">
+        <img src="../assets/world-desert.jpg" alt="Solitary weathered sandstone monolith casting a long crisp shadow across pale alkali salt flat and sand dunes" />
+      </figure>
+    </section>
+
+    <section class="sun-ribbon" id="sun" aria-label="Desert daylight shifts">
+      <div class="hour-controls">
+        <button class="hour-btn" data-set-hour="dawn" aria-pressed="false" type="button">
+          Cold Dawn <span>05:40 · 9°C</span>
+        </button>
+        <button class="hour-btn" data-set-hour="noon" aria-pressed="true" type="button">
+          Salt Noon <span>13:00 · 41°C</span>
+        </button>
+        <button class="hour-btn" data-set-hour="dusk" aria-pressed="false" type="button">
+          Red Dusk <span>18:20 · 28°C</span>
+        </button>
+      </div>
+
+      <article class="field-reading">
+        <div class="reading-coords" id="sCoords">13:00 · AZIMUTH 179° · ZERO CLOUD</div>
+        <p class="reading-quote" id="sQuote">
+          “The salt pan turns bright as bone. Shadow shrinks to a knife-edge beneath the standing sandstone.”
+        </p>
+        <div class="reading-stats">
+          <span id="sWind">WIND 11 KT W</span>
+          <span id="sVis">VISIBILITY 38 KM</span>
+          <span id="sAir">HUMIDITY 6%</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="distance-band" id="stones">
+      <div class="marker">
+        <div class="marker-km">MILEPOST 00</div>
+        <h3>Alkali Crust</h3>
+        <p>Hexagonal salt plates dry enough to ring like unglazed ceramic underfoot.</p>
+      </div>
+      <div class="marker">
+        <div class="marker-km">MILEPOST 18</div>
+        <h3>Standing Monolith</h3>
+        <p>Four meters of wind-cut sandstone marking the buried caravan cistern.</p>
+      </div>
+      <div class="marker">
+        <div class="marker-km">MILEPOST 42</div>
+        <h3>Empty Horizon</h3>
+        <p>Nothing vertical remains. Space itself becomes the architecture.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const HOURS = {
+        dawn: {
+          coords: "05:40 · AZIMUTH 084° · BLUE MIST",
+          quote: "“Frost crystals cling to the north face of the monolith for eleven minutes before the sun burns them dry.”",
+          wind: "WIND 4 KT N", vis: "VISIBILITY 62 KM", air: "HUMIDITY 14%"
+        },
+        noon: {
+          coords: "13:00 · AZIMUTH 179° · ZERO CLOUD",
+          quote: "“The salt pan turns bright as bone. Shadow shrinks to a knife-edge beneath the standing sandstone.”",
+          wind: "WIND 11 KT W", vis: "VISIBILITY 38 KM", air: "HUMIDITY 6%"
+        },
+        dusk: {
+          coords: "18:20 · AZIMUTH 268° · RED HAZE",
+          quote: "“One sandstone pillar throws a forty-meter umber blade across the ripples until the floor cools.”",
+          wind: "WIND 19 KT SW", vis: "VISIBILITY 22 KM", air: "HUMIDITY 8%"
+        }
+      };
+
+      document.querySelectorAll("[data-set-hour]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const h = btn.dataset.setHour;
+          const data = HOURS[h];
+          if (!data) return;
+          document.documentElement.setAttribute("data-hour", h);
+          document.querySelectorAll("[data-set-hour]").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+          document.getElementById("sCoords").textContent = data.coords;
+          document.getElementById("sQuote").textContent = data.quote;
+          document.getElementById("sWind").textContent = data.wind;
+          document.getElementById("sVis").textContent = data.vis;
+          document.getElementById("sAir").textContent = data.air;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
