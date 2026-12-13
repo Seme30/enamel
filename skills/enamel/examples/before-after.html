@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enamel — Before &amp; After Specimen</title>
+<style>
+  :root {
+    --cream: #FBF6EC;
+    --paper: #FFFDF8;
+    --sun: #F8DF83;
+    --sky: #9ACBE6;
+    --rose: #EBA69B;
+    --sage: #AFCE98;
+    --cobalt: #1E4282;
+    --ink: #1E1A17;
+    --muted: #5A5046;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --sans: 'Avenir Next', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; }
+  }
+
+  .pane {
+    padding: clamp(32px, 4.5vw, 68px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .tag {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ── BEFORE: AI Slop ───────────────────────────────────────────────────── */
+  .slop {
+    background: #0B1020;
+    color: #F3F4F6;
+  }
+  .slop .eyebrow {
+    font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.12em;
+    color: #F5AD32;
+  }
+  .slop .pill {
+    align-self: flex-start;
+    font: 600 11px ui-monospace, Menlo, monospace;
+    letter-spacing: 0.08em;
+    color: #8BAEFF;
+    border: 1px solid rgba(139, 174, 255, 0.35);
+    background: rgba(59, 102, 184, 0.16);
+    border-radius: 999px;
+    padding: 6px 14px;
+  }
+  .slop h1 {
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #FFFFFF, #8BAEFF, #F5AD32);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .slop p {
+    color: #9CA3AF;
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 48ch;
+  }
+  .slop .card {
+    background: #141B30;
+    border: 1px solid #26314F;
+    border-left: 4px solid #3B66B8;
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 0 42px rgba(59, 102, 184, 0.28);
+  }
+  .slop .card h2 { font-size: 17px; color: #8BAEFF; margin-bottom: 6px; }
+  .slop .card p { font-size: 14px; color: #CBD5E1; }
+
+  /* ── AFTER: Enamel ─────────────────────────────────────────────────────── */
+  .enamel {
+    background: var(--sun);
+    color: var(--ink);
+  }
+  .enamel h1 {
+    font-size: clamp(44px, 5vw, 76px);
+    line-height: 0.96;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .enamel h1 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--cobalt);
+  }
+  .enamel .whisper {
+    font-size: clamp(17px, 1.35vw, 21px);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .enamel .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .enamel .btn {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--cobalt);
+    color: var(--cream);
+  }
+  .enamel .btn--paper {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .enamel .swatches {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+  .enamel .swatch {
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .swatch--sky { background: var(--sky); }
+  .swatch--rose { background: var(--rose); }
+  .swatch--sage { background: var(--sage); }
+</style>
+</head>
+<body>
+  <main class="split">
+    <section class="pane slop">
+      <div class="tag">Before · AI Slop</div>
+      <div class="eyebrow">// NEXT-GEN DOCUMENT WORKSPACE</div>
+      <div class="pill">AI-POWERED · ZERO CLOUD · 100% SEAMLESS</div>
+      <h1>Transform Physical Paper Into Intelligent Digital Assets</h1>
+      <p>Experience effortless, next-generation scanning and streamline your workflow with our powerful offline engine designed for modern productivity.</p>
+      <div class="card">
+        <h2>Smart Auto-Trim Technology</h2>
+        <p>Automatically detects document boundaries with intelligent edge recognition so every scan looks clean.</p>
+      </div>
+    </section>
+
+    <section class="pane enamel">
+      <div class="tag">After · Enamel</div>
+      <h1>Paper,<br>set <em>free.</em></h1>
+      <p class="whisper">Scan · Sign · Shrink · 100% offline.</p>
+      <div class="actions">
+        <a class="btn" href="#">App Store</a>
+        <a class="btn btn--paper" href="#">Google Play</a>
+      </div>
+      <div class="swatches">
+        <span class="swatch swatch--sky">Forms</span>
+        <span class="swatch swatch--rose">Ink-Lift</span>
+        <span class="swatch swatch--sage">Auto-Trim</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
