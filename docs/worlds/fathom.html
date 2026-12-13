@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fathom — Hadal Bathysphere · Enamel Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --abyss: #0a181d;
+      --hull: #12262e;
+      --trench: #1d4b56;
+      --chalk: #eceae0;
+      --silt: #9eb5bc;
+      --lamp: #dba852;
+      --coral: #b5482f;
+      --coral-ink: #faf6ee;
+      --brass-line: rgba(219, 168, 82, 0.34);
+      --hairline: rgba(236, 234, 224, 0.14);
+      --sans: "Space Grotesk", -apple-system, sans-serif;
+      --mono: "Martian Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--abyss); }
+
+    body {
+      background: var(--abyss);
+      color: var(--chalk);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle hydrostatic depth light falloff */
+    .water-column {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(62vw 52vw at 66% 18%, rgba(219, 168, 82, 0.10), transparent 62%),
+        radial-gradient(58vw 62vw at 18% 72%, rgba(29, 75, 86, 0.24), transparent 65%);
+    }
+
+    /* Top-left Enamel return pill */
+    .enamel-return {
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 9px;
+      border-radius: 999px;
+      background: rgba(10, 24, 29, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--brass-line);
+      color: var(--chalk);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+    }
+
+    .world-hop {
+      position: fixed;
+      top: 22px;
+      right: 88px;
+      z-index: 80;
+      display: flex;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(10, 24, 29, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline);
+    }
+
+    .world-hop a {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--silt);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .world-hop a.active { background: var(--lamp); color: var(--abyss); font-weight: 500; }
+
+    /* UNIQUE NAV PARADIGM: Right-Edge Hydrostatic Depth-Pressure Scrubber */
+    .depth-wire {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 68px;
+      z-index: 85;
+      border-left: 1px solid var(--hairline);
+      background: rgba(10, 24, 29, 0.84);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6px 22px;
+    }
+
+    .wire-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--lamp);
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .wire-track {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .wire-track::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--lamp), var(--trench));
+    }
+
+    .depth-stop {
+      position: relative;
+      z-index: 2;
+      background: var(--abyss);
+      border: 1px solid var(--brass-line);
+      color: var(--silt);
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      padding: 4px 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .depth-stop:hover,
+    .depth-stop[aria-current="true"] {
+      background: var(--lamp);
+      color: var(--abyss);
+      transform: scale(1.08);
+    }
+
+    .atm-badge {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--chalk);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      margin-right: 68px;
+    }
+
+    /* =====================================================================
+       PART I: BRASS PORTHOLE APERTURE OPENING
+       ===================================================================== */
+    .porthole-stage {
+      min-height: 98svh;
+      padding: clamp(92px, 11vh, 128px) clamp(24px, 5vw, 76px) clamp(56px, 8vh, 92px);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .sounding-code {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--lamp);
+      margin-bottom: 16px;
+    }
+
+    .porthole-copy h1 {
+      font-size: clamp(4.2rem, 10vw, 8.8rem);
+      font-weight: 700;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+    }
+
+    .porthole-copy p {
+      margin-top: 22px;
+      color: var(--silt);
+      font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+      max-width: 34ch;
+    }
+
+    .dive-pills {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dive-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--hull);
+      border: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--chalk);
+    }
+
+    .dive-pill strong { color: var(--lamp); font-weight: 500; }
+
+    /* Thick-glass riveted brass porthole framing the bathysphere */
+    .porthole-aperture {
+      position: relative;
+      width: min(100%, 560px);
+      aspect-ratio: 1 / 1;
+      justify-self: center;
+      border-radius: 50%;
+      padding: 16px;
+      background: radial-gradient(circle at 28% 22%, #3a4f56, #14252c 64%, #091317 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(219, 168, 82, 0.45),
+        inset 0 -14px 28px rgba(0, 0, 0, 0.65),
+        0 34px 72px -20px rgba(0, 0, 0, 0.85);
+      border: 2px solid var(--brass-line);
+    }
+
+    .porthole-glass {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      border: 3px solid rgba(219, 168, 82, 0.28);
+    }
+
+    .porthole-glass img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .porthole-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at 26% 22%, rgba(236, 234, 224, 0.22), transparent 44%);
+    }
+
+    /* =====================================================================
+       PART II: INTERACTIVE CLICK-TO-PING BATHYMETRIC SONAR PLATE
+       ===================================================================== */
+    .sonar-section {
+      padding: clamp(56px, 9vh, 108px) clamp(24px, 5vw, 76px);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .sonar-plate {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(29, 75, 86, 0.36), rgba(10, 24, 29, 0.94)),
+        var(--hull);
+      border: 1px solid var(--brass-line);
+      overflow: hidden;
+      cursor: crosshair;
+      box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.78);
+    }
+
+    #sonarCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sonar-caption {
+      position: absolute;
+      left: 20px;
+      bottom: 16px;
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--lamp);
+      background: rgba(10, 24, 29, 0.76);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-line);
+    }
+
+    .trench-readout {
+      background: var(--hull);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: clamp(26px, 3.6vw, 42px);
+    }
+
+    .trench-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--lamp);
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .trench-readout h2 {
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .trench-readout p {
+      color: var(--silt);
+      margin-bottom: 24px;
+    }
+
+    .hydro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .h-key {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--silt);
+      text-transform: uppercase;
+    }
+
+    .h-val {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      color: var(--chalk);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       PART III: DEPTH ZONES STRATA
+       ===================================================================== */
+    .zones {
+      padding: clamp(32px, 6vh, 72px) clamp(24px, 5vw, 76px) 100px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .zone-card {
+      background: var(--hull);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .zone-card:nth-child(2) { margin-top: 28px; }
+    .zone-card:nth-child(3) { margin-top: 56px; border-color: var(--brass-line); }
+
+    .zone-depth {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--lamp);
+      margin-bottom: 10px;
+    }
+
+    .zone-card h3 { font-size: 1.45rem; margin-bottom: 8px; }
+    .zone-card p { color: var(--silt); font-size: 0.92rem; }
+
+    @media (max-width: 900px) {
+      .porthole-stage, .sonar-section, .zones { grid-template-columns: 1fr; }
+      .zone-card:nth-child(2), .zone-card:nth-child(3) { margin-top: 0; }
+      .world-hop { display: none; }
+      .depth-wire { width: 52px; }
+      main { margin-right: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="water-column" aria-hidden="true"></div>
+
+  <a class="enamel-return" href="../index.html">
+    <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M15 9C10 9 7 13.5 7 19.5C7 27 10.5 36 15.5 36C18.2 36 19.6 30.5 22 30.5C24.4 30.5 25.8 36 28.5 36C33.5 36 37 27 37 19.5C37 13.5 34 9 29 9C26 9 24 10.8 22 10.8C20 10.8 18 9 15 9Z" fill="#ECEAE0" stroke="#0A181D" stroke-width="2.6"/>
+      <path d="M14.3 15.2C12.7 17.3 12.2 20.5 13.0 23.6" stroke="#DBA852" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+    <span>ENAMEL</span>
+  </a>
+
+  <nav class="world-hop" aria-label="Switch showcase world">
+    <a href="galactic.html">Astrolabe</a>
+    <a href="desert.html">Silt</a>
+    <a href="greenery.html">Canopy</a>
+    <a href="wasteland.html">Rust</a>
+    <a class="active" href="fathom.html">Fathom</a>
+    <a href="cirrus.html">Cirrus</a>
+  </nav>
+
+  <!-- Right-Edge Hydrostatic Depth-Pressure Scrubber -->
+  <aside class="depth-wire" aria-label="Hydrostatic depth navigation">
+    <div class="wire-label">WIRE<br />DEPTH</div>
+    <div class="wire-track">
+      <button class="depth-stop" data-target="#porthole" data-depth="200m" data-atm="21 ATM" aria-current="true" type="button">200m</button>
+      <button class="depth-stop" data-target="#sonar" data-depth="3,800m" data-atm="381 ATM" aria-current="false" type="button">3.8k</button>
+      <button class="depth-stop" data-target="#zones" data-depth="6,400m" data-atm="642 ATM" aria-current="false" type="button">6.4k</button>
+    </div>
+    <div class="atm-badge" id="atmOut">21<br />ATM</div>
+  </aside>
+
+  <main>
+    <section class="porthole-stage" id="porthole">
+      <div class="porthole-copy">
+        <div class="sounding-code">TRENCH 11.3° N · BRONZE HULL · 642 ATM</div>
+        <h1>Fathom</h1>
+        <p>One riveted bronze sphere, one warm tungsten lamp, and six kilometers of quiet mineral water between hull and sunlight.</p>
+        <div class="dive-pills">
+          <div class="dive-pill"><strong>1.4°C</strong> Ambient</div>
+          <div class="dive-pill"><strong>−6,400m</strong> Floor</div>
+          <div class="dive-pill"><strong>0%</strong> Daylight</div>
+        </div>
+      </div>
+
+      <figure class="porthole-aperture">
+        <div class="porthole-glass">
+          <img src="../assets/world-fathom.jpg" alt="Riveted sea-worn antique bronze bathysphere descending beside hydrothermal basalt chimneys under a warm tungsten diving beam" />
+        </div>
+      </figure>
+    </section>
+
+    <section class="sonar-section" id="sonar" aria-label="Interactive bathymetric sonar plate">
+      <div class="sonar-plate" id="sonarPlate">
+        <canvas id="sonarCanvas"></canvas>
+        <div class="sonar-caption">Click anywhere on the trench floor to ping brass sonar</div>
+      </div>
+
+      <aside class="trench-readout">
+        <div class="trench-kicker" id="sZone">BATHYMETRIC SOUNDING · READY</div>
+        <h2 id="sTitle">Basalt Chimneys</h2>
+        <p id="sDesc">Click anywhere on the sounding chart to dispatch a quiet brass acoustic ring and measure local trench depth, mineral crust, and vent temperature.</p>
+        <div class="hydro-grid">
+          <div>
+            <div class="h-key">Sounding Depth</div>
+            <div class="h-val" id="sDepth">−4,820 m</div>
+          </div>
+          <div>
+            <div class="h-key">Pressure</div>
+            <div class="h-val" id="sAtm">483 ATM</div>
+          </div>
+          <div>
+            <div class="h-key">Water Temp</div>
+            <div class="h-val" id="sTemp">1.8°C</div>
+          </div>
+          <div>
+            <div class="h-key">Substrate</div>
+            <div class="h-val" id="sSub">Basalt / Silt</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="zones" id="zones">
+      <article class="zone-card">
+        <div class="zone-depth">−200M · TWILIGHT</div>
+        <h3>Fading Blue</h3>
+        <p>Last daylight scatters into petrol teal as the bronze cable unspools from the deck winch.</p>
+      </article>
+      <article class="zone-card">
+        <div class="zone-depth">−3,800M · ABYSSAL</div>
+        <h3>Marine Snow</h3>
+        <p>Silent pale mineral silt drifts past the thick quartz viewport in slow convection currents.</p>
+      </article>
+      <article class="zone-card">
+        <div class="zone-depth">−6,400M · HADAL</div>
+        <h3>Warm Chimneys</h3>
+        <p>Volcanic basalt spires vent sulfur-rich mineral water beneath crushing hydrostatic stillness.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const atmOut = document.getElementById("atmOut");
+      document.querySelectorAll(".depth-stop").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".depth-stop").forEach((b) => b.setAttribute("aria-current", b === btn ? "true" : "false"));
+          atmOut.innerHTML = btn.dataset.atm.replace(" ", "<br />");
+          const target = document.querySelector(btn.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      /* Click-to-ping Bathymetric Sonar Canvas */
+      const plate = document.getElementById("sonarPlate");
+      const canvas = document.getElementById("sonarCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0;
+      const pings = [{ x: 0.54, y: 0.48, r: 0, maxR: 260, alpha: 0.85 }];
+
+      const FEATURES = [
+        { name: "Basalt Chimney Cluster", sub: "Sulfide Crust", temp: "4.6°C", desc: "Steep mineral-encrusted hydrothermal spire warming the surrounding two meters of abyssal water." },
+        { name: "Pelagic Silt Shelf", sub: "Calcite Ooze", temp: "1.3°C", desc: "Flat pale sediment plain undisturbed for centuries—echo returns soft and wide." },
+        { name: "Trench Fault Escarpment", sub: "Fractured Basalt", temp: "1.6°C", desc: "Vertical tectonic wall dropping sharply into the hadal trough; sharp brass acoustic reflection." },
+        { name: "Brine Seep Basin", sub: "Dense Halite", temp: "2.1°C", desc: "Heavy saline pool resting cleanly along the trough floor with mirror-flat acoustic density." }
+      ];
+
+      function resize() {
+        const rect = plate.getBoundingClientRect();
+        w = canvas.width = Math.max(300, Math.round(rect.width));
+        h = canvas.height = Math.max(200, Math.round(rect.height));
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      plate.addEventListener("click", (e) => {
+        const rect = plate.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        pings.push({ x: nx, y: ny, r: 6, maxR: Math.max(w, h) * 0.55, alpha: 0.95 });
+
+        const depth = Math.round(2800 + ny * 3600);
+        const atm = Math.round(depth / 10) + 1;
+        const feat = FEATURES[Math.floor((nx * 3.99 + ny * 2.1) % FEATURES.length)];
+
+        document.getElementById("sZone").textContent = `ECHO RETURN · X:${(nx * 100).toFixed(0)} Y:${(ny * 100).toFixed(0)}`;
+        document.getElementById("sTitle").textContent = feat.name;
+        document.getElementById("sDesc").textContent = feat.desc;
+        document.getElementById("sDepth").textContent = `−${depth.toLocaleString()} m`;
+        document.getElementById("sAtm").textContent = `${atm} ATM`;
+        document.getElementById("sTemp").textContent = feat.temp;
+        document.getElementById("sSub").textContent = feat.sub;
+        atmOut.innerHTML = `${atm}<br />ATM`;
+      });
+
+      function drawContours() {
+        ctx.strokeStyle = "rgba(158, 181, 188, 0.14)";
+        ctx.lineWidth = 1;
+        for (let i = 1; i <= 7; i++) {
+          ctx.beginPath();
+          const baseY = (h / 8) * i;
+          for (let x = 0; x <= w; x += 24) {
+            const y = baseY + Math.sin(x * 0.012 + i * 1.1) * 14 + Math.cos(x * 0.006 - i) * 10;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        drawContours();
+
+        for (let i = pings.length - 1; i >= 0; i--) {
+          const p = pings[i];
+          p.r += 2.6;
+          p.alpha *= 0.982;
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(219, 168, 82, ${p.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(219, 168, 82, ${Math.min(0.9, p.alpha * 1.4).toFixed(3)})`;
+          ctx.arc(p.x * w, p.y * h, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (p.r > p.maxR || p.alpha < 0.02) pings.splice(i, 1);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

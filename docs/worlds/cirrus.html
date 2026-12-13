@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cirrus — High-Altitude Wind Monastery · Enamel Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mist: #eef2f6;
+      --cloud: #f8fafc;
+      --slate: #17222e;
+      --ridge: #4c5e6f;
+      --cerulean: #2b5b84;
+      --cinnabar: #b33e28;
+      --saffron: #c99230;
+      --hairline: rgba(23, 34, 46, 0.12);
+      --wind-drift: 0px;
+      --pennant-sway: 6deg;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Manrope", -apple-system, sans-serif;
+      --mono: "Red Hat Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--mist); }
+
+    body {
+      background: var(--mist);
+      color: var(--slate);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Translucent alpine cloud veils that part horizontally with wind velocity */
+    .cloud-veil-a,
+    .cloud-veil-b {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.7s var(--ease);
+    }
+
+    .cloud-veil-a {
+      background: radial-gradient(64vw 42vw at 22% 16%, rgba(255, 255, 255, 0.78), transparent 64%);
+      transform: translateX(calc(var(--wind-drift) * -1));
+    }
+
+    .cloud-veil-b {
+      background: radial-gradient(58vw 46vw at 84% 78%, rgba(43, 91, 132, 0.09), transparent 64%);
+      transform: translateX(var(--wind-drift));
+    }
+
+    /* Quiet top-left Enamel return pill */
+    .enamel-return {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      z-index: 85;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px 6px 8px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline);
+      color: var(--slate);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+
+    .world-hop {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 85;
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--hairline);
+    }
+
+    .world-hop a {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ridge);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+
+    .world-hop a.active { background: var(--cerulean); color: var(--cloud); }
+
+    /* UNIQUE NAV PARADIGM: Top-Center Suspended Catenary Wind-Pennant Tether */
+    .pennant-tether {
+      position: fixed;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: min(560px, 54vw);
+      height: 76px;
+      pointer-events: none;
+    }
+
+    .pennant-tether svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .pennant-links {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      padding: 16px 34px 0;
+    }
+
+    .pennant {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      padding: 6px 11px 9px;
+      border-radius: 2px 2px 10px 2px;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      line-height: 1.25;
+      transform-origin: top center;
+      transform: rotate(var(--pennant-sway));
+      box-shadow: 0 10px 22px -12px rgba(23, 34, 46, 0.36);
+      transition: transform 0.55s var(--ease);
+    }
+
+    .pennant:nth-child(1) { background: var(--cinnabar); color: var(--cloud); margin-top: 8px; }
+    .pennant:nth-child(2) { background: var(--cloud); color: var(--slate); border: 1px solid var(--hairline); margin-top: 15px; }
+    .pennant:nth-child(3) { background: var(--saffron); color: var(--slate); margin-top: 15px; }
+    .pennant:nth-child(4) { background: var(--cerulean); color: var(--cloud); margin-top: 8px; }
+
+    .pennant:hover {
+      transform: rotate(0deg) translateY(3px) scale(1.06);
+    }
+
+    main { position: relative; z-index: 2; }
+
+    /* =====================================================================
+       PART I: HIGH-ALTITUDE CLOUD-DECK Z-PLANE COLLAGE
+       ===================================================================== */
+    .ridge-opening {
+      min-height: 96svh;
+      padding: clamp(106px, 13vh, 142px) clamp(24px, 5vw, 80px) clamp(56px, 7vh, 92px);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: center;
+      gap: 24px;
+    }
+
+    .ridge-title-block {
+      grid-column: 1 / 6;
+      z-index: 4;
+    }
+
+    .alt-stamp {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: var(--cinnabar);
+      margin-bottom: 14px;
+    }
+
+    .ridge-title-block h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(4.8rem, 11.5vw, 10.2rem);
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+    }
+
+    .ridge-title-block h1 em {
+      display: block;
+      font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+      color: var(--cerulean);
+      margin-top: 10px;
+    }
+
+    .ridge-title-block p {
+      margin-top: 22px;
+      color: var(--ridge);
+      max-width: 34ch;
+      font-size: 1.04rem;
+    }
+
+    .monastery-plate {
+      grid-column: 6 / 13;
+      position: relative;
+      z-index: 3;
+      border-radius: 36px;
+      overflow: hidden;
+      border: 6px solid var(--cloud);
+      box-shadow: 0 34px 72px -26px rgba(23, 34, 46, 0.28);
+    }
+
+    .monastery-plate img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* =====================================================================
+       PART II: INTERACTIVE ALPINE WIND-STREAM & CLOUD-DECK PARTING
+       ===================================================================== */
+    .wind-deck {
+      padding: clamp(56px, 8vh, 104px) clamp(24px, 5vw, 80px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .barometer-card {
+      background: var(--cloud);
+      border: 1px solid var(--hairline);
+      border-radius: 28px;
+      padding: clamp(26px, 4vw, 44px);
+      box-shadow: 0 26px 56px -26px rgba(23, 34, 46, 0.2);
+    }
+
+    .baro-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--cerulean);
+      margin-bottom: 10px;
+    }
+
+    .barometer-card h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.02;
+      margin-bottom: 14px;
+    }
+
+    .barometer-card p {
+      color: var(--ridge);
+      margin-bottom: 24px;
+    }
+
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--slate);
+    }
+
+    .wind-slider {
+      width: 100%;
+      accent-color: var(--cinnabar);
+      cursor: pointer;
+    }
+
+    /* Floating cloud-deck altitude cards that shift depth with ridge wind */
+    .altitude-cards {
+      display: grid;
+      gap: 18px;
+    }
+
+    .alt-card {
+      background: var(--cloud);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .alt-card:nth-child(2) { transform: translateX(calc(var(--wind-drift) * 0.45)); }
+    .alt-card:nth-child(3) { transform: translateX(calc(var(--wind-drift) * 0.85)); }
+
+    .alt-elev {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--cinnabar);
+    }
+
+    .alt-card h3 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+
+    .alt-card span {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--ridge);
+    }
+
+    /* QUIET RIDGE FOOTER */
+    .ridge-notes {
+      padding: clamp(28px, 5vh, 64px) clamp(24px, 5vw, 80px) 96px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .note-leaf {
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .note-leaf h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .note-leaf p {
+      color: var(--ridge);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 960px) {
+      .pennant-tether, .world-hop { display: none; }
+      .ridge-opening, .wind-deck, .ridge-notes { grid-template-columns: 1fr; }
+      .ridge-title-block, .monastery-plate { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud-veil-a" aria-hidden="true"></div>
+  <div class="cloud-veil-b" aria-hidden="true"></div>
+
+  <a class="enamel-return" href="../index.html">
+    <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <path d="M15 9C10 9 7 13.5 7 19.5C7 27 10.5 36 15.5 36C18.2 36 19.6 30.5 22 30.5C24.4 30.5 25.8 36 28.5 36C33.5 36 37 27 37 19.5C37 13.5 34 9 29 9C26 9 24 10.8 22 10.8C20 10.8 18 9 15 9Z" fill="#F8FAFC" stroke="#17222E" stroke-width="2.6"/>
+      <path d="M14.3 15.2C12.7 17.3 12.2 20.5 13.0 23.6" stroke="#2B5B84" stroke-width="2.8" stroke-linecap="round"/>
+    </svg>
+    <span>Enamel</span>
+  </a>
+
+  <!-- Top-Center Suspended Catenary Wind-Pennant Tether -->
+  <nav class="pennant-tether" aria-label="Alpine elevation pennants">
+    <svg viewBox="0 0 560 76" preserveAspectRatio="none" aria-hidden="true">
+      <path id="catenaryRope" d="M 10 8 Q 280 42 550 8" fill="none" stroke="rgba(23, 34, 46, 0.34)" stroke-width="1.4" />
+    </svg>
+    <div class="pennant-links">
+      <a class="pennant" href="#ridge">3,900m<br />Gate</a>
+      <a class="pennant" href="#wind">4,250m<br />Cloister</a>
+      <a class="pennant" href="#wind">4,600m<br />Bells</a>
+      <a class="pennant" href="#notes">4,820m<br />Ridge</a>
+    </div>
+  </nav>
+
+  <nav class="world-hop" aria-label="Switch showcase world">
+    <a href="galactic.html">Astrolabe</a>
+    <a href="desert.html">Silt</a>
+    <a href="greenery.html">Canopy</a>
+    <a href="wasteland.html">Rust</a>
+    <a href="fathom.html">Fathom</a>
+    <a class="active" href="cirrus.html">Cirrus</a>
+  </nav>
+
+  <main>
+    <section class="ridge-opening" id="ridge">
+      <div class="ridge-title-block">
+        <div class="alt-stamp">4,820M · CLOUD DECK · 578 hPa</div>
+        <h1>
+          Cirrus
+          <em>Limewash above the sea of clouds.</em>
+        </h1>
+        <p>Cantilevered cedar pavilions clinging to dark Himalayan slate, where morning wind turns cinnabar linen into a quiet barometric clock.</p>
+      </div>
+
+      <figure class="monastery-plate">
+        <img src="../assets/world-cirrus.jpg" alt="Whitewashed lime-plaster and weathered cedar monastery pavilions cantilevered on a slate cliff above morning clouds with cinnabar and saffron wind pennants" />
+      </figure>
+    </section>
+
+    <section class="wind-deck" id="wind" aria-label="Live alpine wind-stream controls">
+      <article class="barometer-card">
+        <div class="baro-label">BAROMETRIC RIDGE STREAM</div>
+        <h2 id="wState">Morning Thermal Breeze</h2>
+        <p id="wDesc">Slide the ridge wind velocity to bend the upper pennant tether, part the translucent cloud veils, and shift summit visibility.</p>
+
+        <div class="slider-wrap">
+          <div class="slider-head">
+            <span>Ridge Wind</span>
+            <strong id="wKnots">14 kt · WNW</strong>
+          </div>
+          <input class="wind-slider" id="windSlider" type="range" min="4" max="36" value="14" aria-label="Ridge wind knots" />
+        </div>
+      </article>
+
+      <div class="altitude-cards">
+        <div class="alt-card">
+          <div>
+            <div class="alt-elev">4,820M · SUMMIT BELL</div>
+            <h3>Air Pressure</h3>
+          </div>
+          <span id="cPress">578 hPa</span>
+        </div>
+        <div class="alt-card">
+          <div>
+            <div class="alt-elev">4,250M · CEDAR CLOISTER</div>
+            <h3>Dew Point</h3>
+          </div>
+          <span id="cDew">−3.2°C</span>
+        </div>
+        <div class="alt-card">
+          <div>
+            <div class="alt-elev">3,900M · CLOUD CEILING</div>
+            <h3>Deck Visibility</h3>
+          </div>
+          <span id="cVis">44 km clear</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ridge-notes" id="notes">
+      <div class="note-leaf">
+        <h3>Mineral Limewash</h3>
+        <p>Crushed limestone and yak-butter binder reflect blinding alpine UV while keeping timber rooms dry through winter frost.</p>
+      </div>
+      <div class="note-leaf">
+        <h3>Cinnabar Linen</h3>
+        <p>Natural mineral dye woven into hemp pennants fades gracefully over three monsoons before new lines are strung.</p>
+      </div>
+      <div class="note-leaf">
+        <h3>Thin Air Silence</h3>
+        <p>At five thousand meters sound travels differently—only cedar wind-bells and distant snowmelt carry across the gorge.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const slider = document.getElementById("windSlider");
+      const rope = document.getElementById("catenaryRope");
+      const root = document.documentElement;
+
+      function applyWind(kt) {
+        const norm = (kt - 4) / 32;
+        const sway = (2 + norm * 16).toFixed(1) + "deg";
+        const drift = (norm * 46).toFixed(1) + "px";
+        const sagY = Math.round(44 - norm * 20);
+
+        root.style.setProperty("--pennant-sway", sway);
+        root.style.setProperty("--wind-drift", drift);
+        rope.setAttribute("d", `M 10 8 Q 280 ${sagY} 550 8`);
+
+        document.getElementById("wKnots").textContent = `${kt} kt · WNW`;
+        document.getElementById("cPress").textContent = `${Math.round(584 - norm * 14)} hPa`;
+        document.getElementById("cDew").textContent = `−${(2.1 + norm * 6.4).toFixed(1)}°C`;
+
+        if (kt < 12) {
+          document.getElementById("wState").textContent = "Calm Frost Stillness";
+          document.getElementById("cVis").textContent = "62 km glass-clear";
+        } else if (kt < 25) {
+          document.getElementById("wState").textContent = "Morning Thermal Breeze";
+          document.getElementById("cVis").textContent = "44 km clear";
+        } else {
+          document.getElementById("wState").textContent = "High Ridge Jet Stream";
+          document.getElementById("cVis").textContent = "18 km blowing spindrift";
+        }
+      }
+
+      slider.addEventListener("input", () => applyWind(Number(slider.value)));
+      applyWind(14);
+    })();
+  </script>
+</body>
+</html>

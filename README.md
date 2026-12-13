@@ -61,7 +61,7 @@ enamel/
 │   └── plugin.json
 ├── docs/
 │   ├── index.html                           # Unconstrained floating studio showcase
-│   ├── worlds/                              # 4 distinct live worlds (galactic, desert, greenery, wasteland)
+│   ├── worlds/                              # 6 distinct live worlds (Astrolabe, Silt, Canopy, Rust, Fathom, Cirrus)
 │   └── assets/                              # Sunlit porcelain, human & world studio imagery
 ├── skills/
 │   ├── enamel/

@@ -3,456 +3,734 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUST — Wasteland Rig Ledger · Enamel Showcase</title>
+  <title>Rust — Red Basin Wind-Citadel · Enamel Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --dust: #e8dec8;
-      --bone: #f4ecd9;
-      --iron: #1b1815;
-      --grease: #3a332b;
-      --rust: #b8431f;
-      --ochre: #e69f22;
-      --oxide: #6c7a67;
-      --display: "Anton", Impact, "Arial Narrow", sans-serif;
-      --mono: "Space Mono", ui-monospace, monospace;
+      --char: #1a1411;
+      --iron: #251d18;
+      --dust-haze: #34261d;
+      --bone: #f1e5d3;
+      --ash: #beb09c;
+      --corten: #b54522;
+      --corten-ink: #faf3e8;
+      --ochre: #dda042;
+      --oxide: #85a292;
+      --haze-density: 0.28;
+      --louver-tilt: 0deg;
+      --display: "Syne", -apple-system, sans-serif;
+      --body: "DM Sans", -apple-system, sans-serif;
+      --mono: "DM Mono", ui-monospace, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--dust); }
+    html { scroll-behavior: smooth; background: var(--char); }
 
     body {
-      background: var(--dust);
-      color: var(--iron);
-      font-family: var(--mono);
-      line-height: 1.48;
+      background: var(--char);
+      color: var(--bone);
+      font-family: var(--body);
+      line-height: 1.55;
       overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Sun-baked dust & grease grain */
-    .grit {
+    /* Atmospheric ochre dust-veil & live canvas mote stream */
+    .dust-veil {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.06;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background:
+        radial-gradient(66vw 52vw at 78% 14%, rgba(221, 160, 66, var(--haze-density)), transparent 64%),
+        radial-gradient(54vw 54vw at 16% 84%, rgba(181, 69, 34, 0.16), transparent 62%);
+      transition: background 0.8s var(--ease);
     }
 
-    /* UNIQUE NAV PARADIGM: Floating Skewed Riveted Steel Rail */
-    .rivet-rail {
+    #dustCanvas {
       position: fixed;
-      top: 18px;
-      left: clamp(16px, 3vw, 36px);
-      right: clamp(16px, 3vw, 36px);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.62;
+    }
+
+    /* UNIQUE NAV PARADIGM: Top-Left Cantilevered Corten Louver Stack */
+    .louver-stack {
+      position: fixed;
+      top: 22px;
+      left: 22px;
       z-index: 80;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-start;
     }
 
-    .steel-plate-link {
-      pointer-events: auto;
+    .louver-home {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 8px 15px 8px 10px;
-      background: var(--iron);
+      padding: 7px 14px 7px 9px;
+      border-radius: 999px;
+      background: rgba(26, 20, 17, 0.82);
+      backdrop-filter: blur(12px);
+      box-shadow:
+        inset 0 1px 0 rgba(241, 229, 211, 0.16),
+        0 10px 24px -10px rgba(0, 0, 0, 0.65);
       color: var(--bone);
       text-decoration: none;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 2px solid var(--iron);
-      box-shadow: 4px 4px 0 var(--rust);
-      transform: rotate(-1.5deg);
-      transition: transform 0.25s var(--ease);
-    }
-
-    .steel-plate-link:hover {
-      transform: rotate(0deg) translateY(-2px);
-    }
-
-    .rivet-tabs {
-      pointer-events: auto;
-      display: flex;
-      gap: 8px;
-      transform: rotate(1deg);
-    }
-
-    .rivet-tab {
-      text-decoration: none;
-      padding: 8px 14px;
-      background: var(--bone);
-      color: var(--iron);
-      border: 2px solid var(--iron);
-      box-shadow: 3px 3px 0 var(--iron);
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-family: var(--mono);
+      font-size: 0.72rem;
       letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: transform 0.2s ease, background-color 0.2s ease;
+      margin-bottom: 6px;
+      transition: transform 0.3s var(--ease);
     }
 
-    .rivet-tab:hover {
-      background: var(--ochre);
-      transform: translate(-1px, -2px);
+    .louver-home:hover { transform: translateY(-2px); }
+
+    .louver {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 12px;
+      border-radius: 2px 10px 10px 2px;
+      background: linear-gradient(135deg, rgba(46, 34, 27, 0.92), rgba(29, 22, 18, 0.88));
+      box-shadow:
+        inset 0 1px 0 rgba(241, 229, 211, 0.14),
+        inset 3px 0 0 var(--corten),
+        0 12px 24px -12px rgba(0, 0, 0, 0.68);
+      color: var(--ash);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      transform: skewY(var(--louver-tilt));
+      transition: transform 0.38s var(--ease), color 0.25s ease, box-shadow 0.35s ease;
     }
 
-    .rivet-tab.hot {
-      background: var(--rust);
+    .louver strong {
+      color: var(--ochre);
+      font-weight: 500;
+    }
+
+    .louver:hover {
       color: var(--bone);
+      transform: translateX(12px) skewY(var(--louver-tilt));
+      box-shadow:
+        inset 0 1px 0 rgba(221, 160, 66, 0.38),
+        inset 4px 0 0 var(--ochre),
+        0 16px 28px -10px rgba(0, 0, 0, 0.78);
     }
+
+    /* Quiet top-right world switcher */
+    .world-hop {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 80;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(26, 20, 17, 0.78);
+      backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(241, 229, 211, 0.12);
+    }
+
+    .world-hop a {
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ash);
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .world-hop a:hover { color: var(--bone); }
+    .world-hop a.active { background: var(--corten); color: var(--corten-ink); }
 
     main { position: relative; z-index: 2; }
 
-    /* ANAMORPHIC WASTELAND HERO */
-    .fury-hero {
-      padding: clamp(86px, 11vh, 118px) clamp(18px, 4vw, 52px) 48px;
+    /* =====================================================================
+       PART I: Z-PLANE ATMOSPHERIC STAGE (FULL-BLEED MONOLITH WORLD)
+       ===================================================================== */
+    .citadel-stage {
       position: relative;
-    }
-
-    .hero-frame {
-      position: relative;
-      border: 3px solid var(--iron);
-      box-shadow: 10px 10px 0 var(--iron);
+      min-height: 98svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(120px, 16vh, 180px) clamp(24px, 5vw, 80px) clamp(56px, 8vh, 96px);
       overflow: hidden;
-      background: var(--iron);
     }
 
-    .hero-frame img {
+    .citadel-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .citadel-backdrop img {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 70svh;
+      height: 100%;
       object-fit: cover;
+      object-position: center 46%;
       display: block;
+      filter: contrast(1.04) saturate(0.96);
     }
 
-    .stencil-crash {
+    /* Seamless atmospheric fade into warm kiln-charcoal */
+    .citadel-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, var(--char) 4%, rgba(26, 20, 17, 0.72) 34%, rgba(26, 20, 17, 0.16) 66%, rgba(26, 20, 17, 0.42) 100%),
+        linear-gradient(to right, rgba(26, 20, 17, 0.72) 0%, transparent 48%);
+    }
+
+    .citadel-foreground {
       position: relative;
-      margin-top: clamp(-64px, -7vw, -96px);
-      margin-left: clamp(8px, 3vw, 40px);
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: end;
+      gap: clamp(24px, 5vw, 64px);
+    }
+
+    .basin-coord {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--ochre);
+      margin-bottom: 14px;
+    }
+
+    .citadel-foreground h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(5rem, 15.5vw, 13.8rem);
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      color: var(--bone);
+    }
+
+    .citadel-whisper {
+      justify-self: end;
+      max-width: 34ch;
+      padding-bottom: 12px;
+    }
+
+    .citadel-whisper p {
+      font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+      color: var(--bone);
+      line-height: 1.5;
+    }
+
+    .citadel-whisper .sub-read {
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--oxide);
+      letter-spacing: 0.06em;
+    }
+
+    /* =====================================================================
+       PART II: KINETIC WIND-BEARING & DUST-VEIL ANEMOMETER
+       ===================================================================== */
+    .anemometer-stage {
+      padding: clamp(64px, 9vh, 118px) clamp(24px, 5vw, 80px);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(32px, 5vw, 76px);
+      align-items: center;
+    }
+
+    /* Tactile brass-and-iron wind-bearing dial */
+    .dial-well {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .wind-dial {
+      position: relative;
+      width: min(82vw, 310px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 24%, rgba(241, 229, 211, 0.12), transparent 56%),
+        var(--iron);
+      box-shadow:
+        inset 0 2px 3px rgba(241, 229, 211, 0.15),
+        inset 0 -16px 32px rgba(0, 0, 0, 0.45),
+        0 28px 58px -18px rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .wind-dial:active { cursor: grabbing; }
+
+    .dial-ring {
+      position: absolute;
+      inset: 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(221, 160, 66, 0.34);
+      pointer-events: none;
+    }
+
+    .dial-needle {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.22s var(--ease);
+    }
+
+    .dial-needle::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      width: 3px;
+      height: 44%;
+      transform: translateX(-50%);
+      background: linear-gradient(to bottom, var(--ochre), var(--corten));
+      border-radius: 999px;
+    }
+
+    .dial-needle::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--ochre);
+    }
+
+    .dial-readout {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      background: var(--char);
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(241, 229, 211, 0.12);
+    }
+
+    .dial-deg {
+      font-family: var(--display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--bone);
+      line-height: 1;
+    }
+
+    .dial-hint {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--ash);
+      margin-top: 5px;
+      letter-spacing: 0.08em;
+    }
+
+    .regime-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      z-index: 4;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .stencil-title {
+    .regime-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--iron);
+      color: var(--ash);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(241, 229, 211, 0.12);
+      transition: transform 0.25s var(--ease), background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .regime-btn:hover { transform: translateY(-2px); color: var(--bone); }
+
+    .regime-btn[aria-pressed="true"] {
+      background: var(--ochre);
+      color: var(--char);
+      font-weight: 500;
+    }
+
+    /* Borderless cast-iron telemetry monolith */
+    .citadel-telemetry {
+      background: linear-gradient(145deg, rgba(44, 33, 27, 0.92), rgba(29, 22, 18, 0.94));
+      border-radius: 26px;
+      padding: clamp(28px, 4vw, 48px);
+      box-shadow:
+        inset 0 1px 1px rgba(241, 229, 211, 0.15),
+        0 32px 64px -22px rgba(0, 0, 0, 0.72);
+    }
+
+    .telemetry-kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      color: var(--ochre);
+      margin-bottom: 12px;
+    }
+
+    .citadel-telemetry h2 {
       font-family: var(--display);
-      font-size: clamp(5.2rem, 15vw, 13.5rem);
-      line-height: 0.84;
-      letter-spacing: 0.02em;
-      color: var(--bone);
-      text-shadow: 6px 6px 0 var(--iron);
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.04;
+      margin-bottom: 16px;
+    }
+
+    .citadel-telemetry p {
+      color: var(--ash);
+      font-size: 1rem;
+      max-width: 44ch;
+      margin-bottom: 28px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(241, 229, 211, 0.12);
+    }
+
+    .t-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--oxide);
       text-transform: uppercase;
     }
 
-    .hazard-tag {
-      background: var(--ochre);
-      color: var(--iron);
-      border: 3px solid var(--iron);
-      box-shadow: 6px 6px 0 var(--iron);
-      padding: 14px 20px;
-      max-width: 34ch;
-      font-size: 0.84rem;
+    .t-val {
+      font-family: var(--display);
+      font-size: 1.6rem;
       font-weight: 700;
-      transform: rotate(1.6deg);
-      margin-right: clamp(4px, 2vw, 24px);
+      color: var(--bone);
+      margin-top: 4px;
     }
 
-    /* WELDED RIG TUNER — Interactive Specimen Yard */
-    .garage {
-      padding: clamp(48px, 8vh, 96px) clamp(18px, 4vw, 52px);
+    /* =====================================================================
+       PART III: UNCONSTRAINED DIAGONAL ELEVATION STRATA
+       ===================================================================== */
+    .strata-field {
+      padding: clamp(32px, 6vh, 72px) clamp(24px, 5vw, 80px) clamp(88px, 12vh, 140px);
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(24px, 4vw, 52px);
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
       align-items: start;
     }
 
-    .rig-selector {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .stratum {
+      background: linear-gradient(145deg, rgba(42, 31, 25, 0.88), rgba(28, 21, 17, 0.92));
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow:
+        inset 0 1px 0 rgba(241, 229, 211, 0.14),
+        0 26px 52px -20px rgba(0, 0, 0, 0.68);
     }
 
-    .rig-btn {
-      padding: 18px 20px;
-      background: var(--bone);
-      color: var(--iron);
-      border: 2.5px solid var(--iron);
-      box-shadow: 5px 5px 0 var(--iron);
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .stratum-1 { grid-column: 1 / 6; }
+    .stratum-2 { grid-column: 5 / 10; margin-top: 44px; }
+    .stratum-3 { grid-column: 8 / 13; margin-top: 86px; }
+
+    .stratum-elev {
       font-family: var(--mono);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .rig-btn:nth-child(1) { transform: rotate(-1deg); }
-    .rig-btn:nth-child(2) { transform: rotate(0.8deg); }
-    .rig-btn:nth-child(3) { transform: rotate(-0.6deg); }
-
-    .rig-btn strong {
-      font-family: var(--display);
-      font-size: 1.75rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .rig-btn[aria-pressed="true"] {
-      background: var(--iron);
+      font-size: 0.72rem;
       color: var(--ochre);
-      box-shadow: 6px 6px 0 var(--rust);
-      transform: rotate(0deg) translateX(6px);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
     }
 
-    .rig-plate {
-      background: var(--iron);
-      color: var(--bone);
-      border: 3px solid var(--iron);
-      box-shadow: 9px 9px 0 var(--rust);
-      padding: clamp(24px, 4vw, 40px);
-    }
-
-    .plate-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 2px dashed rgba(244, 236, 217, 0.28);
-      margin-bottom: 20px;
-    }
-
-    .plate-top h2 {
+    .stratum h3 {
       font-family: var(--display);
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      letter-spacing: 0.02em;
-      color: var(--ochre);
-      line-height: 0.95;
+      font-size: 1.55rem;
+      margin-bottom: 10px;
     }
 
-    .plate-serial {
-      font-size: 0.78rem;
-      color: var(--dust);
-    }
-
-    .rig-note {
+    .stratum p {
+      color: var(--ash);
       font-size: 0.94rem;
-      color: var(--dust);
-      margin-bottom: 26px;
     }
 
-    .gauges {
-      display: grid;
-      gap: 16px;
+    @media (max-width: 900px) {
+      .citadel-foreground,
+      .anemometer-stage { grid-template-columns: 1fr; }
+      .citadel-whisper { justify-self: start; }
+      .strata-field { display: flex; flex-direction: column; gap: 20px; }
+      .stratum-2, .stratum-3 { margin-top: 0; }
+      .louver { display: none; }
+      .world-hop { display: none; }
     }
 
-    .gauge-row {
-      display: grid;
-      grid-template-columns: 124px 1fr 54px;
-      gap: 14px;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .gauge-track {
-      height: 16px;
-      background: var(--grease);
-      border: 1.5px solid rgba(244, 236, 217, 0.3);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .gauge-fill {
-      height: 100%;
-      background: var(--ochre);
-      transition: width 0.55s var(--ease);
-    }
-
-    .gauge-fill.rust-fill { background: var(--rust); }
-    .gauge-fill.oxide-fill { background: var(--oxide); }
-
-    /* CONVOY RATION LEDGER */
-    .rations {
-      padding: 20px clamp(18px, 4vw, 52px) 96px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .stamp-card {
-      flex: 1 1 250px;
-      padding: 22px;
-      background: var(--bone);
-      border: 2.5px solid var(--iron);
-      box-shadow: 5px 5px 0 var(--iron);
-    }
-
-    .stamp-card:nth-child(2) { transform: rotate(-1.2deg); background: var(--ochre); }
-    .stamp-card:nth-child(3) { transform: rotate(1.1deg); }
-
-    .stamp-card h3 {
-      font-family: var(--display);
-      font-size: 1.65rem;
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .stamp-card p { font-size: 0.84rem; }
-
-    @media (max-width: 860px) {
-      .garage { grid-template-columns: 1fr; }
-      .rivet-tabs { display: none; }
-      .stencil-crash { margin-top: 14px; margin-left: 0; }
-      .stencil-title { color: var(--iron); text-shadow: 4px 4px 0 var(--ochre); }
-      .gauge-row { grid-template-columns: 96px 1fr 44px; }
+    @media (prefers-reduced-motion: reduce) {
+      #dustCanvas { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="grit" aria-hidden="true"></div>
+  <div class="dust-veil" aria-hidden="true"></div>
+  <canvas id="dustCanvas" aria-hidden="true"></canvas>
 
-  <!-- Floating Skewed Riveted Steel Rail -->
-  <header class="rivet-rail">
-    <a class="steel-plate-link" href="../index.html">
+  <!-- Floating Top-Left Cantilevered Corten Louver Stack -->
+  <nav class="louver-stack" aria-label="Citadel elevation louvers">
+    <a class="louver-home" href="../index.html">
       <svg width="20" height="20" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <path d="M15 9C10 9 7 13.5 7 19.5C7 27 10.5 36 15.5 36C18.2 36 19.6 30.5 22 30.5C24.4 30.5 25.8 36 28.5 36C33.5 36 37 27 37 19.5C37 13.5 34 9 29 9C26 9 24 10.8 22 10.8C20 10.8 18 9 15 9Z" fill="#F4ECD9" stroke="#1B1815" stroke-width="2.6"/>
-        <path d="M14.3 15.2C12.7 17.3 12.2 20.5 13.0 23.6" stroke="#B8431F" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M15 9C10 9 7 13.5 7 19.5C7 27 10.5 36 15.5 36C18.2 36 19.6 30.5 22 30.5C24.4 30.5 25.8 36 28.5 36C33.5 36 37 27 37 19.5C37 13.5 34 9 29 9C26 9 24 10.8 22 10.8C20 10.8 18 9 15 9Z" fill="#F1E5D3" stroke="#1A1411" stroke-width="2.6"/>
+        <path d="M14.3 15.2C12.7 17.3 12.2 20.5 13.0 23.6" stroke="#B54522" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
       <span>ENAMEL</span>
     </a>
+    <a class="louver" href="#basin"><strong>01</strong> Basin · 00m</a>
+    <a class="louver" href="#anemometer"><strong>02</strong> Wind Dial · +18m</a>
+    <a class="louver" href="#spires"><strong>03</strong> Spires · +42m</a>
+    <a class="louver" href="#cisterns"><strong>04</strong> Cisterns · −18m</a>
+  </nav>
 
-    <nav class="rivet-tabs" aria-label="Switch showcase world">
-      <a class="rivet-tab" href="galactic.html">Astrolabe</a>
-      <a class="rivet-tab" href="desert.html">Silt</a>
-      <a class="rivet-tab" href="greenery.html">Canopy</a>
-      <a class="rivet-tab hot" href="wasteland.html">Rust</a>
-    </nav>
-  </header>
+  <nav class="world-hop" aria-label="Switch showcase world">
+    <a href="galactic.html">Astrolabe</a>
+    <a href="desert.html">Silt</a>
+    <a href="greenery.html">Canopy</a>
+    <a class="active" href="wasteland.html">Rust</a>
+    <a href="fathom.html">Fathom</a>
+    <a href="cirrus.html">Cirrus</a>
+  </nav>
 
   <main>
-    <section class="fury-hero">
-      <div class="hero-frame">
-        <img src="../assets/world-wasteland.jpg" alt="Hand-welded rusted steel desert interceptor tearing across cracked red desert earth kicking up sunlit golden dust plumes" />
+    <section class="citadel-stage" id="basin">
+      <div class="citadel-backdrop">
+        <img src="../assets/world-wasteland.jpg" alt="Colossal curved Corten weathered-steel wind-catcher monoliths and linen condensation sails rising from a cracked red-ochre desert basin" />
       </div>
 
-      <div class="stencil-crash">
-        <h1 class="stencil-title">RUST</h1>
-        <div class="hazard-tag">
-          HAND-WELDED IRON · 440 KM TO THE RED BASIN · KEEP THE RADIATOR FULL.
+      <div class="citadel-foreground">
+        <div>
+          <div class="basin-coord">RED BASIN · 31.8° S · CORTEN SECTOR</div>
+          <h1>RUST</h1>
+        </div>
+        <div class="citadel-whisper">
+          <p>Curved weathering-steel spires, stretched raw-linen condensation sails, and cool iron cisterns buried beneath forty meters of red salt.</p>
+          <div class="sub-read">ZERO ENGINES · WIND HARVEST ONLY</div>
         </div>
       </div>
     </section>
 
-    <section class="garage" aria-label="Wasteland convoy rig specs">
-      <div class="rig-selector">
-        <button class="rig-btn" data-rig="interceptor" aria-pressed="true" type="button">
-          <strong>V8 Interceptor</strong>
-          <span>RIG-01</span>
-        </button>
-        <button class="rig-btn" data-rig="tanker" aria-pressed="false" type="button">
-          <strong>Brine Tanker</strong>
-          <span>RIG-04</span>
-        </button>
-        <button class="rig-btn" data-rig="skiff" aria-pressed="false" type="button">
-          <strong>Salt Skiff</strong>
-          <span>RIG-09</span>
-        </button>
+    <section class="anemometer-stage" id="anemometer" aria-label="Kinetic wind-bearing anemometer">
+      <div class="dial-well">
+        <div class="wind-dial" id="windDial" role="slider" aria-label="Drag to rotate wind bearing" aria-valuemin="0" aria-valuemax="359" aria-valuenow="245" tabindex="0">
+          <div class="dial-ring"></div>
+          <div class="dial-needle" id="dialNeedle" style="transform: rotate(245deg)"></div>
+          <div class="dial-readout">
+            <span class="dial-deg" id="dialDeg">245°</span>
+            <span class="dial-hint">DRAG DIAL</span>
+          </div>
+        </div>
+
+        <div class="regime-bar" role="group" aria-label="Basin wind intensity">
+          <button class="regime-btn" data-regime="calm" aria-pressed="false" type="button">Calm · 6 kt</button>
+          <button class="regime-btn" data-regime="gust" aria-pressed="true" type="button">Red Gust · 28 kt</button>
+          <button class="regime-btn" data-regime="haboob" aria-pressed="false" type="button">Haboob · 54 kt</button>
+        </div>
       </div>
 
-      <article class="rig-plate">
-        <div class="plate-top">
-          <h2 id="rName">V8 INTERCEPTOR</h2>
-          <span class="plate-serial" id="rSerial">CHASSIS #01 · TWIN STACK</span>
-        </div>
-        <p class="rig-note" id="rNote">
-          Strip-welded coupe chassis with supercharged intake, wire-mesh windscreen, and twin vertical exhaust pipes built to outrun dust storms.
-        </p>
-        <div class="gauges">
-          <div class="gauge-row">
-            <span>IRON PLATE</span>
-            <div class="gauge-track"><div class="gauge-fill rust-fill" id="gArmor" style="width: 72%"></div></div>
-            <span id="vArmor">72%</span>
+      <article class="citadel-telemetry">
+        <div class="telemetry-kicker" id="rKicker">REGIME II · RED GUST (28 KT)</div>
+        <h2 id="rTitle">Sails taut across the east ribs</h2>
+        <p id="rDesc">Steady dry gusts sing through the curved Corten walls, cooling night air along the linen canopies so condensed dew runs into the sub-basin troughs.</p>
+        <div class="telemetry-grid">
+          <div>
+            <div class="t-label">Dew Harvest</div>
+            <div class="t-val" id="tDew">640 L/hr</div>
           </div>
-          <div class="gauge-row">
-            <span>TOP DUST</span>
-            <div class="gauge-track"><div class="gauge-fill" id="gSpeed" style="width: 94%"></div></div>
-            <span id="vSpeed">184 KPH</span>
+          <div>
+            <div class="t-label">Spire Pitch</div>
+            <div class="t-val" id="tPitch">118 Hz</div>
           </div>
-          <div class="gauge-row">
-            <span>WATER TANK</span>
-            <div class="gauge-track"><div class="gauge-fill oxide-fill" id="gWater" style="width: 38%"></div></div>
-            <span id="vWater">45 L</span>
+          <div>
+            <div class="t-label">Cistern Reserve</div>
+            <div class="t-val" id="tCistern">84%</div>
+          </div>
+          <div>
+            <div class="t-label">Basin Visibility</div>
+            <div class="t-val" id="tVis">6.2 km</div>
           </div>
         </div>
       </article>
     </section>
 
-    <section class="rations">
-      <div class="stamp-card">
-        <h3>ZERO CHROME</h3>
-        <p>Polished metal blinds the convoy at noon. Bare oxidized iron and desert ochre survive the glare.</p>
-      </div>
-      <div class="stamp-card">
-        <h3>BOLT IT DOWN</h3>
-        <p>Every gauge, latch, and spare belt sits where a gloved hand can grab it at 120 KPH.</p>
-      </div>
-      <div class="stamp-card">
-        <h3>SALT &amp; DIESEL</h3>
-        <p>Three-day crossing to the cistern ridge. Check tire pressure before first light.</p>
-      </div>
+    <section class="strata-field" id="spires">
+      <article class="stratum stratum-1">
+        <div class="stratum-elev">STRATUM +42M · WEATHERING STEEL</div>
+        <h3>Curved Wind-Spires</h3>
+        <p>Twenty-meter plates of riveted Corten steel oxidized into a self-sealing rust patina that breaks desert gales before they scour the courtyard.</p>
+      </article>
+
+      <article class="stratum stratum-2">
+        <div class="stratum-elev">STRATUM +18M · RAW LINEN</div>
+        <h3>Condensation Sails</h3>
+        <p>Hand-stitched hemp and unbleached linen stretched between steel ribs cast deep afternoon shade while trapping pre-dawn mist.</p>
+      </article>
+
+      <article class="stratum stratum-3" id="cisterns">
+        <div class="stratum-elev">STRATUM −18M · BEDROCK</div>
+        <h3>Basin Cisterns</h3>
+        <p>Gravity channels every drop down cooled iron flutes into vaulted limestone reservoirs sealed against evaporation.</p>
+      </article>
     </section>
   </main>
 
   <script>
     (function () {
-      const RIGS = {
-        interceptor: {
-          name: "V8 INTERCEPTOR", serial: "CHASSIS #01 · TWIN STACK",
-          note: "Strip-welded coupe chassis with supercharged intake, wire-mesh windscreen, and twin vertical exhaust pipes built to outrun dust storms.",
-          armor: 72, speed: 94, speedText: "184 KPH", water: 38, waterText: "45 L"
+      const REGIMES = {
+        calm: {
+          kicker: "REGIME I · CALM ALKALI (6 KT)",
+          title: "Still air along the salt cracks",
+          desc: "Sails hang slack in crisp afternoon stillness. Watchers repair bronze turnbuckles and inspect rivet seams before dusk cooling begins.",
+          dew: "190 L/hr", pitch: "42 Hz", cistern: "82%", vis: "28.0 km",
+          speed: 0.7, haze: 0.16, tilt: "0deg"
         },
-        tanker: {
-          name: "BRINE TANKER", serial: "CHASSIS #04 · SIX-AXLE HAULER",
-          note: "Riveted boiler shell carrying four thousand liters of filtered well water across the alkali flats under reinforced bull-bar armor.",
-          armor: 96, speed: 48, speedText: "92 KPH", water: 98, waterText: "4,000 L"
+        gust: {
+          kicker: "REGIME II · RED GUST (28 KT)",
+          title: "Sails taut across the east ribs",
+          desc: "Steady dry gusts sing through the curved Corten walls, cooling night air along the linen canopies so condensed dew runs into the sub-basin troughs.",
+          dew: "640 L/hr", pitch: "118 Hz", cistern: "84%", vis: "6.2 km",
+          speed: 2.6, haze: 0.28, tilt: "-1.6deg"
         },
-        skiff: {
-          name: "SALT SKIFF", serial: "CHASSIS #09 · WIND RUNNER",
-          note: "Stripped tubular rail frame with stitched canvas storm-sail and spare jerrycans—silent scout across cracked clay pans.",
-          armor: 34, speed: 82, speedText: "148 KPH", water: 52, waterText: "80 L"
+        haboob: {
+          kicker: "REGIME III · HABOOB WALL (54 KT)",
+          title: "Lower shutters · brace the towers",
+          desc: "A rolling ochre dust wall engulfs the outer flats. Sails furl to storm tension while the Corten ribs resonate like bronze bells.",
+          dew: "1,120 L/hr", pitch: "214 Hz", cistern: "91%", vis: "0.4 km",
+          speed: 6.2, haze: 0.44, tilt: "-3.6deg"
         }
       };
 
-      document.querySelectorAll("[data-rig]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const r = RIGS[btn.dataset.rig];
-          if (!r) return;
-          document.querySelectorAll("[data-rig]").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-          document.getElementById("rName").textContent = r.name;
-          document.getElementById("rSerial").textContent = r.serial;
-          document.getElementById("rNote").textContent = r.note;
-          document.getElementById("gArmor").style.width = r.armor + "%";
-          document.getElementById("vArmor").textContent = r.armor + "%";
-          document.getElementById("gSpeed").style.width = r.speed + "%";
-          document.getElementById("vSpeed").textContent = r.speedText;
-          document.getElementById("gWater").style.width = r.water + "%";
-          document.getElementById("vWater").textContent = r.waterText;
+      let bearingDeg = 245;
+      let speedMul = 2.6;
+
+      const root = document.documentElement;
+      const needle = document.getElementById("dialNeedle");
+      const degOut = document.getElementById("dialDeg");
+      const dial = document.getElementById("windDial");
+
+      function updateBearing(deg) {
+        bearingDeg = ((Math.round(deg) % 360) + 360) % 360;
+        needle.style.transform = `rotate(${bearingDeg}deg)`;
+        degOut.textContent = String(bearingDeg).padStart(3, "0") + "°";
+        dial.setAttribute("aria-valuenow", String(bearingDeg));
+      }
+
+      function setRegime(key) {
+        const r = REGIMES[key];
+        if (!r) return;
+        speedMul = r.speed;
+        root.style.setProperty("--haze-density", String(r.haze));
+        root.style.setProperty("--louver-tilt", r.tilt);
+        document.getElementById("rKicker").textContent = r.kicker;
+        document.getElementById("rTitle").textContent = r.title;
+        document.getElementById("rDesc").textContent = r.desc;
+        document.getElementById("tDew").textContent = r.dew;
+        document.getElementById("tPitch").textContent = r.pitch;
+        document.getElementById("tCistern").textContent = r.cistern;
+        document.getElementById("tVis").textContent = r.vis;
+        document.querySelectorAll("[data-regime]").forEach((b) => {
+          b.setAttribute("aria-pressed", b.dataset.regime === key ? "true" : "false");
         });
+      }
+
+      document.querySelectorAll("[data-regime]").forEach((btn) => {
+        btn.addEventListener("click", () => setRegime(btn.dataset.regime));
       });
+
+      /* Draggable wind-bearing dial */
+      function pointerToDeg(e) {
+        const rect = dial.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const rad = Math.atan2(e.clientY - cy, e.clientX - cx);
+        return (rad * 180) / Math.PI + 90;
+      }
+
+      dial.addEventListener("pointerdown", (e) => {
+        dial.setPointerCapture(e.pointerId);
+        updateBearing(pointerToDeg(e));
+        function onMove(ev) { updateBearing(pointerToDeg(ev)); }
+        function onUp() {
+          dial.removeEventListener("pointermove", onMove);
+          dial.removeEventListener("pointerup", onUp);
+          dial.removeEventListener("pointercancel", onUp);
+        }
+        dial.addEventListener("pointermove", onMove);
+        dial.addEventListener("pointerup", onUp);
+        dial.addEventListener("pointercancel", onUp);
+      });
+
+      /* Lightweight mineral dust-mote stream on canvas */
+      const canvas = document.getElementById("dustCanvas");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && !reduceMotion) {
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0;
+        const motes = Array.from({ length: 54 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.8 + Math.random() * 1.9,
+          v: 0.4 + Math.random() * 0.9,
+          a: 0.14 + Math.random() * 0.34
+        }));
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          const rad = ((bearingDeg - 90) * Math.PI) / 180;
+          const vx = Math.cos(rad) * speedMul;
+          const vy = Math.sin(rad) * speedMul * 0.45;
+          for (const m of motes) {
+            m.x = (m.x * w + vx * m.v + w) % w / w;
+            m.y = (m.y * h + vy * m.v + h) % h / h;
+            ctx.beginPath();
+            ctx.fillStyle = `rgba(221, 160, 66, ${m.a})`;
+            ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
     })();
   </script>
 </body>

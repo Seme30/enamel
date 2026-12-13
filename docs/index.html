@@ -635,6 +635,93 @@
       transition: left 0.72s var(--ease-glaze), top 0.72s var(--ease-glaze), transform 0.72s var(--ease-glaze);
     }
 
+    /* Tactile visual drag affordances on the Studio Table */
+    .artifact:hover:not(.is-dragging) {
+      outline: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+      outline-offset: 6px;
+    }
+
+    .drag-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.62;
+      margin-bottom: 6px;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .artifact:hover .drag-dots {
+      opacity: 1;
+    }
+
+    .tiles-drag-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--hairline);
+      pointer-events: none;
+      box-shadow: 0 4px 12px -4px var(--umber-deep);
+    }
+
+    .drag-beacon {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px -12px var(--umber-deep);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s var(--ease-glaze);
+    }
+
+    .drag-beacon.has-moved {
+      opacity: 0.72;
+    }
+
+    .drag-beacon-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--primary-ink);
+      animation: dragNudge 2.6s ease-in-out infinite;
+    }
+
+    @keyframes dragNudge {
+      0%, 100% { transform: translate(0, 0); }
+      35% { transform: translate(4px, -2px); }
+      70% { transform: translate(-3px, 2px); }
+    }
+
     /* 5 Distinct Organic Glazed Ceramic Principle Pieces (zero identical boxes!) */
     .piece {
       display: flex;
@@ -981,22 +1068,56 @@
     .portal-greenery .portal-media img { aspect-ratio: 16 / 10; }
     .portal-greenery:hover { transform: rotate(0deg) translateY(-8px); }
 
-    /* 4. Rust — Post-Apocalyptic Welded Steel Plate */
+    /* 4. Rust — Red Basin Corten Wind-Citadel */
     .portal-wasteland {
       grid-column: 8 / 13;
       margin-top: clamp(18px, 3vw, 44px);
-      background: #1b1815;
-      color: #f4ecd9;
-      border-radius: 4px;
-      border: 3px solid #1b1815;
-      box-shadow: 10px 10px 0 #b8431f;
+      background: #1a1411;
+      color: #f1e5d3;
+      border-radius: 26px 8px 26px 8px;
+      border: 1px solid rgba(221, 160, 66, 0.34);
+      box-shadow: 0 32px 64px -22px var(--umber-deep);
       overflow: hidden;
-      transform: rotate(-2.2deg);
+      transform: rotate(-1.8deg);
     }
 
     .portal-wasteland .portal-media img { aspect-ratio: 16 / 10; }
-    .portal-wasteland .nav-tag { border-radius: 2px; background: #e69f22; color: #1b1815; border-color: #1b1815; opacity: 1; font-weight: 700; }
-    .portal-wasteland:hover { transform: rotate(-0.6deg) translate(-2px, -8px); box-shadow: 13px 13px 0 #b8431f; }
+    .portal-wasteland .nav-tag { background: #b54522; color: #faf3e8; border-color: transparent; opacity: 1; }
+    .portal-wasteland:hover { transform: rotate(-0.4deg) translateY(-8px); }
+
+    /* 5. Fathom — Hadal Bathysphere Porthole */
+    .portal-fathom {
+      grid-column: 1 / 7;
+      margin-top: clamp(12px, 2vw, 32px);
+      background: #0a181d;
+      color: #eceae0;
+      border-radius: 44px 180px 32px 44px / 44px 140px 32px 44px;
+      border: 1px solid rgba(219, 168, 82, 0.36);
+      box-shadow: 0 32px 64px -22px var(--umber-deep);
+      overflow: hidden;
+      transform: rotate(-1.2deg);
+    }
+
+    .portal-fathom .portal-media img { aspect-ratio: 16 / 10; }
+    .portal-fathom .nav-tag { border-color: rgba(219, 168, 82, 0.56); color: #dba852; opacity: 1; }
+    .portal-fathom:hover { transform: rotate(0deg) translateY(-8px); }
+
+    /* 6. Cirrus — High-Altitude Cloud Monastery */
+    .portal-cirrus {
+      grid-column: 7 / 13;
+      margin-top: clamp(44px, 6vw, 88px);
+      background: #f8fafc;
+      color: #17222e;
+      border-radius: 36px;
+      border: 1px solid rgba(23, 34, 46, 0.14);
+      box-shadow: 0 30px 60px -22px var(--umber-deep);
+      overflow: hidden;
+      transform: rotate(1.5deg);
+    }
+
+    .portal-cirrus .portal-media img { aspect-ratio: 16 / 10; }
+    .portal-cirrus .nav-tag { background: #b33e28; color: #f8fafc; border-color: transparent; opacity: 1; }
+    .portal-cirrus:hover { transform: rotate(0.3deg) translateY(-8px); }
 
     /* =====================================================================
        PART IV: QUIET COLOPHON + FLOATING TOKENS & AUDIT DRAWER
@@ -1244,7 +1365,10 @@
         border-radius: 44px;
       }
 
-      .table-controls {
+      .table-controls,
+      .drag-beacon,
+      .drag-dots,
+      .tiles-drag-badge {
         display: none;
       }
 
@@ -1370,7 +1494,7 @@
           <span class="copy-tag" id="copyTag">Copy</span>
         </button>
         <a class="studio-cue" href="#atelier">Touch the table ↓</a>
-        <a class="studio-cue" href="#worlds">Four worlds ↓</a>
+        <a class="studio-cue" href="#worlds">Six worlds ↓</a>
       </div>
     </section>
 
@@ -1388,34 +1512,50 @@
       </header>
 
       <div class="atelier-table" id="atelierTable">
+        <!-- Interactive Drag Affordance Beacon -->
+        <div class="drag-beacon" id="dragBeacon" aria-hidden="true">
+          <span class="drag-beacon-icon">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5V14.5M1.5 8H14.5M8 1.5L5.8 3.7M8 1.5L10.2 3.7M8 14.5L5.8 12.3M8 14.5L10.2 12.3M1.5 8L3.7 5.8M1.5 8L3.7 10.2M14.5 8L12.3 5.8M14.5 8L12.3 10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span id="dragBeaconText">Grab &amp; drag any ceramic stone, print, or sheet</span>
+        </div>
+
         <!-- 5 Organic Glazed Ceramic Principle Pieces -->
         <article class="artifact piece piece-daylight glaze" data-id="daylight">
+          <span class="drag-dots" aria-hidden="true">⋮⋮ drag</span>
           <h3>Daylight</h3>
           <p>Sixty percent warm sunlit ground. Pigment sings when it isn't trapped in dark neon.</p>
         </article>
 
         <article class="artifact piece piece-glaze glaze" data-id="glaze">
+          <span class="drag-dots" aria-hidden="true">⋮⋮ drag</span>
           <h3>Porcelain</h3>
           <p>Luminous glaze on the surface, honest durable structure underneath.</p>
         </article>
 
         <article class="artifact piece piece-unbound glaze" data-id="unbound">
+          <span class="drag-dots" aria-hidden="true">⋮⋮ drag</span>
           <h3>Unconstrained</h3>
           <p>Drop the twelve-column cage. Let objects breathe in open space.</p>
         </article>
 
         <article class="artifact piece piece-silence glaze" data-id="silence">
+          <span class="drag-dots" aria-hidden="true">⋮⋮ drag</span>
           <h3>Silence</h3>
           <p>Begin with zero words. Every sentence must earn its place.</p>
         </article>
 
         <article class="artifact piece piece-names glaze" data-id="names">
+          <span class="drag-dots" aria-hidden="true">⋮⋮ drag</span>
           <h3>Real names</h3>
           <p>Teeth, kilns, chalk, linen—never two-word robot compounds.</p>
         </article>
 
         <!-- Floating Studio Print: Human hand arranging sunlit glazed tiles -->
         <figure class="artifact tiles-print" data-id="tiles">
+          <span class="tiles-drag-badge" aria-hidden="true">⋮⋮ drag</span>
           <img
             src="assets/enamel-tiles.jpg"
             alt="Sunlit hand placing a glazed cobalt ceramic tile among marigold, celadon, coral, and sky tiles"
@@ -1452,11 +1592,11 @@
       </div>
     </section>
 
-    <!-- PART III: Four Worlds, One Philosophy (Unconstrained Specimen Wall) -->
-    <section class="worlds-stage" id="worlds" aria-label="Four distinct Enamel world showcases">
+    <!-- PART III: Six Worlds, One Philosophy (Unconstrained Specimen Wall) -->
+    <section class="worlds-stage" id="worlds" aria-label="Six distinct Enamel world showcases">
       <header class="worlds-head">
-        <h2>Four worlds, one craft</h2>
-        <p>Same human-first discipline—four completely different sectors, spatial architectures, and floating navs. Step inside any world.</p>
+        <h2>Six worlds, one craft</h2>
+        <p>Same human-first discipline—six wildly different atmospheres, spatial architectures, and floating navs. Step inside any world.</p>
       </header>
 
       <div class="worlds-field">
@@ -1501,14 +1641,40 @@
 
         <a class="world-portal portal-wasteland" href="worlds/wasteland.html">
           <div class="portal-media">
-            <img src="assets/world-wasteland.jpg" alt="Rust post-apocalyptic wasteland: welded steel V8 desert interceptor kicking up sunlit golden dust" loading="lazy" />
+            <img src="assets/world-wasteland.jpg" alt="Rust wind-citadel: colossal curved Corten steel monoliths and linen condensation sails across a red desert basin" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
-              <div class="portal-title">RUST</div>
-              <div class="portal-sub">Post-apocalyptic wasteland · Welded iron &amp; dust</div>
+              <div class="portal-title">Rust</div>
+              <div class="portal-sub">Post-apocalyptic wind-citadel · Corten steel &amp; dust</div>
             </div>
-            <span class="nav-tag">Riveted rail</span>
+            <span class="nav-tag">Corten louvers</span>
+          </div>
+        </a>
+
+        <a class="world-portal portal-fathom" href="worlds/fathom.html">
+          <div class="portal-media">
+            <img src="assets/world-fathom.jpg" alt="Fathom abyssal trench: riveted bronze bathysphere casting warm tungsten beam onto hydrothermal basalt chimneys" loading="lazy" />
+          </div>
+          <div class="portal-meta">
+            <div>
+              <div class="portal-title">Fathom</div>
+              <div class="portal-sub">−6,400m ocean trench · Bronze bathysphere &amp; sonar</div>
+            </div>
+            <span class="nav-tag">Depth scrubber</span>
+          </div>
+        </a>
+
+        <a class="world-portal portal-cirrus" href="worlds/cirrus.html">
+          <div class="portal-media">
+            <img src="assets/world-cirrus.jpg" alt="Cirrus wind monastery: whitewashed cliffside pavilions above morning clouds with cinnabar wind pennants" loading="lazy" />
+          </div>
+          <div class="portal-meta">
+            <div>
+              <div class="portal-title">Cirrus</div>
+              <div class="portal-sub">+4,820m cloud monastery · Limewash &amp; ridge wind</div>
+            </div>
+            <span class="nav-tag">Wind pennants</span>
           </div>
         </a>
       </div>
@@ -1754,6 +1920,10 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
       document.getElementById("tidyBtn").addEventListener("click", () => applyLayout("tidy", true));
       document.getElementById("scatterBtn").addEventListener("click", () => applyLayout("scatter", true));
 
+      const dragBeacon = document.getElementById("dragBeacon");
+      const dragBeaconText = document.getElementById("dragBeaconText");
+      let movedCount = 0;
+
       artifacts.forEach((el) => {
         el.addEventListener("pointerdown", (e) => {
           if (window.innerWidth <= 860) return;
@@ -1770,10 +1940,19 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
           const origLeft = parseFloat(el.style.left) || 0;
           const origTop = parseFloat(el.style.top) || 0;
           const baseRot = parseFloat(el.dataset.rot) || 0;
+          let didDrag = false;
 
           function onMove(ev) {
             const dx = ev.clientX - startX;
             const dy = ev.clientY - startY;
+            if (!didDrag && Math.hypot(dx, dy) > 4) {
+              didDrag = true;
+              movedCount += 1;
+              if (dragBeacon && dragBeaconText) {
+                dragBeacon.classList.add("has-moved");
+                dragBeaconText.textContent = "Arrange freely · click Tidy anytime";
+              }
+            }
             const maxL = Math.max(8, table.clientWidth - el.offsetWidth - 8);
             const maxT = Math.max(8, table.clientHeight - el.offsetHeight - 8);
             const nx = Math.max(8, Math.min(maxL, origLeft + dx));
