@@ -1,0 +1,37 @@
+name: Enamel Audit & Token Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify starter palettes (WCAG 2.1 AA + OKLCH)
+        run: python3 skills/enamel/scripts/audit.py --check-palettes
+
+      - name: Audit main showcase and all 6 worlds (strict web mode)
+        run: python3 skills/enamel/scripts/audit.py docs/ --mode web --strict
+
+      - name: Audit optional native adapter examples (strict native mode)
+        run: python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
+
+      - name: Smoke-test multi-platform token compiler & audit outputs
+        run: |
+          for palette in sunlit kiln garden coast dusk; do
+            python3 skills/enamel/adapters/compile_tokens.py \
+              --palette "$palette" \
+              --targets css design-md compose swiftui flutter rn \
+              --out "/tmp/enamel_ci_$palette"
+            python3 skills/enamel/scripts/audit.py "/tmp/enamel_ci_$palette" --strict
+          done

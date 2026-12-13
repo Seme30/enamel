@@ -1490,7 +1490,7 @@
 
       <div class="opening-actions">
         <button class="install-pill glaze" id="copyInstall" type="button">
-          <span>npx skills add enamel</span>
+          <span>npx skills add Seme30/enamel</span>
           <span class="copy-tag" id="copyTag">Copy</span>
         </button>
         <a class="studio-cue" href="#atelier">Touch the table ↓</a>
@@ -1841,7 +1841,7 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
       const copyInstall = document.getElementById("copyInstall");
       const copyTag = document.getElementById("copyTag");
       copyInstall.addEventListener("click", () => {
-        const cmd = "npx skills add enamel";
+        const cmd = "npx skills add Seme30/enamel";
         if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(() => {});
         copyTag.textContent = "Copied";
         showToast("Copied: " + cmd);

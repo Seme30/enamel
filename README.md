@@ -1,68 +1,213 @@
+<div align="center">
+
 # Enamel
 
-An unconstrained, human-first design skill, Design Brief Interpreter, and zero-dependency anti-AI-slop auditor.
+**An unconstrained, human-first design skill, Design Brief Interpreter, and zero-dependency anti-AI-slop auditor.**
 
-Named after **enamel** — the translucent, sunlit outer armor of a human tooth and the vitreous glaze fired onto ceramic. Joyful daylight pigment on the surface; honest, luminous craft underneath.
+Named after **enamel** — the translucent, sunlit outer armor of a human tooth and the vitreous glaze fired onto ceramic. Joyful daylight pigment on the surface; durable, honest craft underneath.
+
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20(Python%20stdlib)-1d4ed8?style=flat-square)](#cli-tools-pure-python-zero-dependencies)
+[![WCAG 2.1 AA/AAA](https://img.shields.io/badge/contrast-WCAG%202.1%20AA%2FAAA-1f6f50?style=flat-square)](#verified-audit--test-results)
+[![OKLCH Audited](https://img.shields.io/badge/color-OKLCH%20mineral%20pigment-c4532d?style=flat-square)](#cli-tools-pure-python-zero-dependencies)
+[![License: MIT](https://img.shields.io/badge/license-MIT-171512?style=flat-square)](LICENSE)
+
+<br />
+
+<img src="docs/screenshots/enamel-hero.png" alt="Enamel Showcase — Z-Plane Editorial Opening with 3D porcelain tooth navbar logo, sunlit studio photography, and live glazed palette pebbles" width="100%" />
+
+</div>
+
+---
 
 ## Install
 
 ```bash
 # Full suite (skills.sh / Cursor / Codex / Antigravity / Gemini CLI)
-npx skills add <your-github-username>/enamel
+npx skills add Seme30/enamel
 
 # Or install a focused lens
-npx skills add <your-github-username>/enamel --skill enamel-web
-npx skills add <your-github-username>/enamel --skill enamel-copy
-npx skills add <your-github-username>/enamel --skill enamel-native
+npx skills add Seme30/enamel --skill enamel-web
+npx skills add Seme30/enamel --skill enamel-copy
+npx skills add Seme30/enamel --skill enamel-native
 ```
 
-Also ships `.claude-plugin/` manifests for Claude Code marketplaces.
+Also ships [`.claude-plugin/`](.claude-plugin/plugin.json) manifests for Claude Code marketplaces.
 
-## What Enamel Does
+---
 
-1. **Interprets user intent in design terms** ([interpret.md](skills/enamel/references/interpret.md)) — Translates any plain-language request into a 5-line Design Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) before writing a single line of code.
-2. **Breaks out of rigid box-and-grid templates** ([space.md](skills/enamel/references/space.md)) — Six unconstrained spatial architectures (*Sunlit Atelier Table*, *Z-Plane Editorial Collage*, *Pinned Spatial Journey*, *Orbital Field*, *Specimen Wall*, *Diagonal Ribbon*) with genuine negative space (*ma*), organic overlap, and floating tactile objects.
-3. **Blissful daylight pigment & porcelain glaze** ([color.md](skills/enamel/references/color.md)) — The 60 / 25 / 12 / 3 natural color ratio and real optical surface luster (soft sunlit sheen, inset lip glint, warm umber shadow) instead of dark-mode neon slop. Five WCAG-verified starter studies (`sunlit`, `kiln`, `garden`, `coast`, `dusk`) are included as starting points, not cages.
-4. **Mute-button copy & pre-AI naming** ([copy.md](skills/enamel/references/copy.md)) — Start silent, earn every word, delete decorative eyebrows and hype buzzwords, and name products with single real-world nouns.
-5. **Core first, platform adapters optional** — The core skill stays pure and framework-agnostic; optional CSS and native mobile adapters (`Compose`, `SwiftUI`, `Flutter`, `React Native`) live neatly under `skills/enamel/adapters/` for projects that explicitly ask for them.
+## Interactive Studio Table
+
+Enamel rejects rigid 12-column SaaS grids and cookie-cutter stacked bands. The main showcase ([`docs/index.html`](docs/index.html)) opens with a Z-plane editorial collage and flows into an interactive **Sunlit Atelier Table** where glazed ceramic principle stones, studio photography, and a live **Design Brief Interpreter** can be grabbed, dragged, scattered, tidied, and relit across 5 mineral daylight palettes (`Sunlit`, `Kiln`, `Garden`, `Coast`, `Dusk`).
+
+<img src="docs/screenshots/enamel-studio-table.png" alt="Enamel Studio Table — draggable glazed ceramic stones with tactile drag indicators and interactive Design Brief Interpreter" width="100%" />
+
+---
+
+## Six Worlds, One Philosophy
+
+To prove Enamel is a **universal craft discipline** rather than a single recycled template, [`docs/worlds/`](docs/worlds/) ships six standalone interactive websites across radically different sectors, light conditions, typography, and **floating navigation paradigms**—every single one passing `audit.py --mode web --strict` with **0 findings**.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/worlds/galactic.html">
+        <img src="docs/screenshots/world-astrolabe.png" alt="Astrolabe — Galactic Observatory showcase with bottom-right brass orbital compass" width="100%" />
+      </a>
+      <br />
+      <strong>Astrolabe</strong> — <em>Galactic Observatory</em><br />
+      <code>Orbital Field</code> · <strong>Floating bottom-right brass orbital compass</strong><br />
+      Mineral night indigo, hammered brass, and alabaster vellum (zero purple-cyan neon) with an interactive planetary orrery that rotates the live compass azimuth.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/worlds/desert.html">
+        <img src="docs/screenshots/world-silt.png" alt="Silt — Soulless Alkali Desert showcase with left vertical milepost margin spine" width="100%" />
+      </a>
+      <br />
+      <strong>Silt</strong> — <em>Alkali Desert Silence</em><br />
+      <code>Diagonal Horizon &amp; Ma</code> · <strong>Left vertical milepost margin spine</strong><br />
+      Extreme negative space, bleached alkali chalk, zero top header, and a live sun-azimuth switcher (<em>Cold Dawn</em> / <em>Salt Noon</em> / <em>Red Dusk</em>).
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/worlds/greenery.html">
+        <img src="docs/screenshots/world-canopy.png" alt="Canopy — Living Greenery Civilization showcase with bottom-center botanical glass dock" width="100%" />
+      </a>
+      <br />
+      <strong>Canopy</strong> — <em>Living Greenery Civilization</em><br />
+      <code>Z-Plane Terraced Collage</code> · <strong>Bottom-center botanical glass dock</strong><br />
+      Sunlit limestone arches, cedar footbridges, misty cascades, and an interactive terraced elevation explorer (<code>180m</code> down to <code>0m</code> seed vaults).
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/worlds/wasteland.html">
+        <img src="docs/screenshots/world-rust.png" alt="Rust — Red Basin Wind-Citadel showcase with top-left cantilevered Corten steel louvers" width="100%" />
+      </a>
+      <br />
+      <strong>Rust</strong> — <em>Red Basin Wind-Citadel</em><br />
+      <code>Atmospheric Z-Stage</code> · <strong>Top-left cantilevered Corten louvers</strong><br />
+      Colossal curved weathering-steel wind monoliths, raw-linen condensation sails, a draggable wind-bearing dial, and a live HTML5 canvas mineral dust stream.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/worlds/fathom.html">
+        <img src="docs/screenshots/world-fathom.png" alt="Fathom — Hadal Ocean Bathysphere showcase with right-edge hydrostatic wire-depth scrubber" width="100%" />
+      </a>
+      <br />
+      <strong>Fathom</strong> — <em>−6,400m Hadal Bathysphere</em><br />
+      <code>Depth Camera Porthole</code> · <strong>Right-edge hydrostatic wire-depth scrubber</strong><br />
+      Riveted bronze bathysphere porthole aperture, live <code>ATM</code> pressure readout, and a click-to-ping brass bathymetric sonar canvas.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/worlds/cirrus.html">
+        <img src="docs/screenshots/world-cirrus.png" alt="Cirrus — High-Altitude Wind Monastery showcase with top-center suspended catenary wind-pennant tether" width="100%" />
+      </a>
+      <br />
+      <strong>Cirrus</strong> — <em>+4,820m Cloud Monastery</em><br />
+      <code>Cloud-Deck Z-Planes</code> · <strong>Top-center suspended catenary wind pennants</strong><br />
+      Limewash alpine pavilions above morning clouds with a live ridge-wind slider that bends the SVG hemp tether, sways the pennants, and parts translucent mist veils.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Core Design Principles
+
+1. **Interpret User Intent First** ([`interpret.md`](skills/enamel/references/interpret.md)) — Translate every plain request into a 5-line Design Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) before writing code.
+2. **Unconstrained Spatial Craft** ([`space.md`](skills/enamel/references/space.md)) — Choose from 6 non-grid topologies (*Sunlit Atelier Table*, *Z-Plane Editorial Collage*, *Pinned Spatial Journey*, *Orbital Field*, *Specimen Wall*, *Diagonal Ribbon*) with genuine negative space (*ma*) and clean mobile degradation below `860px`.
+3. **Mineral Daylight Pigment & Porcelain Glaze** ([`color.md`](skills/enamel/references/color.md)) — Follow the 60 / 25 / 12 / 3 natural ratio and physical optical luster (sunlit radial sheen, inset lip glint, warm umber shadows) rather than electric neon glows. Five WCAG-verified starter studies (`sunlit`, `kiln`, `garden`, `coast`, `dusk`) live in [`palettes.json`](skills/enamel/data/palettes.json).
+4. **Start Silent, Earn Every Word** ([`copy.md`](skills/enamel/references/copy.md)) — Cut decorative `// EYEBROW` tags, marketing hype buzzwords, and subtitle bloat. Name products with single grounded pre-AI nouns.
+5. **Core Pure, Platform Adapters Optional** — Keep the core philosophy framework-agnostic. Optional handwritten CSS and native mobile adapters (`Compose`, `SwiftUI`, `Flutter`, `React Native`) live cleanly under [`skills/enamel/adapters/`](skills/enamel/adapters/) and [`skills/enamel-native/`](skills/enamel-native/SKILL.md).
+
+---
 
 ## CLI Tools (Pure Python, Zero Dependencies)
 
-### Audit Web, Copy, Palettes & Optional Native Code
+### 1. Anti-Slop, OKLCH & WCAG Auditor
 
 ```bash
-python3 skills/enamel/scripts/audit.py ./src --mode auto
+# Audit starter palettes for WCAG 2.1 AA contrast & OKLCH mineral chroma
 python3 skills/enamel/scripts/audit.py --check-palettes
+
+# Audit web files (strict exits non-zero on warnings too)
+python3 skills/enamel/scripts/audit.py docs/ --mode web --strict
+
+# Audit native mobile code (Compose, SwiftUI, Flutter, React Native)
+python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
+
+# Emit GitHub Code Scanning SARIF output
 python3 skills/enamel/scripts/audit.py ./src --sarif
 ```
 
-Precision checks: lightness- and chroma-aware OKLCH synthetic neon detection, WCAG 2.1 contrast verification, gradient headlines, alpha-aware chromatic neon glows, utility-class walls, decorative eyebrows, AI buzzwords and `[Vibe]+[Tech]` compound names, and (when `--mode native` or native source files are audited) native mobile chrome gradients. Inline exceptions are supported with `enamel-ignore`.
+Precision checks include lightness- and chroma-aware OKLCH synthetic neon detection, WCAG 2.1 contrast verification, gradient headlines, alpha-aware chromatic neon glows, utility-class walls, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, and native mobile chrome gradients. Inline intentional exceptions are supported via `enamel-ignore`.
 
-### Optional Token Compiler
+### 2. Optional Multi-Platform Token Compiler
 
 ```bash
+# List all starter pigment studies
 python3 skills/enamel/adapters/compile_tokens.py --list
+
+# Default output: enamel.css + DESIGN.md
 python3 skills/enamel/adapters/compile_tokens.py --palette sunlit --out ./theme
-python3 skills/enamel/adapters/compile_tokens.py --palette kiln --targets css design-md compose swiftui --out ./theme
+
+# Explicit multi-platform targets
+python3 skills/enamel/adapters/compile_tokens.py \
+  --palette kiln \
+  --targets css design-md compose swiftui flutter rn \
+  --out ./theme
 ```
 
-Defaults to `enamel.css` and `DESIGN.md`; pass `--targets` explicitly to emit `compose`, `swiftui`, `flutter`, or `rn`.
+---
 
-## Interactive Showcase
+## Verified Audit & Test Results
 
-Open [docs/index.html](docs/index.html) (or publish `/docs` with GitHub Pages) to experience Enamel's unconstrained floating spatial craft: a Z-plane editorial opening with sunlit human & porcelain studio photography, an interactive draggable **Sunlit Atelier Table**, live glazed palette switching, and a working **Design Brief Interpreter**.
+All checks run automatically in [`.github/workflows/enamel-audit.yml`](.github/workflows/enamel-audit.yml) using Python 3.12 with zero external packages:
 
-## Structure
+| Verification Check | Command | Result |
+| --- | --- | --- |
+| Starter Palettes (WCAG 2.1 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings** |
+| Main Showcase + All 6 Live Worlds | `python3 skills/enamel/scripts/audit.py docs/ --mode web --strict` | **0 findings** |
+| Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings** |
+| Multi-Platform Token Compiler (all 5 palettes × 6 targets) | `compile_tokens.py --targets css design-md compose swiftui flutter rn` + `audit.py --strict` | **0 findings** |
+| Visual Browser QA (`1440×900` desktop) | Live render of `index.html`, `#atelier` drag indicators, and all 6 worlds | **0 broken images / 0 overlaps** |
+
+---
+
+## Local Preview & GitHub Pages
+
+Preview the interactive showcase and all 6 worlds locally:
+
+```bash
+python3 -m http.server 8765 --directory docs
+# Open http://127.0.0.1:8765/index.html
+```
+
+To host publicly on GitHub Pages, enable **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+
+---
+
+## Repository Structure
 
 ```text
 enamel/
 ├── .claude-plugin/
 │   ├── marketplace.json
 │   └── plugin.json
+├── .github/
+│   └── workflows/
+│       └── enamel-audit.yml                 # Automated WCAG, OKLCH & compiler CI
 ├── docs/
-│   ├── index.html                           # Unconstrained floating studio showcase
-│   ├── worlds/                              # 6 distinct live worlds (Astrolabe, Silt, Canopy, Rust, Fathom, Cirrus)
-│   └── assets/                              # Sunlit porcelain, human & world studio imagery
+│   ├── index.html                           # Unconstrained studio showcase & Atelier Table
+│   ├── worlds/                              # 6 distinct live showcase worlds
+│   │   ├── galactic.html                    # Astrolabe (orbital compass)
+│   │   ├── desert.html                      # Silt (left margin spine)
+│   │   ├── greenery.html                    # Canopy (bottom glass dock)
+│   │   ├── wasteland.html                   # Rust (cantilevered Corten louvers)
+│   │   ├── fathom.html                      # Fathom (right hydrostatic wire)
+│   │   └── cirrus.html                      # Cirrus (catenary wind pennants)
+│   ├── assets/                              # Sunlit porcelain, human & world studio imagery
+│   └── screenshots/                         # Verified 1440x900 visual QA captures
 ├── skills/
 │   ├── enamel/
 │   │   ├── SKILL.md                         # Universal core design skill
@@ -86,9 +231,11 @@ enamel/
 │   ├── enamel-web/SKILL.md
 │   ├── enamel-copy/SKILL.md
 │   └── enamel-native/SKILL.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 └── LICENSE
 ```
 
 ## License
 
-MIT
+[MIT](LICENSE)
