@@ -377,6 +377,7 @@ RULE_SCOPES: dict[str, str] = {
     "synthetic-neon-gradient": "color",
     "oklch-electric-neon": "color",
     "harsh-void-black": "color",
+    "tailwind-default-color": "color",
     "palette-oklch": "color",
     "palette-wcag": "color",
     "tailwind-arbitrary-glow": "visual",
@@ -400,6 +401,7 @@ RULE_SCOPES: dict[str, str] = {
     "code-eyebrow": "copy",
     "hype-pill": "copy",
     "hero-eyebrow-chip": "copy",
+    "label-above-heading": "copy",
     "ai-buzzword-copy": "copy",
     "aphoristic-cadence": "copy",
     "em-dash-overuse": "copy",
@@ -458,7 +460,7 @@ def load_brief_contract(brief_path: Path) -> dict:
     """Parse allowed hex colors and font families from an ENAMEL.md persistent brief."""
     text = brief_path.read_text(encoding="utf-8")
     colors = {f"#{h.lower()}" for h in re.findall(r"#([0-9a-fA-F]{6})\b", text)}
-    colors.update({"#ffffff", "#000000"})
+    colors.add("#ffffff")
 
     fonts: set[str] = set()
     for fm in re.finditer(r"--enamel-font-(?:display|body|mono)\s*:\s*([^;\n]+)", text, re.I):
@@ -925,10 +927,86 @@ def scan_text(
             findings.extend(scan_html_link_integrity(path, lines, rel))
         findings.extend(scan_html_structure_and_prose(full_text, lines, rel))
         findings.extend(scan_unlabeled_controls(full_text, lines, rel))
+        findings.extend(scan_label_above_heading(full_text, lines, rel))
+    if run_web:
+        findings.extend(scan_tailwind_colors(full_text, lines, rel, brief_contract))
 
     if scopes:
         findings = [f for f in findings if RULE_SCOPES.get(f.rule, "quality") in scopes]
 
+    return findings
+
+
+TAILWIND_DEFAULT_HEXES = {
+    "#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8", "#1e40af", "#1e3a8a",
+    "#eef2ff", "#e0e7ff", "#818cf8", "#6366f1", "#4f46e5", "#4338ca", "#3730a3", "#312e81",
+    "#8b5cf6", "#7c3aed", "#6d28d9", "#a855f7", "#9333ea",
+    "#10b981", "#059669", "#22c55e", "#ef4444", "#dc2626", "#f59e0b", "#0ea5e9", "#06b6d4", "#ec4899",
+}
+UPPERCASE_RULE_RE = re.compile(r"([^{}]+)\{([^{}]*\btext-transform\s*:\s*uppercase\b[^{}]*)\}", re.I)
+LABEL_BEFORE_HEADING_RE = re.compile(
+    r"<(div|span|p|small|strong|b|em|i)\b([^>]*)>\s*([^<]{1,48}?)\s*</\1\s*>\s*<h[1-6]\b", re.I
+)
+
+
+def scan_tailwind_colors(full_text: str, lines: list[str], rel: str, brief_contract: dict | None) -> list[Finding]:
+    """Flag Tailwind's default accent hexes, the color signature of generated UI."""
+    allowed = brief_contract["colors"] if brief_contract else set()
+    code = re.sub(r"<script\b[^>]*>.*?</script>", lambda m: "\n" * m.group(0).count("\n"), full_text, flags=re.S | re.I)
+    findings: list[Finding] = []
+    for idx, line in enumerate(code.splitlines(), 1):
+        if "enamel-ignore" in line or (idx > 1 and "enamel-ignore-next-line" in lines[idx - 2]):
+            continue
+        for m in re.finditer(r"#[0-9a-fA-F]{6}\b", line):
+            hex_val = m.group(0).lower()
+            if hex_val in TAILWIND_DEFAULT_HEXES and hex_val not in allowed:
+                findings.append(
+                    Finding(
+                        rel,
+                        idx,
+                        "tailwind-default-color",
+                        "warning",
+                        f"{hex_val} is a Tailwind default palette color; stock framework hues read as generated.",
+                        lines[idx - 1].strip()[:120],
+                        "Use the palette from ENAMEL.md or data/palettes.json, or mix a color for the subject.",
+                    )
+                )
+                break
+    return findings
+
+
+def scan_label_above_heading(full_text: str, lines: list[str], rel: str) -> list[Finding]:
+    """Flag a short uppercase label sitting directly above a heading, whatever its class is called."""
+    upper_classes: set[str] = set()
+    for style in re.findall(r"<style\b[^>]*>(.*?)</style>", full_text, flags=re.S | re.I):
+        for sm in UPPERCASE_RULE_RE.finditer(style):
+            for sel in sm.group(1).split(","):
+                last = sel.strip().split()[-1] if sel.strip() else ""
+                upper_classes.update(re.findall(r"\.([\w-]+)", last))
+    code = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", lambda m: "\n" * m.group(0).count("\n"), full_text, flags=re.S | re.I)
+    findings: list[Finding] = []
+    for m in LABEL_BEFORE_HEADING_RE.finditer(code):
+        attrs, text = m.group(2), m.group(3).strip()
+        cls = re.search(r"""\bclass\s*=\s*["']([^"']*)["']""", attrs)
+        classes = set(cls.group(1).split()) if cls else set()
+        letters = re.sub(r"[^A-Za-z]", "", text)
+        shouts = len(letters) >= 3 and letters.isupper()
+        if not (shouts or classes & upper_classes) or re.search(r"""\baria-hidden\s*=\s*["']true""", attrs, re.I):
+            continue
+        idx = code.count("\n", 0, m.start()) + 1
+        if "enamel-ignore" in lines[idx - 1] or EYEBROW_CHIP_RE.search(lines[idx - 1]):
+            continue
+        findings.append(
+            Finding(
+                rel,
+                idx,
+                "label-above-heading",
+                "warning",
+                f"Uppercase label '{text}' stacked directly above a heading reads as an AI eyebrow.",
+                lines[idx - 1].strip()[:120],
+                "Delete the label, or fold the fact it carries into the heading or the text below it.",
+            )
+        )
     return findings
 
 

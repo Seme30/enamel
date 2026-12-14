@@ -270,7 +270,6 @@ class TestIssue7ConventionalLayouts(_Registries):
 
 
 class TestIssue8AuditorGaps(_Registries):
-    @open_issue(8)
     def test_uppercase_mono_label_above_heading_is_flagged_without_eyebrow_class(self) -> None:
         html = (
             "<style>\n"
@@ -284,13 +283,11 @@ class TestIssue8AuditorGaps(_Registries):
         findings = audit.scan_text(html, "page.html", ".html", "web")
         self.assertTrue(any(audit.RULE_SCOPES.get(f.rule) == "copy" for f in findings), [f.rule for f in findings])
 
-    @open_issue(8)
     def test_tailwind_default_palette_hex_is_flagged(self) -> None:
         css = ".cta {\n  background: #1d4ed8;\n  color: #f9fafb;\n}\n"
         findings = audit.scan_text(css, "page.css", ".css", "web")
         self.assertTrue(any(audit.RULE_SCOPES.get(f.rule) == "color" for f in findings), [f.rule for f in findings])
 
-    @open_issue(8)
     def test_brief_contract_does_not_auto_allow_void_black(self) -> None:
         b = self.recommend("warm kiln pottery desk")
         with tempfile.TemporaryDirectory() as tmp:
