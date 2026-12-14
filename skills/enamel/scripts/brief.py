@@ -142,6 +142,50 @@ def detect_posture(exact_words: set[str], pairing: dict) -> tuple[str, bool]:
     return pairing.get("posture", "Expressive · Sculptural"), False
 
 
+OPEN_HINT = (
+    "No registry preset fits this subject, so none was chosen. Fill every TODO in ENAMEL.md "
+    "from the subject itself: who uses it, what they already trust, and what they came to do. "
+    "Do not borrow a preset just because it is the first one listed. "
+    "`brief.py --check ENAMEL.md` fails until every TODO is filled."
+)
+
+
+def open_brief(
+    prompt: str,
+    exact_words: set[str],
+    pal_scored: list[tuple[str, float, list[str], int]],
+    typography: dict,
+    navigations: dict,
+    typography_override: str | None,
+    nav_override: str | None,
+) -> dict:
+    for key, registry, label in ((typography_override, typography, "typography"), (nav_override, navigations, "navigation")):
+        if key and key not in registry:
+            raise ValueError(f"Unknown {label} '{key}'. Available: {', '.join(registry)}")
+    is_utility = bool(exact_words & UTILITY_WORDS)
+    return {
+        "open": True,
+        "prompt": prompt,
+        "confidence": "bespoke",
+        "score": pal_scored[0][1],
+        "matched_cues": [],
+        "runners_up": [{"palette": k, "score": s, "cues": c} for k, s, c, _ in pal_scored if s > 0][:2],
+        "bespoke_hint": OPEN_HINT,
+        "posture": "Instrumental · Crisp/Quiet" if is_utility else None,
+        "metaphor": None,
+        "space": "Quiet Workbench" if is_utility else None,
+        "palette_key": None,
+        "palette": None,
+        "typography_key": typography_override,
+        "typography": typography.get(typography_override) if typography_override else None,
+        "navigation_key": nav_override,
+        "navigation": navigations.get(nav_override) if nav_override else None,
+        "motion_key": None,
+        "motion": None,
+        "copy_cut": "Start silent; 2-6 word headline, 0 '// EYEBROW' tags, 0 hype buzzwords, single real-world noun naming.",
+    }
+
+
 def recommend_brief(
     prompt: str,
     palettes: dict,
@@ -164,6 +208,10 @@ def recommend_brief(
     pal_scored.sort(key=lambda item: (-item[1], item[3], item[0]))
 
     top_key, top_score, top_cues, _ = pal_scored[0]
+    if not palette_override and top_score < 1.8:
+        return open_brief(
+            prompt, exact_words, pal_scored, typography, navigations, typography_override, nav_override
+        )
     if palette_override:
         if palette_override not in palettes:
             raise ValueError(f"Unknown palette '{palette_override}'. Available: {', '.join(palettes)}")
@@ -171,14 +219,9 @@ def recommend_brief(
         confidence = "override"
         matched_cues = [palette_override]
     else:
-        pal_key = top_key if top_score >= 1.8 else "sunlit"
+        pal_key = top_key
         matched_cues = top_cues
-        if top_score >= 5.0:
-            confidence = "high"
-        elif top_score >= 1.8:
-            confidence = "medium"
-        else:
-            confidence = "bespoke"
+        confidence = "high" if top_score >= 5.0 else "medium"
     pal = palettes[pal_key]
 
     runners_up = [
@@ -226,14 +269,9 @@ def recommend_brief(
     motion = optics[motion_key]
 
     bespoke_hint = None
-    if confidence == "bespoke":
-        bespoke_hint = (
-            "No preset dominated this unique subject—treat Sunlit only as a structural reference "
-            "and mix a custom 60/25/12/3 mineral palette from your physical metaphor, then verify "
-            "with `python3 skills/enamel/scripts/audit.py . --strict`."
-        )
 
     return {
+        "open": False,
         "prompt": prompt,
         "confidence": confidence,
         "score": top_score,
@@ -332,17 +370,7 @@ def parse_routes(raw: str | None) -> list[tuple[str, str]]:
     return routes
 
 
-def render_enamel_md(
-    b: dict,
-    routes: list[tuple[str, str]] | None = None,
-    source_url: str | None = None,
-) -> str:
-    p = b["palette"]
-    t = b["typography"]
-    n = b["navigation"]
-    m = b["motion"]
-    css_block = render_css_block(p, t, m)
-    bespoke_note = f"\n> **Bespoke Guidance:** {b['bespoke_hint']}\n" if b["bespoke_hint"] else ""
+def render_site_map(routes: list[tuple[str, str]] | None, source_url: str | None) -> str:
     site_map_section = ""
     if routes or source_url:
         rows = "\n".join(f"| {label} | `{target}` | Shared nav + full editorial footer |" for label, target in (routes or []))
@@ -362,6 +390,24 @@ def render_enamel_md(
             "- **Zero Silent Drops:** Every live route, modal, form, and footer destination must resolve cleanly (0 broken links, 0 dead `#anchors`, 0 stub footers).\n"
             f"{table_block}"
         )
+
+    return site_map_section
+
+
+def render_enamel_md(
+    b: dict,
+    routes: list[tuple[str, str]] | None = None,
+    source_url: str | None = None,
+) -> str:
+    if b.get("open"):
+        return render_open_enamel_md(b, render_site_map(routes, source_url))
+    p = b["palette"]
+    t = b["typography"]
+    n = b["navigation"]
+    m = b["motion"]
+    css_block = render_css_block(p, t, m)
+    bespoke_note = f"\n> **Bespoke Guidance:** {b['bespoke_hint']}\n" if b["bespoke_hint"] else ""
+    site_map_section = render_site_map(routes, source_url)
 
     return f"""# ENAMEL.md — Project Design Memory
 
@@ -428,6 +474,84 @@ python3 skills/enamel/scripts/audit.py . --mode auto --strict
 """
 
 
+def render_open_enamel_md(b: dict, site_map_section: str) -> str:
+    t = b["typography"]
+    n = b["navigation"]
+    typo_key = b["typography_key"] or "custom"
+    nav_key = b["navigation_key"] or "custom"
+    display = t["display"] if t else "TODO"
+    body = t["body"] if t else "TODO"
+    mono = t["mono"] if t else "TODO"
+    nav_line = f"`{n['name']}` ({nav_key}): {n['anchor']}" if n else "TODO: how people move between pages, sized to the site (a plain top bar is fine)"
+    nearest = ", ".join(f"`{r['palette']}`" for r in b["runners_up"]) or "none"
+    return f"""# ENAMEL.md — Project Design Memory
+
+> Persistent design contract generated by `skills/enamel/scripts/brief.py`.
+> Read this file before modifying UI so every session stays true to the brief without drifting into AI slop.
+>
+> `enamel-meta: palette=custom typography={typo_key} navigation={nav_key} motion=custom`
+
+> **Open Brief:** {b['bespoke_hint']}
+
+## 5-Line Creative Brief
+
+- **Subject:** {b['prompt']}
+- **Audience & Job:** TODO: who arrives, and what they need to do or find
+- **Posture:** {b['posture'] or 'TODO: Expressive or Instrumental · Sculptural/Tactile or Crisp/Quiet, from the audience'}
+- **Reference World:** TODO: a real place, object, or document this audience already trusts
+- **Spatial Architecture:** {b['space'] or 'TODO: from references/space.md, or a conventional layout done well'}
+- **Copy Cut:** {b['copy_cut']}
+
+Nearest registry palettes (reference only, not chosen): {nearest}
+
+---
+
+## Unified Tokens
+
+> Pick colors from the reference world, not from the registry. Keep body text at or above 4.5:1 contrast on its ground.
+
+```css
+:root {{
+  --enamel-ground: TODO;
+  --enamel-paper: TODO;
+  --enamel-ink: TODO;
+  --enamel-muted: TODO;
+  --enamel-hairline: TODO;
+  --enamel-anchor: TODO;
+  --enamel-on-anchor: TODO;
+  --enamel-accent: TODO;
+  --enamel-on-accent: TODO;
+
+  --enamel-font-display: {display};
+  --enamel-font-body: {body};
+  --enamel-font-mono: {mono};
+}}
+```
+
+---
+
+## Navigation
+
+- {nav_line}
+
+---
+
+## Motion
+
+- **Curves & durations:** TODO: quick and quiet for tools, slower only where it means something
+- **Guardrails:** Never use `transition: all`, never scale in from `scale(0)`, gate hover transforms with `@media (hover: hover) and (pointer: fine)`, keep `>= 44x44px` tap targets, provide `:focus-visible` rings, and honor `@media (prefers-reduced-motion: reduce)`.{site_map_section}
+
+---
+
+## Verification Gate
+
+```bash
+python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md
+python3 skills/enamel/scripts/audit.py . --brief ./ENAMEL.md --mode auto --strict
+```
+"""
+
+
 def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: dict) -> int:
     if not path.is_file():
         print(f"Error: {path} not found.", file=sys.stderr)
@@ -439,12 +563,15 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
         return 1
     pal_k, typ_k, nav_k, mot_k = m.groups()
     errors: list[str] = []
-    if pal_k not in palettes:
+    if pal_k != "custom" and pal_k not in palettes:
         errors.append(f"Unknown palette '{pal_k}'")
-    if typ_k not in typography:
+    if typ_k != "custom" and typ_k not in typography:
         errors.append(f"Unknown typography '{typ_k}'")
-    if nav_k not in navigations:
+    if nav_k != "custom" and nav_k not in navigations:
         errors.append(f"Unknown navigation '{nav_k}'")
+    todos = len(re.findall(r"\bTODO\b", text))
+    if todos:
+        errors.append(f"Open brief still has {todos} TODO field(s); fill them from the subject")
 
     # Verify any local HTML route files declared in `## Site Map & Shared Shell`
     site_map_match = re.search(r"## Site Map & Shared Shell\b(.*?)(?:\n## |\Z)", text, flags=re.S)
@@ -467,6 +594,19 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
 
 
 def render_terminal(b: dict) -> str:
+    if b.get("open"):
+        nearest = ", ".join(r["palette"] for r in b["runners_up"]) or "none"
+        return "\n".join([
+            f"Enamel Creative Brief — \"{b['prompt']}\"",
+            f"Confidence: open (score {b['score']} · no registry preset fits)",
+            "-" * 68,
+            f"Posture:        {b['posture'] or 'derive from the audience'}",
+            f"Space:          {b['space'] or 'derive from the audience'}",
+            "Palette & Type: derive from the subject (no preset chosen)",
+            f"Nearest:        {nearest} (reference only)",
+            f"\n{b['bespoke_hint']}",
+            "\nTip: pass --write ./ENAMEL.md, fill every TODO, then run --check.",
+        ])
     p = b["palette"]
     t = b["typography"]
     n = b["navigation"]

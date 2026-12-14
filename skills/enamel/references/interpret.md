@@ -17,6 +17,8 @@ floating navigation, and motion physics without drifting:
 python3 skills/enamel/scripts/brief.py "a neighborhood sourdough bakery" --write ./ENAMEL.md
 ```
 
+If it reports an **open brief** (no preset fits the subject), fill every `TODO` in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
+
 ```text
 Posture:   <Expressive <-> Instrumental> · <Sculptural/Tactile <-> Crisp/Quiet>
 Metaphor:  <one physical object, human ritual, or natural surface>

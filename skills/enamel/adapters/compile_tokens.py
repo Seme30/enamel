@@ -374,6 +374,8 @@ def main() -> int:
         if not args.typography:
             typo_key = meta["typography"]
 
+    if pal_key == "custom":
+        raise SystemExit("This ENAMEL.md is an open brief with custom tokens; use its :root block directly, or pass --palette.")
     if pal_key not in palettes:
         raise SystemExit(f"Unknown palette '{pal_key}'. Available: {', '.join(palettes)}")
 
