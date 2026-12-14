@@ -66,7 +66,11 @@ nature, physical light, and unconstrained space.
    ```
 5. **Human Visual Check:** Inspect desktop and mobile rendered views, confirm
    nothing clips or feels boxed into a generic grid, and verify every element
-   earns its seat.
+   earns its seat. Then run the
+   [Sameness Check](./references/polish.md#sameness-check-before-either-pass):
+   would this page look the same for a different subject, is any interaction
+   there only because the skill suggested it, and are the cream/serif/brass/
+   pastel-card defaults justified by the brief?
 
 ## Load On Demand (Progressive Disclosure)
 

@@ -59,6 +59,9 @@ starting from a blank canvas.
      ```
    - Inspect rendered desktop (`1440×900`) and mobile (`390×844`) views for
      zero overlap, zero clipping, and zero horizontal overflow.
+   - Run the Sameness Check in `../enamel/references/polish.md`: name what
+     came from the subject, cut interactions no user needs, and justify any
+     cream/serif/brass/pastel-card default against `ENAMEL.md`.
 
 ## Hard Rules
 

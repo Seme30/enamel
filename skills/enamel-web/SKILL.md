@@ -37,6 +37,8 @@ A focused web lens for the core `enamel` design system. Use it whenever a user a
    ```bash
    python3 ../enamel/scripts/audit.py <target> --mode web --strict
    ```
+   A clean audit is not the finish line. Run the Sameness Check in
+   `../enamel/references/polish.md` on the rendered page before calling it done.
 
 ## Hard Prohibitions
 
