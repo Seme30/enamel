@@ -13,7 +13,7 @@
       "shadow_contact": "0 3px 8px -2px rgba(42, 30, 18, 0.12)",
       "shadow_ambient": "0 20px 42px -18px rgba(42, 30, 18, 0.22)",
       "grain_opacity": "0.032",
-      "feel": "Weighted ceramic settle with zero rubbery bounce; glaze press compression on active."
+      "feel": "Weighted settle with zero rubbery bounce; slight press compression on active."
     },
     "iron": {
       "material": "Corten Steel / Hammered Brass",
@@ -238,7 +238,7 @@
       "onAccent": "#161514",
       "pigments": {
         "ochre": "#D9A441",
-        "clay": "#D4886E",
+        "rosewood": "#D4886E",
         "sage": "#9AB591",
         "slate": "#8CA9C4",
         "sand": "#D4C096",
@@ -320,7 +320,7 @@
         "chalk": "#FAF6EE",
         "dune": "#E3CFAF",
         "ochre": "#D4A86A",
-        "clay": "#DCA388",
+        "adobe": "#DCA388",
         "salt": "#E5E0D5",
         "haze": "#D5C5B2"
       },
@@ -505,7 +505,7 @@
       "recommended_typography": "archive-specimen",
       "recommended_space": "Pannable Specimen Wall",
       "recommended_nav": "margin-spine",
-      "recommended_motion": "porcelain",
+      "recommended_motion": "linen",
       "tags": ["museum", "archive", "library", "book", "publishing", "fossil", "history", "collection", "catalog", "knowledge", "docs", "specimen"],
       "ground": "#EFEFEA",
       "paper": "#FAFAF6",

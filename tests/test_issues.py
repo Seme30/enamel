@@ -233,12 +233,24 @@ class TestIssue5ReferenceCopyExamples(unittest.TestCase):
 
 
 class TestIssue6CraftVocabulary(_Registries):
-    @open_issue(6)
+    CRAFT_PALETTES = {"sunlit", "kiln"}
+
     def test_non_craft_briefs_do_not_inherit_ceramic_vocabulary(self) -> None:
         for prompt in TRUST_PROMPTS:
             with self.subTest(prompt=prompt):
                 md = brief.render_enamel_md(self.recommend(prompt))
                 self.assertEqual(sorted(set(m.lower() for m in CRAFT_WORDS.findall(md))), [])
+
+    def test_only_ceramic_palettes_carry_ceramic_vocabulary(self) -> None:
+        for key in sorted(set(self.palettes) - self.CRAFT_PALETTES):
+            with self.subTest(palette=key):
+                md = brief.render_enamel_md(self.recommend_palette(key))
+                self.assertEqual(sorted(set(m.lower() for m in CRAFT_WORDS.findall(md))), [])
+
+    def recommend_palette(self, key: str) -> dict:
+        return brief.recommend_brief(
+            "site", self.palettes, self.optics, self.typography, self.navigations, palette_override=key
+        )
 
 
 class TestIssue7ConventionalLayouts(_Registries):
