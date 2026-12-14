@@ -48,6 +48,15 @@ def use_safe_console() -> None:
             stream.reconfigure(errors="replace")
 
 
+def gloss_line(b: dict) -> str:
+    return f"- **English gloss:** {clean_subject(b['gloss'])}\n" if b.get("gloss") else ""
+
+
+def mostly_non_latin(prompt: str) -> bool:
+    letters = [c for c in prompt if c.isalpha()]
+    return bool(letters) and sum(c.isascii() for c in letters) < len(letters) / 2
+
+
 def clean_subject(prompt: str) -> str:
     text = re.sub(r"[#`<>|*_\[\]\\]", "", " ".join(prompt.split())).strip()
     return text if len(text) <= SUBJECT_LIMIT else text[:SUBJECT_LIMIT].rstrip() + "…"
@@ -212,6 +221,7 @@ def open_brief(
     navigations: dict,
     typography_override: str | None,
     nav_override: str | None,
+    gloss: str | None = None,
 ) -> dict:
     for key, registry, label in ((typography_override, typography, "typography"), (nav_override, navigations, "navigation")):
         if key and key not in registry:
@@ -220,6 +230,7 @@ def open_brief(
     return {
         "open": True,
         "prompt": prompt,
+        "gloss": gloss,
         "confidence": "bespoke",
         "score": pal_scored[0][1],
         "matched_cues": [],
@@ -249,8 +260,9 @@ def recommend_brief(
     palette_override: str | None = None,
     typography_override: str | None = None,
     nav_override: str | None = None,
+    gloss: str | None = None,
 ) -> dict:
-    exact_words = extract_words(prompt)
+    exact_words = extract_words(f"{prompt} {gloss}" if gloss else prompt)
     syn_groups = expand_synonyms(exact_words)
 
     pal_scored = []
@@ -264,7 +276,7 @@ def recommend_brief(
     top_key, top_score, top_cues, _ = pal_scored[0]
     if not palette_override and top_score < 1.8:
         return open_brief(
-            prompt, exact_words, pal_scored, typography, navigations, typography_override, nav_override
+            prompt, exact_words, pal_scored, typography, navigations, typography_override, nav_override, gloss
         )
     if palette_override:
         if palette_override not in palettes:
@@ -331,6 +343,7 @@ def recommend_brief(
     return {
         "open": False,
         "prompt": prompt,
+        "gloss": gloss,
         "confidence": confidence,
         "score": top_score,
         "matched_cues": matched_cues,
@@ -513,7 +526,7 @@ def render_enamel_md(
 ## 5-Line Creative Brief
 
 - **Subject:** {clean_subject(b['prompt'])}
-- **Posture:** {b['posture']}
+{gloss_line(b)}- **Posture:** {b['posture']}
 - **Physical Metaphor:** {b['metaphor']}
 - **Spatial Architecture:** {b['space']} (see `references/space.md` — never fall back to stacked rectangular card grids)
 - **Light & Pigment:** `{b['palette_key']}` — {p['light']}
@@ -593,7 +606,7 @@ def render_open_enamel_md(b: dict, site_map_section: str) -> str:
 ## 5-Line Creative Brief
 
 - **Subject:** {clean_subject(b['prompt'])}
-- **Audience & Job:** TODO(enamel): who arrives, and what they need to do or find
+{gloss_line(b)}- **Audience & Job:** TODO(enamel): who arrives, and what they need to do or find
 - **Posture:** {b['posture'] or 'TODO(enamel): Expressive or Instrumental · Sculptural/Tactile or Crisp/Quiet, from the audience'}
 - **Reference World:** TODO(enamel): a real place, object, or document this audience already trusts
 - **Spatial Architecture:** {b['space'] or 'TODO(enamel): Editorial Sections or Quiet Workbench unless the subject is something people come to explore (see references/space.md)'}
@@ -784,6 +797,7 @@ def main() -> int:
     use_safe_console()
     parser = argparse.ArgumentParser(description="Generate an Enamel 5-Line Creative Brief and persistent ENAMEL.md.")
     parser.add_argument("prompt", nargs="?", help="Plain-language project or design request")
+    parser.add_argument("--gloss", help="Short English gloss of a non-English prompt; scored with the prompt, which stays the Subject")
     parser.add_argument("--palette", help="Override starter palette key")
     parser.add_argument("--typography", help="Override typography pairing key")
     parser.add_argument("--nav", help="Override floating navigation key")
@@ -828,11 +842,18 @@ def main() -> int:
             palette_override=args.palette,
             typography_override=args.typography,
             nav_override=args.nav,
+            gloss=args.gloss,
         )
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
+    if not args.gloss and mostly_non_latin(args.prompt):
+        print(
+            "Note: matching is English-only. Re-run with --gloss \"<short English description>\" "
+            "so a preset can match; the original text stays the Subject.",
+            file=sys.stderr,
+        )
     brief["utility_css"] = args.utility_css
     routes = parse_routes(args.routes)
     if args.write:

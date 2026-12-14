@@ -632,7 +632,7 @@ GENERIC_FONTS = {
 def load_brief_contract(brief_path: Path) -> dict:
     """Parse allowed hex colors and font families from an ENAMEL.md persistent brief."""
     text = read_text_any(brief_path)
-    contract_text = re.sub(r"^\s*- \*\*Subject:\*\*.*$", "", text, flags=re.M)
+    contract_text = re.sub(r"^\s*- \*\*(?:Subject|English gloss):\*\*.*$", "", text, flags=re.M)
     colors = {f"#{h.lower()}" for h in re.findall(r"#([0-9a-fA-F]{6})\b", contract_text)}
     colors.add("#ffffff")
 

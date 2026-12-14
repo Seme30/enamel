@@ -17,7 +17,13 @@ floating navigation, and motion physics without drifting:
 python3 <enamel>/scripts/brief.py "a neighborhood sourdough bakery" --write ./ENAMEL.md
 ```
 
-If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
+Matching is English-only. For a request in another language, pass a short English gloss of the subject as well; the original text stays the Subject:
+
+```bash
+python3 <enamel>/scripts/brief.py "ለትንሽ የጥርስ ህክምና ክሊኒክ ድህረ ገጽ" --gloss "website for a small dental clinic" --write ./ENAMEL.md
+```
+
+If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then run `brief.py --check ./ENAMEL.md --brief-only` until it passes. Never substitute a preset you were not given.
 
 ```text
 Posture:   <Expressive <-> Instrumental> · <Sculptural/Tactile <-> Crisp/Quiet>
