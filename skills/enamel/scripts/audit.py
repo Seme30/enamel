@@ -23,6 +23,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import html as html_mod
 import json
 import math
 import os
@@ -239,11 +240,11 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "slop-display-font",
         "warning",
         re.compile(
-            r"--(?:enamel-)?font-(?:display|heading|title)\s*:[^;\n]*\b(?:Inter|Roboto|Poppins|Open Sans|Arial)\b|"
-            r"\bfont-\[['\"]?(?:Inter|Roboto|Poppins|Arial)['\"]?\]",
+            r"--(?:enamel-)?font-(?:display|heading|title)\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b|"
+            r"\bfont-\[['\"]?(?:Inter|Geist|Roboto|Poppins|Arial)['\"]?\]",
             re.I,
         ),
-        "Generic Inter/Roboto/Poppins/Arial display font detected; choose an expressive material voice.",
+        "Generic Inter/Geist/Roboto/Poppins/Arial display font detected; choose an expressive material voice.",
         "Pick a curated non-slop pairing from data/typography.json or run scripts/brief.py.",
     ),
     (
@@ -257,6 +258,56 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         ),
         "Pure #000000 web canvas reads harsh and synthetic; use warm kiln charcoal or mineral night.",
         "Replace #000000 with warm charcoal (#151412 / #1A1411) or mineral night (#0E121D / #0A181D).",
+    ),
+    (
+        "hard-offset-shadow",
+        "warning",
+        re.compile(
+            r"box-shadow\s*:[^;\n]*(?:[4-9]|\d{2,})px\s+(?:[4-9]|\d{2,})px\s+0(?:px)?(?:\s+0(?:px)?)?(?:\s|,|;|$)|"
+            r"\bshadow-\[(?:[4-9]|\d{2,})px_(?:[4-9]|\d{2,})px_0(?:px)?_",
+            re.I,
+        ),
+        "Crisp unblurred hard-offset neobrutalist shadow detected; use layered warm contact/ambient shadows.",
+        "Replace hard 0px-blur offset shadow with layered var(--enamel-shadow-contact), var(--enamel-shadow-ambient).",
+    ),
+    (
+        "repeating-stripes-gradient",
+        "warning",
+        re.compile(r"\brepeating-(?:linear|conic)-gradient\s*\(", re.I),
+        "Decorative repeating-gradient stripe fill detected; let calm negative space or material grain breathe.",
+        "Remove repeating stripe gradients and rely on proportion, hairline rules, or subtle grain.",
+    ),
+    (
+        "side-tab-border",
+        "warning",
+        re.compile(r"\bborder-left\s*:\s*(?:[4-9]|\d{2,})px\s+solid\b|\bborder-l-[48]\b", re.I),
+        "Thick single-side accent border detected; ordinary cards should not mimic alert callout banners.",
+        "Use a refined 1px hairline border or subtle elevation instead of a >= 4px colored side-tab stripe.",
+    ),
+    (
+        "pulsing-dot",
+        "warning",
+        re.compile(
+            r"""class(?:Name)?\s*=\s*["'][^"']*\banimate-(?:pulse|ping)\b[^"']*\b(?:rounded-full|w-[1-3]|h-[1-3]|dot|status|badge|pill)\b|"""
+            r"""class(?:Name)?\s*=\s*["'][^"']*\b(?:rounded-full|w-[1-3]|h-[1-3]|dot|status|badge|pill)\b[^"']*\banimate-(?:pulse|ping)\b""",
+            re.I,
+        ),
+        "Decorative pulsing status dot detected; reserve motion for real live telemetry, not static badges.",
+        "Remove animate-pulse/animate-ping from decorative dots or tie motion strictly to live changing state.",
+    ),
+    (
+        "extreme-negative-tracking",
+        "warning",
+        re.compile(r"\bletter-spacing\s*:\s*-(?:0\.0[6-9]|0\.[1-9]|[1-9]\d*(?:\.\d+)?)em|\bletter-spacing\s*:\s*-(?:[4-9]|\d{2,})px", re.I),
+        "Crushed negative letter-spacing detected; keep display tracking natural (-0.015em to -0.04em).",
+        "Relax letter-spacing to -0.02em..-0.035em so glyphs breathe cleanly.",
+    ),
+    (
+        "justified-text",
+        "warning",
+        re.compile(r"\btext-align\s*:\s*justify\b|\btext-justify\b", re.I),
+        "Justified web text creates uneven word rivers; use ragged-right alignment with text-wrap: pretty.",
+        "Switch to left/start alignment and add text-wrap: pretty on body paragraphs.",
     ),
 ]
 
@@ -283,12 +334,24 @@ COPY_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "error",
         re.compile(
             r"\b(?:effortlessly|supercharge|revolutioniz(?:e|ing)|next-generation|"
-            r"streamline your workflow|unlock the power|elevate your|"
+            r"streamline your workflow|unlock the power|elevate your|game-changer|world-class|"
             r"seamless(?:ly)?\s+(?:experience|workflow|integration))\b",
             re.I,
         ),
         "Over-explained AI marketing phrase detected; name the thing plainly.",
         "Delete hype verbs and state the concrete human object, craft, or action.",
+    ),
+    (
+        "aphoristic-cadence",
+        "warning",
+        re.compile(
+            r"\b(?:it(?:'|’)?s\s+not\s+just\s+[\w\s]{2,28}(?:—|--|,|\.)\s*it(?:'|’)?s\b|"
+            r"not\s+a\s+[a-z]+\.\s+a\s+[a-z]+\.|"
+            r"less\s+[a-z]+\.\s+more\s+[a-z]+\.)",
+            re.I,
+        ),
+        "Repetitive AI antithesis slogan ('Not X. Y.' / 'It's not just X — it's Y') detected.",
+        "State what the product actually does in one direct plain sentence.",
     ),
     (
         "fake-telemetry",
@@ -309,6 +372,50 @@ COPY_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
     ),
 ]
 
+RULE_SCOPES: dict[str, str] = {
+    "gradient-text": "color",
+    "synthetic-neon-gradient": "color",
+    "oklch-electric-neon": "color",
+    "harsh-void-black": "color",
+    "palette-oklch": "color",
+    "palette-wcag": "color",
+    "tailwind-arbitrary-glow": "visual",
+    "chromatic-glow-shadow": "visual",
+    "hard-offset-shadow": "visual",
+    "decorative-grid-bg": "visual",
+    "repeating-stripes-gradient": "visual",
+    "side-tab-border": "visual",
+    "tailwind-utility-wall": "visual",
+    "slop-display-font": "type",
+    "extreme-negative-tracking": "type",
+    "justified-text": "type",
+    "all-caps-body": "type",
+    "transition-all": "motion",
+    "scale-zero-reveal": "motion",
+    "missing-reduced-motion": "motion",
+    "pulsing-dot": "motion",
+    "bounce-easing": "motion",
+    "marquee-no-pause": "motion",
+    "code-eyebrow": "copy",
+    "hype-pill": "copy",
+    "hero-eyebrow-chip": "copy",
+    "ai-buzzword-copy": "copy",
+    "aphoristic-cadence": "copy",
+    "em-dash-overuse": "copy",
+    "fake-telemetry": "copy",
+    "ai-compound-name": "copy",
+    "broken-local-link": "links",
+    "dead-hash-anchor": "links",
+    "outline-none-unsafe": "quality",
+    "skipped-heading": "quality",
+    "broken-or-placeholder-image": "quality",
+    "enamel-drift-color": "drift",
+    "enamel-drift-font": "drift",
+    "native-pure-black-canvas": "native",
+    "native-neon-shadow": "native",
+}
+VALID_SCOPES = sorted(set(RULE_SCOPES.values()))
+
 # Matches rgba(r, g, b, a) AND CSS Color 4 rgb(r g b / a)
 GLOW_SHADOW_RE = re.compile(
     r"box-shadow\s*:[^;\n]*0\s+0\s+(\d+)px[^;\n]*rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*(?:,|/)\s*([0-9.]+%?)\s*\)",
@@ -323,8 +430,67 @@ CSS_OUTLINE_NONE_RE = re.compile(r"\boutline\s*:\s*(?:none|0)\b", re.I)
 KEYFRAMES_RE = re.compile(r"@keyframes\b")
 TRANSITION_DECL_RE = re.compile(r"\btransition\s*:")
 DISPLAY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:h1|h2|\.(?:hero|display|title|headline)[\w-]*)\b[^\{]*\{", re.I)
-SLOP_FONT_FAMILY_RE = re.compile(r"font-family\s*:[^;\n]*\b(?:Inter|Roboto|Poppins|Open Sans|Arial)\b", re.I)
+BODY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:body|p|\.(?:prose|article|body)[\w-]*)\b[^\{]*\{", re.I)
+SLOP_FONT_FAMILY_RE = re.compile(r"font-family\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b", re.I)
 COMPONENT_MOTION_RE = re.compile(r"<motion\.|\banimate-(?:bounce|pulse|spin|ping)\b")
+CUBIC_BEZIER_RE = re.compile(
+    r"cubic-bezier\(\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)\s*\)",
+    re.I,
+)
+FONT_FAMILY_DECL_RE = re.compile(r"font-family\s*:\s*([^;\n}]+)", re.I)
+IMG_TAG_RE = re.compile(r"<img\b([^>]*)>", re.I)
+IMG_SRC_RE = re.compile(r"""\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+PLACEHOLDER_IMG_RE = re.compile(r"(?:via\.placeholder\.com|placehold\.co|placekitten\.com|picsum\.photos|dummyimage\.com)", re.I)
+HEADING_TAG_RE = re.compile(r"<h([1-6])\b", re.I)
+EYEBROW_CHIP_RE = re.compile(r"""class(?:Name)?\s*=\s*["'][^"']*\b(?:eyebrow|kicker|hero-badge|hero-pill|hero-chip)\b""", re.I)
+GENERIC_FONTS = {
+    "serif", "sans-serif", "monospace", "system-ui", "-apple-system",
+    "blinkmacsystemfont", "ui-monospace", "ui-sans-serif", "ui-serif",
+    "georgia", "inherit", "initial", "unset", "sfmono-regular", "menlo", "consolas",
+}
+
+
+def load_brief_contract(brief_path: Path) -> dict:
+    """Parse allowed hex colors and font families from an ENAMEL.md persistent brief."""
+    text = brief_path.read_text(encoding="utf-8")
+    colors = {f"#{h.lower()}" for h in re.findall(r"#([0-9a-fA-F]{6})\b", text)}
+    colors.update({"#ffffff", "#000000"})
+
+    fonts: set[str] = set()
+    for fm in re.finditer(r"--enamel-font-(?:display|body|mono)\s*:\s*([^;\n]+)", text, re.I):
+        for part in fm.group(1).split(","):
+            name = part.strip().strip("\"'").lower()
+            if name and name not in GENERIC_FONTS:
+                fonts.add(name)
+
+    meta = re.search(r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)", text)
+    if meta and DEFAULT_PALETTES.is_file():
+        pal_k, typ_k = meta.groups()
+        try:
+            pal_doc = json.loads(DEFAULT_PALETTES.read_text(encoding="utf-8")).get("palettes", {})
+            if pal_k in pal_doc:
+                p = pal_doc[pal_k]
+                for val in (p["ground"], p["paper"], p["ink"], p["muted"], p["hairline"], p["anchor"], p["onAnchor"], p["accent"], p["onAccent"]):
+                    colors.add(val.lower())
+                for val in p.get("pigments", {}).values():
+                    colors.add(val.lower())
+                for val in p.get("dark", {}).values():
+                    if isinstance(val, str) and val.startswith("#"):
+                        colors.add(val.lower())
+            typ_path = DEFAULT_PALETTES.parent / "typography.json"
+            if typ_path.is_file():
+                typ_doc = json.loads(typ_path.read_text(encoding="utf-8")).get("pairings", {})
+                if typ_k in typ_doc:
+                    t = typ_doc[typ_k]
+                    for field in ("display", "body", "mono"):
+                        for part in t.get(field, "").split(","):
+                            name = part.strip().strip("\"'").lower()
+                            if name and name not in GENERIC_FONTS:
+                                fonts.add(name)
+        except (OSError, KeyError, ValueError):
+            pass
+
+    return {"colors": colors, "fonts": fonts, "path": str(brief_path)}
 
 
 def is_laser_glow(match: re.Match[str]) -> bool:
@@ -341,7 +507,13 @@ def has_local_focus_visible(lines: list[str], idx0: int, window: int = 10) -> bo
     return any(":focus-visible" in lines[i] for i in range(lo, hi))
 
 
-def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
+def scan_file(
+    path: Path,
+    root: Path,
+    mode: str,
+    brief_contract: dict | None = None,
+    scopes: set[str] | None = None,
+) -> list[Finding]:
     ext = path.suffix.lower()
     if ext not in SOURCE_EXTS:
         return []
@@ -349,9 +521,20 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
         full_text = path.read_text(encoding="utf-8", errors="ignore")
     except OSError:
         return []
-    lines = full_text.splitlines()
-
     rel = str(path.relative_to(root)) if path != root else path.name
+    return scan_text(full_text, rel, ext, mode, path=path, brief_contract=brief_contract, scopes=scopes)
+
+
+def scan_text(
+    full_text: str,
+    rel: str,
+    ext: str,
+    mode: str,
+    path: Path | None = None,
+    brief_contract: dict | None = None,
+    scopes: set[str] | None = None,
+) -> list[Finding]:
+    lines = full_text.splitlines()
     findings: list[Finding] = []
 
     run_web = mode == "web" or (mode == "auto" and ext in WEB_EXTS)
@@ -363,12 +546,27 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
     transition_count = 0
     component_motion_count = 0
     in_display_block = False
+    in_body_block = False
+    in_font_face_block = False
     skip_next = False
+    in_ignore_block = False
+    has_grid_horiz = False
+    has_grid_vert = False
+    grid_line_num = 1
+    in_script_tag = False
 
     for idx0, line in enumerate(lines):
         idx = idx0 + 1
         stripped = line.strip()
         if not stripped:
+            continue
+        if "enamel-ignore-start" in line:
+            in_ignore_block = True
+            continue
+        if "enamel-ignore-end" in line:
+            in_ignore_block = False
+            continue
+        if in_ignore_block:
             continue
         if "enamel-ignore-next-line" in line:
             skip_next = True
@@ -376,7 +574,7 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
         if skip_next:
             skip_next = False
             continue
-        if "enamel-ignore" in line:
+        if "enamel-ignore" in line or "data-enamel-ignore" in line:
             continue
         # Skip pure single-line comments (/* ... */, // ..., <!-- ... -->) so explanatory notes never false-positive
         if (
@@ -385,6 +583,12 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
             or (stripped.startswith("<!--") and stripped.endswith("-->"))
         ):
             continue
+
+        if ext in {".html", ".htm"}:
+            if re.search(r"<script\b", line, re.I):
+                in_script_tag = True
+            if in_script_tag and re.search(r"</script>", line, re.I):
+                in_script_tag = False
 
         for rule_id, sev, pattern, message, fix in COPY_RULES:
             if pattern.search(line):
@@ -397,7 +601,19 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
             if COMPONENT_MOTION_RE.search(line):
                 component_motion_count += 1
 
-            # Lightweight active-selector tracking for heading/display font-family checks
+            # Track decorative dual-axis 1px CSS grid wallpaper backgrounds
+            if re.search(r"linear-gradient\([^\n]*(?:to\s+right|90deg)[^\n]*1px\s*,\s*transparent\s+1px", line, re.I):
+                has_grid_horiz = True
+                grid_line_num = idx
+            if re.search(r"linear-gradient\([^\n]*(?:to\s+bottom|180deg|0deg)[^\n]*1px\s*,\s*transparent\s+1px", line, re.I):
+                has_grid_vert = True
+                grid_line_num = idx
+
+            # Lightweight active-selector tracking for heading/display font-family, @font-face & body uppercase checks
+            if re.search(r"@font-face\b", line, re.I):
+                in_font_face_block = True
+            is_font_face_line = in_font_face_block
+
             if DISPLAY_SELECTOR_RE.search(line):
                 in_display_block = True
             if in_display_block and SLOP_FONT_FAMILY_RE.search(line):
@@ -407,7 +623,7 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
                         idx,
                         "slop-display-font",
                         "warning",
-                        "Generic Inter/Roboto/Poppins/Arial display font detected on heading selector.",
+                        "Generic Inter/Geist/Roboto/Poppins/Arial display font detected on heading selector.",
                         stripped[:120],
                         "Pick a curated non-slop pairing from data/typography.json or run scripts/brief.py.",
                     )
@@ -415,9 +631,58 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
             if in_display_block and "}" in line:
                 in_display_block = False
 
+            if BODY_SELECTOR_RE.search(line):
+                in_body_block = True
+            if in_body_block and re.search(r"\btext-transform\s*:\s*uppercase\b", line, re.I):
+                findings.append(
+                    Finding(
+                        rel,
+                        idx,
+                        "all-caps-body",
+                        "warning",
+                        "All-caps text-transform applied to body/paragraph selector; reserve uppercase for tiny mono labels.",
+                        stripped[:120],
+                        "Remove text-transform: uppercase from body paragraphs and use natural sentence case.",
+                    )
+                )
+            if in_body_block and "}" in line:
+                in_body_block = False
+
             for rule_id, sev, pattern, message, fix in WEB_RULES:
                 if pattern.search(line):
                     findings.append(Finding(rel, idx, rule_id, sev, message, stripped[:120], fix))
+
+            # Bounce / elastic overshoot easing detector (cubic-bezier y outside [-0.15, 1.15] or animate-bounce)
+            if re.search(r"\banimate-bounce\b", line):
+                findings.append(
+                    Finding(
+                        rel,
+                        idx,
+                        "bounce-easing",
+                        "warning",
+                        "Cartoony animate-bounce detected; use weighted physical settle curves from references/motion.md.",
+                        stripped[:120],
+                        "Replace with var(--enamel-ease-enter) (e.g., cubic-bezier(0.22, 1, 0.36, 1)).",
+                    )
+                )
+            else:
+                for bm in CUBIC_BEZIER_RE.finditer(line):
+                    try:
+                        y1, y2 = float(bm.group(2)), float(bm.group(4))
+                    except ValueError:
+                        continue
+                    if y1 > 1.15 or y2 > 1.15 or y1 < -0.15 or y2 < -0.15:
+                        findings.append(
+                            Finding(
+                                rel,
+                                idx,
+                                "bounce-easing",
+                                "warning",
+                                f"Exaggerated bounce cubic-bezier ({bm.group(0)}) detected; physical craft settles without rubbery overshoot.",
+                                stripped[:120],
+                                "Use a grounded deceleration curve like cubic-bezier(0.22, 1, 0.36, 1).",
+                            )
+                        )
 
             # Scoped CSS outline: none check (requires :focus-visible within local +-10 lines)
             if CSS_OUTLINE_NONE_RE.search(line) and not has_local_focus_visible(lines, idx0):
@@ -446,6 +711,73 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
                         "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient).",
                     )
                 )
+
+            # Broken or placeholder <img> tags in HTML/JSX
+            if not in_script_tag and "<img" in line.lower():
+                for im in IMG_TAG_RE.finditer(line):
+                    attrs = im.group(1)
+                    sm = IMG_SRC_RE.search(attrs)
+                    src_val = (sm.group(1) if sm and sm.group(1) is not None else (sm.group(2) if sm else "")).strip()
+                    if not sm or not src_val:
+                        findings.append(
+                            Finding(
+                                rel,
+                                idx,
+                                "broken-or-placeholder-image",
+                                "error",
+                                "<img> element has missing or empty src attribute.",
+                                stripped[:120],
+                                "Provide a real local asset or verified image URL with descriptive alt text.",
+                            )
+                        )
+                    elif PLACEHOLDER_IMG_RE.search(src_val):
+                        findings.append(
+                            Finding(
+                                rel,
+                                idx,
+                                "broken-or-placeholder-image",
+                                "error",
+                                f"Generic placeholder image URL detected ('{src_val[:60]}').",
+                                stripped[:120],
+                                "Replace placeholder stock URLs with real photography or crafted project imagery.",
+                            )
+                        )
+
+            # Hero eyebrow chip immediately before <h1>
+            if EYEBROW_CHIP_RE.search(line):
+                lookahead = " ".join(lines[idx0 + 1 : min(len(lines), idx0 + 4)])
+                if re.search(r"<h1\b", lookahead, re.I):
+                    findings.append(
+                        Finding(
+                            rel,
+                            idx,
+                            "hero-eyebrow-chip",
+                            "warning",
+                            "Decorative eyebrow/badge chip stacked directly above <h1>; start silent and let the headline lead.",
+                            stripped[:120],
+                            "Remove the eyebrow chip above <h1> per references/copy.md.",
+                        )
+                    )
+
+            # Optional ENAMEL.md font drift check (skip @font-face fallback metric descriptors)
+            if brief_contract and brief_contract["fonts"] and not in_script_tag and not is_font_face_line:
+                ffm = FONT_FAMILY_DECL_RE.search(line)
+                if ffm:
+                    raw_val = ffm.group(1).strip()
+                    if not raw_val.lower().startswith("var("):
+                        primary = raw_val.split(",", 1)[0].strip().strip("\"'").lower()
+                        if primary and primary not in GENERIC_FONTS and primary not in brief_contract["fonts"]:
+                            findings.append(
+                                Finding(
+                                    rel,
+                                    idx,
+                                    "enamel-drift-font",
+                                    "warning",
+                                    f"Font '{primary}' drifts outside fonts declared in {brief_contract['path']}.",
+                                    stripped[:120],
+                                    "Use var(--enamel-font-display / --enamel-font-body / --enamel-font-mono) from ENAMEL.md.",
+                                )
+                            )
 
             for cm in CLASS_ATTR_RE.finditer(line):
                 cls_val = cm.group(1) or cm.group(2) or ""
@@ -476,11 +808,15 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
                         )
                     )
 
+            if in_font_face_block and "}" in line:
+                in_font_face_block = False
+
         if run_native:
             for rule_id, sev, pattern, message, fix in NATIVE_RULES:
                 if pattern.search(line):
                     findings.append(Finding(rel, idx, rule_id, sev, message, stripped[:120], fix))
 
+        is_data_uri = "data:image/svg+xml" in line
         for hm in COLOR_HEX_RE.finditer(line):
             hex6 = hm.group(1) or hm.group(2)
             flagged, L, C, H = is_electric_neon(f"#{hex6}")
@@ -496,6 +832,47 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
                         "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json.",
                     )
                 )
+            elif brief_contract and brief_contract["colors"] and not is_data_uri:
+                hex_lower = f"#{hex6.lower()}"
+                if hex_lower not in brief_contract["colors"]:
+                    findings.append(
+                        Finding(
+                            rel,
+                            idx,
+                            "enamel-drift-color",
+                            "warning",
+                            f"Hardcoded color {hex_lower.upper()} drifts outside palette locked in {brief_contract['path']}.",
+                            stripped[:120],
+                            "Use a CSS token from ENAMEL.md or update ENAMEL.md if this pigment is intentional.",
+                        )
+                    )
+
+    if run_web and has_grid_horiz and has_grid_vert:
+        findings.append(
+            Finding(
+                rel,
+                grid_line_num,
+                "decorative-grid-bg",
+                "warning",
+                "Decorative dual-axis CSS grid-line wallpaper background detected.",
+                f"{rel}: remove dual linear-gradient 1px grid wallpaper",
+                "Use calm negative space, subtle cotton/mineral grain, or purposeful photography instead of graph-paper wallpaper.",
+            )
+        )
+
+    if run_web and re.search(r"@keyframes\s+[\w-]*marquee[\w-]*", full_text, re.I):
+        if not re.search(r"animation-play-state\s*:\s*paused", full_text, re.I):
+            findings.append(
+                Finding(
+                    rel,
+                    1,
+                    "marquee-no-pause",
+                    "warning",
+                    "Auto-scrolling marquee animation detected without an animation-play-state: paused control.",
+                    f"{rel}: add hover/focus pause control for marquee",
+                    "Add :hover / :focus-within { animation-play-state: paused; } and stop motion under prefers-reduced-motion.",
+                )
+            )
 
     if run_web and not has_reduced_motion and not has_file_ignore_rm:
         if ext in {".css", ".scss", ".html", ".htm"} and (keyframes_count >= 1 or transition_count >= 4):
@@ -524,8 +901,66 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
             )
 
     if run_web and ext in {".html", ".htm"}:
-        findings.extend(scan_html_link_integrity(path, lines, rel))
+        if path is not None:
+            findings.extend(scan_html_link_integrity(path, lines, rel))
+        findings.extend(scan_html_structure_and_prose(full_text, lines, rel))
 
+    if scopes:
+        findings = [f for f in findings if RULE_SCOPES.get(f.rule, "quality") in scopes]
+
+    return findings
+
+
+def scan_html_structure_and_prose(full_text: str, lines: list[str], rel: str) -> list[Finding]:
+    """Check heading hierarchy jumps and LLM em-dash overuse on HTML documents."""
+    findings: list[Finding] = []
+    is_full_doc = bool(re.search(r"<!doctype\s+html|<html\b", full_text, re.I))
+
+    if is_full_doc:
+        last_level = 0
+        in_script = False
+        for idx, line in enumerate(lines, start=1):
+            if re.search(r"<script\b", line, re.I):
+                in_script = True
+            if in_script:
+                if re.search(r"</script>", line, re.I):
+                    in_script = False
+                continue
+            if "enamel-ignore" in line or "data-enamel-ignore" in line:
+                continue
+            for hm in HEADING_TAG_RE.finditer(line):
+                lvl = int(hm.group(1))
+                if last_level > 0 and lvl > last_level + 1:
+                    findings.append(
+                        Finding(
+                            rel,
+                            idx,
+                            "skipped-heading",
+                            "warning",
+                            f"Heading level jumped from <h{last_level}> to <h{lvl}>; keep outline sequential for accessibility.",
+                            line.strip()[:120],
+                            f"Use <h{last_level + 1}> (styled via CSS class) instead of skipping levels.",
+                        )
+                    )
+                last_level = lvl
+
+    # Em-dash density check on visible prose (strip style/script/svg/tags)
+    visible = re.sub(r"<(style|script|svg)[^>]*>.*?</\1>", " ", full_text, flags=re.S | re.I)
+    visible = html_mod.unescape(re.sub(r"<[^>]+>", " ", visible))
+    words = visible.split()
+    em_dashes = visible.count("—")
+    if em_dashes >= 6 and len(words) > 0 and (em_dashes / len(words)) > (1 / 45):
+        findings.append(
+            Finding(
+                rel,
+                1,
+                "em-dash-overuse",
+                "warning",
+                f"High em-dash density ({em_dashes} em-dashes across {len(words)} visible words); vary sentence punctuation.",
+                f"{rel}: {em_dashes} '—' occurrences in prose",
+                "Replace repetitive em-dashes with periods, commas, or shorter sentences.",
+            )
+        )
     return findings
 
 
@@ -750,14 +1185,37 @@ def collect_files(target: Path) -> list[Path]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit source files and pigment studies against Enamel rules.")
-    parser.add_argument("target", nargs="?", help="File or directory to audit")
+    parser.add_argument("target", nargs="?", help="File, directory, or '-' to read from stdin")
     parser.add_argument("--mode", default="auto", choices=("auto", "web", "native"), help="Audit mode")
+    parser.add_argument("--brief", metavar="ENAMEL_MD", help="Check color and font drift against a persistent ENAMEL.md brief")
+    parser.add_argument(
+        "--scope",
+        help=f"Comma-separated rule domains to include ({', '.join(VALID_SCOPES)})",
+    )
+    parser.add_argument("--stdin-ext", default=".html", help="File extension hint when reading from stdin '-' (default: .html)")
     parser.add_argument("--check-palettes", nargs="?", const=str(DEFAULT_PALETTES), help="Validate palettes.json WCAG & OKLCH")
     parser.add_argument("--baseline", metavar="JSON_PATH", help="Compare against a previous --json audit snapshot to show Craft Score delta")
     parser.add_argument("--json", action="store_true", help="Emit findings and Craft Score as JSON")
     parser.add_argument("--sarif", action="store_true", help="Emit findings as SARIF 2.1.0")
     parser.add_argument("--strict", action="store_true", help="Exit 1 on warnings as well as errors")
     args = parser.parse_args()
+
+    scopes: set[str] | None = None
+    if args.scope:
+        requested = {s.strip().lower() for s in args.scope.split(",") if s.strip()}
+        invalid = requested - set(VALID_SCOPES)
+        if invalid:
+            print(f"Error: Unknown --scope value(s): {', '.join(sorted(invalid))}. Valid: {', '.join(VALID_SCOPES)}", file=sys.stderr)
+            return 2
+        scopes = requested
+
+    brief_contract: dict | None = None
+    if args.brief:
+        bp = Path(args.brief)
+        if not bp.is_file():
+            print(f"Error: brief file {bp} not found.", file=sys.stderr)
+            return 2
+        brief_contract = load_brief_contract(bp)
 
     findings: list[Finding] = []
     target_label = ""
@@ -768,6 +1226,12 @@ def main() -> int:
         target_label = str(pal_path)
         files_scanned = 1
         findings.extend(check_palettes(pal_path))
+    elif args.target == "-":
+        raw = sys.stdin.read()
+        ext = args.stdin_ext if args.stdin_ext.startswith(".") else f".{args.stdin_ext}"
+        target_label = f"<stdin>{ext}"
+        files_scanned = 1
+        findings.extend(scan_text(raw, target_label, ext.lower(), args.mode, brief_contract=brief_contract, scopes=scopes))
     elif args.target:
         target = Path(args.target).resolve()
         target_label = str(target)
@@ -784,9 +1248,9 @@ def main() -> int:
             return 2
         files_scanned = len(files)
         for f in files:
-            findings.extend(scan_file(f, target, args.mode))
+            findings.extend(scan_file(f, target, args.mode, brief_contract=brief_contract, scopes=scopes))
     else:
-        parser.error("Provide a target file/directory or pass --check-palettes.")
+        parser.error("Provide a target file/directory, '-' for stdin, or pass --check-palettes.")
 
     summary = compute_craft_score(findings, files_scanned=files_scanned)
 

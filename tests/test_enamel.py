@@ -383,6 +383,96 @@ class TestBriefAndCompiler(unittest.TestCase):
             self.assertEqual(audit.scan_file(site_dir / "index.html", site_dir, "web"), [])
             self.assertEqual(audit.scan_file(site_dir / "about.html", site_dir, "web"), [])
 
+    def test_2025_2026_slop_detectors_brief_drift_scope_and_stdin(self) -> None:
+        slop_html = """<!DOCTYPE html>
+<html><head><style>
+  @font-face { font-family: "DisplayFallback"; size-adjust: 102%; }
+  body {
+    text-transform: uppercase;
+    text-align: justify;
+    font-family: "Geist", sans-serif;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.08) 1px, transparent 1px);
+  }
+  .card {
+    box-shadow: 6px 6px 0 #222222;
+    border-left: 4px solid #334455;
+    background: repeating-linear-gradient(45deg, #eee, #eee 10px, #ddd 10px, #ddd 20px);
+    transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    letter-spacing: -0.08em;
+  }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none; } }
+</style></head>
+<body>
+  <span class="hero-badge">New</span>
+  <h1>Heading</h1>
+  <h3>Skipped level</h3>
+  <span class="w-2 h-2 rounded-full animate-pulse"></span>
+  <img src="https://placehold.co/600x400" alt="stub" />
+  <p>Not a tool. A platform. Craft—matters—every—single—day—for—real—humans—reading—quiet—prose—now.</p>
+  <div data-enamel-ignore class="w-2 h-2 rounded-full animate-ping"></div>
+</body></html>
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            site_dir = Path(tmp)
+            b = brief.recommend_brief(
+                "warm kiln pottery desk",
+                self.palettes,
+                self.optics,
+                self.typography,
+                self.navigations,
+                palette_override="kiln",
+            )
+            brief_path = site_dir / "ENAMEL.md"
+            brief_path.write_text(brief.render_enamel_md(b), encoding="utf-8")
+            contract = audit.load_brief_contract(brief_path)
+
+            target = site_dir / "slop.html"
+            target.write_text(slop_html, encoding="utf-8")
+            findings = audit.scan_file(target, site_dir, "web", brief_contract=contract)
+            rules = {f.rule for f in findings}
+
+            for expected in (
+                "decorative-grid-bg",
+                "hard-offset-shadow",
+                "repeating-stripes-gradient",
+                "side-tab-border",
+                "pulsing-dot",
+                "bounce-easing",
+                "marquee-no-pause",
+                "extreme-negative-tracking",
+                "justified-text",
+                "all-caps-body",
+                "hero-eyebrow-chip",
+                "aphoristic-cadence",
+                "em-dash-overuse",
+                "skipped-heading",
+                "broken-or-placeholder-image",
+                "enamel-drift-color",
+                "enamel-drift-font",
+            ):
+                self.assertIn(expected, rules, f"Expected rule '{expected}' not triggered")
+
+            # Verify @font-face DisplayFallback did NOT trigger enamel-drift-font
+            font_drifts = [f.snippet for f in findings if f.rule == "enamel-drift-font"]
+            self.assertFalse(any("DisplayFallback" in s for s in font_drifts))
+
+            # Verify data-enamel-ignore skipped animate-ping line
+            self.assertEqual(sum(1 for f in findings if f.rule == "pulsing-dot"), 1)
+
+            # Verify --scope filtering & stdin '-' CLI support
+            p_stdin = subprocess.run(
+                [sys.executable, str(SCRIPTS_DIR / "audit.py"), "-", "--stdin-ext", ".css", "--scope", "visual", "--json"],
+                input=".card { box-shadow: 6px 6px 0 #111; letter-spacing: -0.09em; }",
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p_stdin.returncode, 0, p_stdin.stderr)
+            payload = json.loads(p_stdin.stdout)
+            self.assertEqual([f["rule"] for f in payload["findings"]], ["hard-offset-shadow"])
+
 
 class TestManifestsRegistriesAndTriggerEvals(unittest.TestCase):
     def test_registries_cross_references_valid(self) -> None:
