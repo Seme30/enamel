@@ -6,7 +6,7 @@ porcelain radial sheen, rich mineral pigments, or intentional editorial prose:
   - Gradient headline text & synthetic purple/cyan/pink neon gradients (CSS + Tailwind v3/v4)
   - High-opacity chromatic laser glow shadows (rgba + CSS Color 4 space-separated rgb)
   - Lightness + Chroma + Hue aware OKLCH electric neon detector
-  - WCAG 2.1 AA contrast & OKLCH validation on data/palettes.json (--check-palettes)
+  - WCAG 2.2 AA contrast & OKLCH validation on data/palettes.json (--check-palettes)
   - Motion & interaction slop: transition: all, scale(0)/scale: 0 reveals, missing reduced motion
   - Typography & a11y slop: bare Inter/Roboto display fonts, locally unsafe outline: none, #000000 void walls
   - Decorative '// EYEBROW' labels, hype pills, fake telemetry, AI buzzwords & compound names
@@ -85,7 +85,7 @@ class Finding:
     fix: str = ""
 
 
-# ── Pure-Python sRGB -> OKLCH & WCAG 2.1 Math ─────────────────────────────────
+# ── Pure-Python sRGB -> OKLCH & WCAG 2.2 Math ─────────────────────────────────
 
 def parse_meta(text: str) -> dict[str, str] | None:
     line = re.search(r"enamel-meta:([^\n]*)", text, re.I)
@@ -1635,7 +1635,7 @@ def check_palettes(palettes_path: Path) -> list[Finding]:
                         "error",
                         f"{key} {label} ({fg} on {bg}) contrast {ratio:.2f}:1 < {minimum}:1.",
                         f"{key}: {fg} / {bg}",
-                        f"Adjust {label} lightness until WCAG 2.1 contrast reaches >= {minimum}:1.",
+                        f"Adjust {label} lightness until WCAG 2.2 contrast reaches >= {minimum}:1.",
                     )
                 )
     return findings

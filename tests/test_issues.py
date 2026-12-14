@@ -849,5 +849,18 @@ class TestIssue37NewTells(unittest.TestCase):
         mixed = links[:2 * len(links) // 4] + "".join(f'<a href="/p{i}">Page {i}</a>\n' for i in range(4))
         self.assertNotIn("arrow-link-suffix", self.rules(mixed))
 
+
+class TestIssue38Wcag22AndVitals(unittest.TestCase):
+    def test_no_current_doc_cites_wcag_21(self) -> None:
+        for path in list((ROOT / "skills").rglob("*")) + [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "scripts/verify.sh"]:
+            if path.is_file() and path.suffix in {".md", ".py", ".json", ".sh"}:
+                self.assertNotIn("WCAG 2.1", path.read_text(encoding="utf-8"), str(path))
+
+    def test_guidance_covers_new_criteria_and_vitals(self) -> None:
+        refs = ROOT / "skills/enamel/references"
+        text = (refs / "motion.md").read_text(encoding="utf-8") + (refs / "polish.md").read_text(encoding="utf-8")
+        for needle in ("2.4.11", "2.5.7", "2.5.8", "scroll-padding", "24×24px", "INP ≤ 200ms", "LCP ≤ 2.5s", "CLS ≤ 0.1", "pointermove"):
+            self.assertIn(needle, text, needle)
+
 if __name__ == "__main__":
     unittest.main()

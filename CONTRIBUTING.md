@@ -4,7 +4,7 @@ Enamel is built around four simple standards: **human-first daylight pigment**, 
 
 ## Ways to Contribute
 
-- **New Starter Pigment Studies** (`skills/enamel/data/palettes.json`) — Real mineral or daylight color worlds that pass WCAG 2.1 AA (≥ 4.5:1 text contrast) and natural OKLCH chroma bounds.
+- **New Starter Pigment Studies** (`skills/enamel/data/palettes.json`) — Real mineral or daylight color worlds that pass WCAG 2.2 AA (≥ 4.5:1 text contrast) and natural OKLCH chroma bounds.
 - **New Showcase Worlds** (`docs/worlds/<name>.html`) — Standalone live demonstrations with a distinct spatial architecture, floating navigation paradigm, and lightweight vanilla-JS interaction.
 - **Optional Platform Adapters** (`skills/enamel/adapters/`) — Clean framework bridges that stay completely out of the core skill.
 - **Auditor Rules & Precision Improvements** (`skills/enamel/scripts/audit.py`) — High-signal, low-false-positive anti-slop rules using Python's standard library only.
