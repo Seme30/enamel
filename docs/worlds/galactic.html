@@ -25,7 +25,9 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; background: var(--night); }
+    img { height: auto; }
+
+    html { scroll-behavior: smooth; background: var(--night); scroll-padding-top: 88px; scroll-padding-bottom: 200px; }
 
     body {
       background: var(--night);
@@ -553,7 +555,7 @@
 
       <figure class="zenith-plate">
         <div class="plate-frame">
-          <img src="../assets/world-galactic.jpg" alt="Brushed brass armillary sphere and alabaster moon globe on a dark slate ledge overlooking mountain night sky" />
+          <img width="1600" height="900" fetchpriority="high" src="../assets/world-galactic.jpg" alt="Brushed brass armillary sphere and alabaster moon globe on a dark slate ledge overlooking mountain night sky" />
         </div>
         <figcaption class="plate-stamp">Plate IV · High Ridge Meridian</figcaption>
       </figure>

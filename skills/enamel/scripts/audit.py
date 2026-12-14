@@ -607,7 +607,8 @@ KEYFRAMES_RE = re.compile(r"@keyframes\b")
 TRANSITION_DECL_RE = re.compile(r"\btransition\s*:")
 DISPLAY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:h1|h2|\.(?:hero|display|title|headline)[\w-]*)\b[^\{]*\{", re.I)
 BODY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:body|p|\.(?:prose|article|body)[\w-]*)\b[^\{]*\{", re.I)
-DISPLAY_FONT_VAR_RE = re.compile(r"--(?:enamel-)?font-(?:display|heading|title)\s*:\s*([^;\n}]+)", re.I)
+DISPLAY_FONT_VAR_RE = re.compile(r"--(?:enamel-)?(?:font-)?(?:display|heading|headline|title)(?:-font)?\s*:\s*([^;\n}]+)", re.I)
+CUSTOM_PROP_RE = re.compile(r"(--[\w-]+)\s*:\s*([^;\n}]+)")
 OVERUSED_DISPLAY_FACES = {"fraunces", "instrument serif", "playfair display", "space grotesk", "syne", "plus jakarta sans"}
 SLOP_FONT_FAMILY_RE = re.compile(r"font-family\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b", re.I)
 COMPONENT_MOTION_RE = re.compile(r"<motion\.|\banimate-(?:bounce|pulse|spin|ping)\b")
@@ -669,7 +670,14 @@ def load_brief_contract(brief_path: Path) -> dict:
         except (OSError, KeyError, ValueError):
             pass
 
-    return {"colors": colors, "fonts": fonts, "declared": set(colors), "path": str(brief_path), "utility_css": brief_utility_css(text)}
+    return {
+        "colors": colors,
+        "fonts": fonts,
+        "declared": set(colors),
+        "declared_fonts": set(fonts),
+        "path": str(brief_path),
+        "utility_css": brief_utility_css(text),
+    }
 
 
 def brief_utility_css(text: str) -> bool:
@@ -693,7 +701,7 @@ def preference_contract(brief_path: Path) -> dict:
     try:
         contract = load_brief_contract(brief_path)
     except (OSError, UnicodeDecodeError, ValueError):
-        return {"colors": set(), "fonts": set(), "declared": set(), "path": str(brief_path), "utility_css": False}
+        return {"colors": set(), "fonts": set(), "declared": set(), "declared_fonts": set(), "path": str(brief_path), "utility_css": False}
     return {**contract, "colors": set(), "fonts": set()}
 
 
@@ -794,6 +802,7 @@ def scan_text(
 ) -> list[Finding]:
     full_text = strip_comments(full_text, ext)
     lines = full_text.splitlines()
+    custom_props = {m.group(1): m.group(2) for m in CUSTOM_PROP_RE.finditer(full_text)}
     findings: list[Finding] = []
 
     styles_in_script = ext in SCRIPT_EXTS and (
@@ -893,8 +902,13 @@ def scan_text(
             dvm = DISPLAY_FONT_VAR_RE.search(line)
             ffm = dvm or (FONT_FAMILY_DECL_RE.search(line) if in_display_block and not is_font_face_line else None)
             if ffm:
-                face = ffm.group(1).split(",", 1)[0].strip().strip("\"'").lower()
-                if face in OVERUSED_DISPLAY_FACES and not (brief_contract and face in brief_contract["fonts"]):
+                value = ffm.group(1)
+                ref = re.match(r"\s*var\(\s*(--[\w-]+)", value)
+                if ref and ref.group(1) in custom_props:
+                    value = custom_props[ref.group(1)]
+                face = value.split(",", 1)[0].strip().strip("\"'").lower()
+                allowed = (brief_contract["fonts"] | brief_contract.get("declared_fonts", set())) if brief_contract else set()
+                if face in OVERUSED_DISPLAY_FACES and face not in allowed:
                     findings.append(
                         Finding(
                             rel,

@@ -6,7 +6,7 @@
   <title>Rust — Red Basin Wind-Citadel · Enamel Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --char: #1a1411;
@@ -20,14 +20,15 @@
       --oxide: #85a292;
       --haze-density: 0.28;
       --louver-tilt: 0deg;
-      --display: "Syne", -apple-system, sans-serif;
+      --display: "Barlow Condensed", -apple-system, sans-serif;
       --body: "DM Sans", -apple-system, sans-serif;
       --mono: "DM Mono", ui-monospace, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--char); }
+    img { height: auto; }
+    html { scroll-behavior: smooth; background: var(--char); scroll-padding-top: 88px; scroll-padding-bottom: 24px; }
 
     body {
       background: var(--char);
@@ -612,7 +613,7 @@
   <main>
     <section class="citadel-stage" id="basin">
       <div class="citadel-backdrop">
-        <img src="../assets/world-wasteland.jpg" alt="Colossal curved Corten weathered-steel wind-catcher monoliths and linen condensation sails rising from a cracked red-ochre desert basin" />
+        <img width="1600" height="900" fetchpriority="high" src="../assets/world-wasteland.jpg" alt="Colossal curved Corten weathered-steel wind-catcher monoliths and linen condensation sails rising from a cracked red-ochre desert basin" />
       </div>
 
       <div class="citadel-foreground">
@@ -629,7 +630,7 @@
 
     <section class="anemometer-stage" id="anemometer" aria-label="Kinetic wind-bearing anemometer">
       <div class="dial-well">
-        <div class="wind-dial" id="windDial" role="slider" aria-label="Drag to rotate wind bearing" aria-valuemin="0" aria-valuemax="359" aria-valuenow="245" tabindex="0">
+        <div class="wind-dial" id="windDial" role="slider" aria-label="Wind bearing" aria-valuemin="0" aria-valuemax="359" aria-valuenow="245" tabindex="0">
           <div class="dial-ring"></div>
           <div class="dial-needle" id="dialNeedle" style="transform: rotate(245deg)"></div>
           <div class="dial-readout">
@@ -755,8 +756,8 @@
       });
 
       /* Draggable wind-bearing dial */
+      let rect = dial.getBoundingClientRect();
       function pointerToDeg(e) {
-        const rect = dial.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
         const rad = Math.atan2(e.clientY - cy, e.clientX - cx);
@@ -765,6 +766,7 @@
 
       dial.addEventListener("pointerdown", (e) => {
         dial.setPointerCapture(e.pointerId);
+        rect = dial.getBoundingClientRect();
         updateBearing(pointerToDeg(e));
         function onMove(ev) { updateBearing(pointerToDeg(ev)); }
         function onUp() {
@@ -775,6 +777,14 @@
         dial.addEventListener("pointermove", onMove);
         dial.addEventListener("pointerup", onUp);
         dial.addEventListener("pointercancel", onUp);
+      });
+
+      dial.addEventListener("keydown", (e) => {
+        const step = e.shiftKey ? 15 : 5;
+        const next = { ArrowRight: bearingDeg + step, ArrowUp: bearingDeg + step, ArrowLeft: bearingDeg - step, ArrowDown: bearingDeg - step, Home: 0, End: 359 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        updateBearing(next);
       });
 
       /* Lightweight mineral dust-mote stream on canvas */

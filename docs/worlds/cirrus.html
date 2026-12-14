@@ -6,7 +6,7 @@
   <title>Cirrus — High-Altitude Wind Monastery · Enamel Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --mist: #eef2f6;
@@ -19,14 +19,15 @@
       --hairline: rgba(23, 34, 46, 0.12);
       --wind-drift: 0px;
       --pennant-sway: 6deg;
-      --serif: "Instrument Serif", Georgia, serif;
+      --serif: "Hanken Grotesk", -apple-system, sans-serif;
       --sans: "Manrope", -apple-system, sans-serif;
       --mono: "Red Hat Mono", ui-monospace, monospace;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--mist); }
+    img { height: auto; }
+    html { scroll-behavior: smooth; background: var(--mist); scroll-padding-top: 88px; scroll-padding-bottom: 24px; }
 
     body {
       background: var(--mist);
@@ -491,7 +492,7 @@
       </div>
 
       <figure class="monastery-plate">
-        <img src="../assets/world-cirrus.jpg" alt="Whitewashed lime-plaster and weathered cedar monastery pavilions cantilevered on a slate cliff above morning clouds with cinnabar and saffron wind pennants" />
+        <img width="1600" height="900" fetchpriority="high" src="../assets/world-cirrus.jpg" alt="Whitewashed lime-plaster and weathered cedar monastery pavilions cantilevered on a slate cliff above morning clouds with cinnabar and saffron wind pennants" />
       </figure>
     </section>
 

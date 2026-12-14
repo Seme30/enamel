@@ -91,7 +91,7 @@ a:focus-visible {
 
 ### WCAG 2.2 checks for floating and draggable UI
 - **Focus Not Obscured (SC 2.4.11):** a fixed dock, spine, compass or sticky bar must never cover the element that has keyboard focus. Reserve its space with `scroll-padding-top` / `scroll-padding-left` on `html` (equal to the bar's size) and `scroll-margin` on anchored sections.
-- **Dragging Movements (SC 2.5.7):** anything that can be dragged also works with single clicks or taps: arrow buttons, a "Move to…" menu, or keyboard arrows on the focused item. A `Tidy` reset alone is not an alternative.
+- **Dragging Movements (SC 2.5.7):** anything that can be dragged also works with single clicks or taps: click to pick up then click to place, arrow buttons, or a "Move to…" menu. Keyboard arrows on the focused item are needed too (SC 2.1.1), but they don't replace the pointer alternative. A `Tidy` reset alone is not an alternative.
 - **Target Size (SC 2.5.8):** `24×24px` minimum hit area, or 24px of spacing around smaller targets; inline links in a sentence are exempt.
 
 ```css
@@ -101,7 +101,7 @@ html { scroll-padding-top: calc(var(--bar-height, 64px) + 16px); }
 ### Core Web Vitals for motion and type
 Measure at the 75th percentile of real visits: **INP ≤ 200ms**, **LCP ≤ 2.5s**, **CLS ≤ 0.1**.
 - **INP:** drag and spring handlers use pointer events and write only `transform`; never read layout (`getBoundingClientRect`, `offsetTop`) inside `pointermove`. Read once on `pointerdown`, then animate in `requestAnimationFrame`.
-- **LCP:** preload the one display font the hero uses (`<link rel="preload" as="font" type="font/woff2" crossorigin>`), give the hero image `fetchpriority="high"` and explicit `width`/`height`, and don't ship an autoplay hero video by default.
+- **LCP:** preload the one display font the hero uses when you self-host it (`<link rel="preload" as="font" type="font/woff2" crossorigin>`); with Google Fonts, `preconnect` to both font origins and request only the weights you use, give the hero image `fetchpriority="high"` and explicit `width`/`height`, and don't ship an autoplay hero video by default.
 - **CLS:** reserve space for images, embeds and late fonts (see the metric-matched fallback in `typography.md`).
 
 ### D. Three Signature Enamel Tactile Micro-Patterns

@@ -25,7 +25,8 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--abyss); }
+    img { height: auto; }
+    html { scroll-behavior: smooth; background: var(--abyss); scroll-padding-top: 88px; scroll-padding-bottom: 24px; }
 
     body {
       background: var(--abyss);
@@ -527,7 +528,7 @@
 
       <figure class="porthole-aperture">
         <div class="porthole-glass">
-          <img src="../assets/world-fathom.jpg" alt="Riveted sea-worn antique bronze bathysphere descending beside hydrothermal basalt chimneys under a warm tungsten diving beam" />
+          <img width="1600" height="900" fetchpriority="high" src="../assets/world-fathom.jpg" alt="Riveted sea-worn antique bronze bathysphere descending beside hydrothermal basalt chimneys under a warm tungsten diving beam" />
         </div>
       </figure>
     </section>
