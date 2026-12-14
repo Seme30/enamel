@@ -458,7 +458,15 @@
       .log-row { grid-template-columns: 1fr; gap: 6px; }
       .log-date { text-align: left; }
       .catalog { padding: 48px 24px 160px; }
-      .world-hop { display: none; }
+      .world-hop {
+        position: relative;
+        inset: auto;
+        margin-top: 64px;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 14px 20px 6px;
+      }
+      .world-hop a { flex: none; padding-block: 10px; }
       .orbital-compass { width: 118px; height: 118px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
     }
 

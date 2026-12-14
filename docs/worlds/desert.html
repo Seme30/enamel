@@ -340,8 +340,17 @@
       }
       .spine-ticks { flex-direction: row; gap: 16px; }
       .spine-ticks a { writing-mode: horizontal-tb; transform: none; }
-      .spine-lat, .world-hop { display: none; }
-      main { margin-left: 0; padding-top: 54px; }
+      .spine-lat { display: none; }
+      .world-hop {
+        position: relative;
+        inset: auto;
+        margin-top: 64px;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 14px 20px 6px;
+      }
+      .world-hop a { flex: none; padding-block: 10px; }
+      main { margin-left: 0; }
       .sun-ribbon, .distance-band { grid-template-columns: 1fr; }
       .marker:nth-child(2), .marker:nth-child(3) { margin-top: 0; }
     }

@@ -51,7 +51,7 @@
       "name": "Cantilevered Corten Louver Stack",
       "anchor": "Top-left vertical stack of 4 thin beveled iron slats that extend horizontally on hover and tilt with atmosphere",
       "material": "Borderless cast-iron gradients with 3px oxidized Corten left edge and subtle 135° top-lip glint",
-      "mobile_collapse": "Collapse louvers into a single compact top-left home/menu pill below 900px",
+      "mobile_collapse": "Below 900px lay the louvers out as one horizontally scrolling row beside the home pill; never hide the section links",
       "aria_contract": "<nav aria-label>, focus-visible triggers same horizontal reveal as hover for keyboard users",
       "best_for": ["Z-Plane Editorial Collage", "Pannable Specimen Wall"],
       "tags": ["industrial", "wasteland", "post-apocalyptic", "hardware", "metal", "cinema", "game", "bold"]
@@ -69,7 +69,7 @@
       "name": "Suspended Catenary Wind-Pennant Tether",
       "anchor": "Top-center curved SVG gravity-draped rope arched across upper sky carrying 4 gently angled linen pennant links",
       "material": "Delicate SVG catenary path + mineral-dyed linen tags that sway subtly with wind/scroll physics",
-      "mobile_collapse": "Hide tether below 960px and rely on clean inline anchor cues + top-left return pill",
+      "mobile_collapse": "Below 960px drop the rope and show the pennants as a plain wrapping row of links near the top; never hide them",
       "aria_contract": "Decorative SVG rope aria-hidden=\"true\"; pennant links straighten on :focus-visible with full contrast",
       "best_for": ["Diagonal Ribbon & Horizon Drift", "Z-Plane Editorial Collage"],
       "tags": ["mountain", "himalayan", "alpine", "cloud", "monastery", "air", "wind", "tea", "calm", "gallery"]
