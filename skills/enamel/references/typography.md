@@ -12,19 +12,22 @@ Before picking a font, check your **Physical Metaphor** from `interpret.md`:
 
 | Material / World | Display Voice | Body / Companion | Mono / Coordinates |
 | --- | --- | --- | --- |
-| Porcelain, clay, sunlit studio | Soft optical serif (`Fraunces`) | Clean humanist sans (`Plus Jakarta Sans`) | `JetBrains Mono` |
+| Porcelain, clay, sunlit studio | Optical-size book serif (`Literata`) | Plain sturdy sans (`Work Sans`) | `JetBrains Mono` |
 | Observatory, museum, night sky | High-contrast engraved serif (`Cormorant Garamond`) | Same family at `18px+` | `JetBrains Mono` |
 | Arid silence, desert, essay | Bone-dry literary serif (`Newsreader`) | Same family, lighter weight | `IBM Plex Mono` |
 | Living botanical terrace | Organic editorial serif (`Spectral`) | Crisp humanist sans (`Instrument Sans`) | `IBM Plex Mono` |
-| Weathered steel, ruin, monument | Wide architectural grotesk (`Syne`) | Neutral warm sans (`DM Sans`) | `DM Mono` |
-| Maritime instrument, deep trench | Precision geometric sans (`Space Grotesk`) | Same family, crisp tracking | `Martian Mono` |
-| Alpine mist, paper, wind | Razor-fine display serif (`Instrument Serif`) | Airy light sans (`Manrope`) | `Red Hat Mono` |
-| Quiet utility workbench | Humanist sans (`Plus Jakarta Sans` / system UI) | Same family | `JetBrains Mono` |
+| Weathered steel, ruin, monument | Condensed signage grotesk (`Barlow Condensed`) | Neutral warm sans (`DM Sans`) | `DM Mono` |
+| Maritime instrument, deep trench | Engineered sans (`IBM Plex Sans`) | Same family, crisp tracking | `Martian Mono` |
+| Alpine mist, paper, wind | Light airy grotesk (`Hanken Grotesk` 300) | Airy light sans (`Manrope`) | `Red Hat Mono` |
+| Food, bakery, menu board | Variable-width grotesk (`Archivo`) | Neutral warm sans (`DM Sans`) | `DM Mono` |
+| Quiet utility workbench | Plain public sans (`Public Sans` / system UI) | Same family | `JetBrains Mono` |
 
 See [../data/typography.json](../data/typography.json) for 10 distinct, ready-to-load pairings with Google Fonts URLs, body size baselines, and optical settings—or run `python3 ./scripts/brief.py "<your prompt>"` to match a pairing automatically.
 
 ### Banned Display Defaults
 - **Never** use unstyled `Inter`, `Roboto`, `Open Sans`, `Poppins`, or `Arial` for expressive display headlines. (Neutral system sans is fine for quiet utility apps where the user's own content is the focal point.)
+- **Avoid** the faces that became AI's "tasteful" defaults: `Fraunces`, `Instrument Serif`, `Playfair Display`, `Space Grotesk`, `Syne`, `Plus Jakarta Sans`. The auditor warns on them as display faces unless `ENAMEL.md` names one.
+- **Don't reach for a serif by reflex.** A serif display is a choice for literary, archival or editorial subjects, not a default for "premium".
 - **Never** apply multi-stop neon `background-clip: text` gradients to headlines.
 - **Never** stack decorative `// EYEBROW` tags above every section title.
 
@@ -44,7 +47,7 @@ Weak typographic contrast (`32px` heading over `16px` body = `2:1`) forces desig
 ## 3. Optical Math, Variable Axes & Micro-Typography
 
 1. **Tighten tracking as size grows:** Large Latin display type needs negative letter-spacing (`-0.025em` to `-0.045em`) and tight leading (`0.84` to `1.02`) so headlines read as sculpted objects rather than loose strings.
-2. **Use variable font axes intentionally:** With `Fraunces`, tune `"SOFT"` (softness of serifs) and `"WONK"` (expressive italic curves) via `font-variation-settings: "SOFT" 70, "WONK" 1;`. When a font supports `GRAD` (grade), shift grade on hover instead of `font-weight` to prevent horizontal reflow.
+2. **Use variable font axes intentionally:** With `Literata` or `Newsreader`, let `font-optical-sizing: auto` tighten large headlines; with `Archivo`, set width through `font-stretch` instead of picking a separate condensed family. When a font supports `GRAD` (grade), shift grade on hover instead of `font-weight` to prevent horizontal reflow.
 3. **Prevent Cumulative Layout Shift (CLS) on monumental display type:** Provide a metric-matched fallback `@font-face` (`size-adjust`, `ascent-override`, `descent-override`) alongside `font-display: swap` so giant hero words do not jump when web fonts arrive:
    ```css
    @font-face {

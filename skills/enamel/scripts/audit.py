@@ -387,6 +387,7 @@ RULE_SCOPES: dict[str, str] = {
     "side-tab-border": "visual",
     "tailwind-utility-wall": "visual",
     "slop-display-font": "type",
+    "overused-display-font": "type",
     "extreme-negative-tracking": "type",
     "justified-text": "type",
     "all-caps-body": "type",
@@ -432,6 +433,8 @@ KEYFRAMES_RE = re.compile(r"@keyframes\b")
 TRANSITION_DECL_RE = re.compile(r"\btransition\s*:")
 DISPLAY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:h1|h2|\.(?:hero|display|title|headline)[\w-]*)\b[^\{]*\{", re.I)
 BODY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:body|p|\.(?:prose|article|body)[\w-]*)\b[^\{]*\{", re.I)
+DISPLAY_FONT_VAR_RE = re.compile(r"--(?:enamel-)?font-(?:display|heading|title)\s*:\s*([^;\n}]+)", re.I)
+OVERUSED_DISPLAY_FACES = {"fraunces", "instrument serif", "playfair display", "space grotesk", "syne", "plus jakarta sans"}
 SLOP_FONT_FAMILY_RE = re.compile(r"font-family\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b", re.I)
 COMPONENT_MOTION_RE = re.compile(r"<motion\.|\banimate-(?:bounce|pulse|spin|ping)\b")
 CUBIC_BEZIER_RE = re.compile(
@@ -629,6 +632,22 @@ def scan_text(
                         "Pick a curated non-slop pairing from data/typography.json or run scripts/brief.py.",
                     )
                 )
+            dvm = DISPLAY_FONT_VAR_RE.search(line)
+            ffm = dvm or (FONT_FAMILY_DECL_RE.search(line) if in_display_block and not is_font_face_line else None)
+            if ffm:
+                face = ffm.group(1).split(",", 1)[0].strip().strip("\"'").lower()
+                if face in OVERUSED_DISPLAY_FACES and not (brief_contract and face in brief_contract["fonts"]):
+                    findings.append(
+                        Finding(
+                            rel,
+                            idx,
+                            "overused-display-font",
+                            "warning",
+                            f"'{face}' on a heading is one of AI's default 'tasteful' faces and reads as generated.",
+                            stripped[:120],
+                            "Pick a pairing from data/typography.json, or name this face in ENAMEL.md if it is a deliberate choice.",
+                        )
+                    )
             if in_display_block and "}" in line:
                 in_display_block = False
 

@@ -75,7 +75,7 @@ class TestAuditEngine(unittest.TestCase):
         :root {
           --enamel-ground: #fbf6ec;
           --enamel-anchor: #1e4282;
-          --enamel-font-display: "Fraunces", Georgia, serif;
+          --enamel-font-display: "Literata", Georgia, serif;
         }
         .piece {
           background: radial-gradient(circle at 28% 22%, rgba(255, 253, 248, 0.48), transparent 58%), #1e4282;
