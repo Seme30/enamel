@@ -21,10 +21,11 @@ step "Palettes (WCAG 2.1 AA + OKLCH)"
 
 step "Showcase, worlds, benchmark & live study (strict web)"
 "$PY" "$AUDIT" docs/index.html --mode web --strict
+"$PY" "$AUDIT" docs/slop.html --mode web --strict
 "$PY" "$AUDIT" docs/worlds/ --mode web --strict
 "$PY" "$AUDIT" docs/benchmark/after.html --baseline docs/benchmark/before-audit.json --mode web --strict
 "$PY" "$BRIEF" --check docs/studies/smart-email-nexus/ENAMEL.md
-"$PY" "$AUDIT" docs/studies/smart-email-nexus/ --mode web --strict
+"$PY" "$AUDIT" docs/studies/smart-email-nexus/ --brief docs/studies/smart-email-nexus/ENAMEL.md --mode web --strict
 
 step "Native adapter examples (strict native)"
 "$PY" "$AUDIT" "$ADAPTERS/examples/" --mode native --strict

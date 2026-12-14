@@ -75,11 +75,14 @@ When redesigning or migrating an existing website or web app (not a greenfield s
    python3 skills/enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
    ```
 2. **Establish `ENAMEL.md`:** If the repo lacks `ENAMEL.md`, generate one via `brief.py --write ./ENAMEL.md` so future PRs don't drift back to slop.
-3. **Verify before/after delta:**
+3. **Verify before/after delta & brief drift:**
    ```bash
-   python3 skills/enamel/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
+   python3 skills/enamel/scripts/audit.py <target> --brief ./ENAMEL.md --baseline /tmp/enamel_before.json --strict
+   # Targeted domain scan or stdin pipe:
+   python3 skills/enamel/scripts/audit.py <target> --scope color,visual,motion,copy,links
+   cat styles.css | python3 skills/enamel/scripts/audit.py - --stdin-ext .css
    ```
-   Confirm **0 errors** and **95+ Craft Score (Museum Craft)**.
+   Confirm **0 errors** and **95+ Craft Score (Museum Craft)** across all three AI-slop generations (2022 purple-neon, 2025 faux-editorial copy/eyebrows, and 2026 neobrutalist grid/hard-offset shadows).
 
 ---
 
