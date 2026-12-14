@@ -221,6 +221,7 @@ python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md
 ### 2. Anti-Slop Auditor & Craft Score Engine
 
 The Craft Score is a floor, not a grade: 100 means no *known* anti-pattern was found, not that the design is good.
+Every rule has a live before/after specimen in [`docs/slop.html`](docs/slop.html).
 
 ```bash
 # Audit all 14 starter palettes (light + dark WCAG 2.1 AA + OKLCH)

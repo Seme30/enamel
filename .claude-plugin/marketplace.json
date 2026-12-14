@@ -16,7 +16,7 @@
       "license": "MIT",
       "repository": "https://github.com/Seme30/enamel",
       "description": "Core Enamel design skill + enamel-web, enamel-polish, enamel-native, and enamel-copy lenses, 14 verified pigment studies, 10 typography pairings, 8 floating navs, brief.py memory engine, and zero-dependency auditor with Craft Score.",
-      "version": "2.3.0"
+      "version": "2.4.0"
     }
   ]
 }

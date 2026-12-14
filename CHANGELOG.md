@@ -2,6 +2,25 @@
 
 All notable changes to **Enamel** are documented here.
 
+## [2.4.0] — Phase 4 Detectors, Open Briefs & Anti-House-Style Fixes
+
+### Added
+- **Phase 4 slop detectors** in `audit.py` (hard-offset shadows, stripe gradients, side-tab borders, pulsing dots, extreme tracking, justified text, aphoristic cadence, bounce easing, all-caps body, eyebrow chips, placeholder images, skipped headings, em-dash overuse, unpaused marquees), `ENAMEL.md` drift checks via `--brief`, `--scope`, and stdin audits. Specimens for every rule in `docs/slop.html`.
+- **Open briefs (#2):** prompts no preset fits get an `ENAMEL.md` with `TODO` slots instead of a silent Sunlit fallback; `--check` fails until they are filled.
+- **Placard and Baize palettes (#3):** the first colored grounds (signage yellow, green felt) and new anchor hues. 14 palettes.
+- **New audit rules:** `unlabeled-control` (#10), `overused-display-font` (#4), `label-above-heading` and `tailwind-default-color` (#8).
+- **Editorial Sections architecture (#7)** for law, health, finance, government, docs and commerce.
+- **Contribution pipeline:** `scripts/verify.sh`, Python 3.10–3.13 CI matrix, protected `main`, issue/PR templates, CODEOWNERS, and acceptance tests per issue in `tests/test_issues.py`.
+
+### Changed
+- **Typography (#4):** six pairings move off AI-default faces (Fraunces, Plus Jakarta Sans, Instrument Serif, Syne, Space Grotesk, Playfair Display).
+- **Copy (#5):** reference examples are plain subject copy instead of fragment slogans; "Italic Breath" removed.
+- **Vocabulary (#6):** ceramic terms no longer leak into non-ceramic briefs (Amber uses linen motion; Dusk/Silt `clay` pigments renamed).
+- **Layouts (#7):** interactive architectures are used only for exploratory subjects.
+- **Navigation (#10):** `floating-pebbles` keeps link labels on mobile.
+- **Craft Score (#8):** documented as a floor, not a quality grade; brief contracts no longer auto-allow `#000000`.
+- **Showcase:** homepage uses Sunlit's own anchor and the new porcelain-editorial faces; world labels sit below their headings; `slop.html` is linked from the homepage and README.
+
 ## [2.3.0] — Universal Harness Distribution, Full `agentskills.io` Spec & Lean Packaging
 
 ### Added
