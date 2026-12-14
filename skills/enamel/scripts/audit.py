@@ -170,6 +170,68 @@ def is_electric_neon(hex_color: str) -> tuple[bool, float, float, float]:
     return False, L, C, H
 
 
+SERIF_FACES = {
+    "fraunces", "playfair display", "instrument serif", "literata", "cormorant garamond", "cormorant", "newsreader",
+    "spectral", "libre baskerville", "eb garamond", "lora", "dm serif display", "source serif 4", "source serif pro",
+    "crimson pro", "crimson text", "georgia", "times new roman", "merriweather", "libre caslon text", "gloock",
+}
+GROUND_LINE_RE = re.compile(r"background|--[\w-]*(?:ground|bg|paper|surface|canvas|base)\b|\bbg-\[", re.I)
+HEX_ANY_RE = re.compile(r"#[0-9a-fA-F]{6}\b")
+SERIF_DISPLAY_RE = re.compile(
+    r"--(?:enamel-)?font-(?:display|heading|title)\s*:\s*([^;\n}]+)|\b(?:display|heading|title)\s*:\s*\[\s*([^\]\n]+)|<h1\b[^>]*\bfont-serif\b",
+    re.I,
+)
+NOISE_OVERLAY_RE = re.compile(r"feTurbulence|url\([^)\n]*(?:noise|grain)[^)\n]*\)", re.I)
+BACKDROP_BLUR_RE = re.compile(r"backdrop-filter\s*:\s*[^;\n]*blur|\bbackdrop-blur(?:-\w+)?\b", re.I)
+
+
+def is_cream(hex_color: str) -> bool:
+    rgb = parse_hex(hex_color)
+    if rgb is None:
+        return False
+    L, C, H = rgb_to_oklch(*rgb)
+    return L > 0.92 and 0.008 < C < 0.06 and 45 <= H <= 110
+
+
+def is_ochre_or_terracotta(hex_color: str) -> bool:
+    rgb = parse_hex(hex_color)
+    if rgb is None:
+        return False
+    L, C, H = rgb_to_oklch(*rgb)
+    return 0.38 < L < 0.84 and C > 0.08 and 25 <= H <= 95
+
+
+def is_serif_stack(value: str) -> bool:
+    first = value.split(",", 1)[0].strip().strip("\"'").lower()
+    if first in SERIF_FACES:
+        return True
+    return bool(re.search(r"(?<!sans-)\bserif\b", value.lower())) and first in {"serif", ""}
+
+
+def house_default_stack(full_text: str, lines: list[str]) -> tuple[int, str, str] | None:
+    cream = None
+    for idx, line in enumerate(lines, 1):
+        if GROUND_LINE_RE.search(line):
+            hit = next((h for h in HEX_ANY_RE.findall(line) if is_cream(h)), None)
+            if hit:
+                cream = (idx, hit.lower())
+                break
+    if not cream:
+        return None
+    serif = False
+    for m in SERIF_DISPLAY_RE.finditer(full_text):
+        value = m.group(1) or m.group(2)
+        if value is None or is_serif_stack(value):
+            serif = True
+            break
+    if not serif:
+        return None
+    accent = next((h.lower() for h in HEX_ANY_RE.findall(full_text) if is_ochre_or_terracotta(h)), None)
+    if not accent:
+        return None
+    return cream[0], cream[1], accent
+
+
 def compute_craft_score(findings: list[Finding], files_scanned: int = 1) -> dict:
     errors = sum(1 for f in findings if f.severity == "error")
     warnings = sum(1 for f in findings if f.severity == "warning")
@@ -440,6 +502,9 @@ RULE_SCOPES: dict[str, str] = {
     "pulsing-dot": "motion",
     "bounce-easing": "motion",
     "marquee-no-pause": "motion",
+    "house-default-stack": "color",
+    "noise-overlay": "visual",
+    "glass-everywhere": "visual",
     "code-eyebrow": "copy",
     "hype-pill": "copy",
     "hero-eyebrow-chip": "copy",
@@ -561,7 +626,7 @@ def load_brief_contract(brief_path: Path) -> dict:
         except (OSError, KeyError, ValueError):
             pass
 
-    return {"colors": colors, "fonts": fonts, "path": str(brief_path), "utility_css": brief_utility_css(text)}
+    return {"colors": colors, "fonts": fonts, "declared": set(colors), "path": str(brief_path), "utility_css": brief_utility_css(text)}
 
 
 def brief_utility_css(text: str) -> bool:
@@ -583,10 +648,10 @@ def find_project_brief(target: Path) -> Path | None:
 
 def preference_contract(brief_path: Path) -> dict:
     try:
-        text = read_text_any(brief_path)
-    except (OSError, UnicodeDecodeError):
-        return {"colors": set(), "fonts": set(), "path": str(brief_path), "utility_css": False}
-    return {"colors": set(), "fonts": set(), "path": str(brief_path), "utility_css": brief_utility_css(text)}
+        contract = load_brief_contract(brief_path)
+    except (OSError, UnicodeDecodeError, ValueError):
+        return {"colors": set(), "fonts": set(), "declared": set(), "path": str(brief_path), "utility_css": False}
+    return {**contract, "colors": set(), "fonts": set()}
 
 
 def is_laser_glow(match: re.Match[str]) -> bool:
@@ -1039,6 +1104,48 @@ def scan_text(
                     "Auto-scrolling marquee animation detected without an animation-play-state: paused control.",
                     f"{rel}: add hover/focus pause control for marquee",
                     "Add :hover / :focus-within { animation-play-state: paused; } and stop motion under prefers-reduced-motion.",
+                )
+            )
+
+    if run_web:
+        stack = house_default_stack(full_text, lines)
+        declared = brief_contract.get("declared", set()) if brief_contract else set()
+        if stack and not (stack[1] in declared and stack[2] in declared):
+            findings.append(
+                Finding(
+                    rel,
+                    stack[0],
+                    "house-default-stack",
+                    "warning",
+                    f"Cream ground {stack[1]}, a serif display face and an ochre/terracotta accent {stack[2]} together are the most-cited 2026 AI look.",
+                    f"{rel}: cream + serif + ochre",
+                    "Keep the combination only if ENAMEL.md chose it for this subject; otherwise change the ground, the display face or the accent.",
+                )
+            )
+        noise = NOISE_OVERLAY_RE.search(full_text)
+        if noise:
+            findings.append(
+                Finding(
+                    rel,
+                    full_text.count("\n", 0, noise.start()) + 1,
+                    "noise-overlay",
+                    "warning",
+                    "Grain or noise overlay detected; texture laid over every page is a common AI tell.",
+                    noise.group(0)[:120],
+                    "Drop it unless the subject is itself printed or paper (a letterpress, a zine, an archive).",
+                )
+            )
+        blurs = list(BACKDROP_BLUR_RE.finditer(full_text))
+        if len(blurs) > 2:
+            findings.append(
+                Finding(
+                    rel,
+                    full_text.count("\n", 0, blurs[2].start()) + 1,
+                    "glass-everywhere",
+                    "warning",
+                    f"Backdrop blur used {len(blurs)} times; frosted glass on many surfaces reads as a template.",
+                    blurs[2].group(0)[:120],
+                    "Keep blur for at most one or two overlays that sit above moving content; use solid surfaces elsewhere.",
                 )
             )
 

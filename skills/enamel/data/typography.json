@@ -161,6 +161,38 @@
       "dark_weight_note": "Keep body at 400 and primary labels at 600; enable tabular-nums on all numeric columns.",
       "optical_note": "Clear, calm humanist sans that disappears behind the user's real documents, notes, or records.",
       "tags": ["utility", "app", "productivity", "saas", "dashboard", "fintech", "banking", "journal", "notes", "finance", "editor"]
+    },
+    "civic-grotesk": {
+      "name": "Civic Grotesk",
+      "posture": "Instrumental · Plain",
+      "display": "\"Schibsted Grotesk\", -apple-system, sans-serif",
+      "body": "\"Atkinson Hyperlegible\", -apple-system, sans-serif",
+      "mono": "\"IBM Plex Mono\", ui-monospace, monospace",
+      "google_fonts": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@500;700&display=swap",
+      "display_weight": "700",
+      "display_tracking": "-0.015em",
+      "display_leading": "1.05",
+      "body_size": "1.0625rem",
+      "body_line_height": "1.60",
+      "dark_weight_note": "Drop display weight to 600 on dark grounds so counters stay open.",
+      "optical_note": "A newspaper-derived grotesk for headings over a typeface drawn for low-vision readers; plain, public and easy to scan.",
+      "tags": ["clinic", "health", "school", "education", "government", "public", "service", "accounting", "tax", "insurance", "logistics", "travel", "booking", "docs"]
+    },
+    "market-sans": {
+      "name": "Market Sans",
+      "posture": "Expressive · Plain",
+      "display": "\"Rethink Sans\", -apple-system, sans-serif",
+      "body": "\"Karla\", -apple-system, sans-serif",
+      "mono": "\"Space Mono\", ui-monospace, monospace",
+      "google_fonts": "https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,600;1,400&family=Rethink+Sans:wght@600;800&family=Space+Mono:wght@400&display=swap",
+      "display_weight": "800",
+      "display_tracking": "-0.025em",
+      "display_leading": "0.95",
+      "body_size": "1.0625rem",
+      "body_line_height": "1.55",
+      "dark_weight_note": "Keep display at 800 but loosen tracking to -0.015em on dark grounds.",
+      "optical_note": "A heavy, friendly sans for scoreboards and posters over a warm grotesk body; loud without a serif or a costume.",
+      "tags": ["sports", "team", "club", "kids", "event", "festival", "fitness", "market", "shop", "food", "restaurant", "cafe"]
     }
   }
 }

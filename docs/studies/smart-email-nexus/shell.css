@@ -64,7 +64,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Afternoon studio sunlight & subtle cotton rag grain */
+/* Afternoon studio sunlight */
 .afternoon-light {
   position: fixed;
   inset: 0;
@@ -75,14 +75,6 @@ body {
     radial-gradient(50vw 50vw at 14% 82%, rgba(140, 63, 37, 0.08), transparent 60%);
 }
 
-.rag-grain {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* Keyboard focus-visible parity across every interactive control */
 a:focus-visible,
@@ -264,8 +256,7 @@ main {
   gap: 8px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--paper);
   border: 1px solid var(--hairline);
   color: var(--muted);
   text-decoration: none;

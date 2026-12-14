@@ -43,8 +43,10 @@ sheen, and warm cast shadows.
 - **Warm umber layered shadows:** Tight contact shadow + soft wide ambient
   shadow tinted with warm brown/ochre (`rgba(56, 38, 22, 0.10)`), never muddy
   pure black
-- **Subtle tactile grain:** `3–4%` paper/plaster grain on matte grounds so
-  glazed objects feel physically distinct from matte surfaces
+- **Grain only for print subjects:** a `3–4%` paper grain belongs to subjects
+  that are themselves printed or made of paper (a letterpress, a zine, an
+  archive). A noise overlay on every page is now a common AI tell; most
+  pages need none
 
 ```css
 .enamel-piece {
@@ -79,4 +81,4 @@ sheen, and warm cast shadows.
 
 ## Starter Pigment Studies (14 Verified Worlds — Not a Rigid Cage)
 
-See [../data/palettes.json](../data/palettes.json) for **14 WCAG 2.1 AA + OKLCH verified pigment studies** (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**, **Astrolabe**, **Silt**, **Canopy**, **Rust**, **Fathom**, **Cirrus**, **Amber**, **Placard**, **Baize**) plus their declarative `material_optics` lighting signatures. Treat them as starting studies—or mix a bespoke palette for your subject and verify contrast and daylight chroma with `scripts/audit.py`.
+See [../data/palettes.json](../data/palettes.json) for **18 WCAG 2.1 AA + OKLCH verified pigment studies** (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**, **Astrolabe**, **Silt**, **Canopy**, **Rust**, **Fathom**, **Cirrus**, **Amber**, **Placard**, **Baize**, **Chalk**, **Fjord**, **Ledger**, **Signal**) plus their declarative `material_optics` lighting signatures. Treat them as starting studies—or mix a bespoke palette for your subject and verify contrast and daylight chroma with `scripts/audit.py`.

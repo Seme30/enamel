@@ -189,8 +189,8 @@ Real migrations cannot stop at a single landing page. We inspected a real live L
 ## Core Design Principles
 
 1. **Interpret User Intent & Persist Memory (`ENAMEL.md`)** ([`interpret.md`](skills/enamel/references/interpret.md) · [`brief.py`](skills/enamel/scripts/brief.py)) — Translate any plain request into a verified 5-line Creative Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) and save it as persistent `ENAMEL.md` project memory so future sessions never drift.
-2. **Unconstrained Spatial Craft & Floating Navs** ([`space.md`](skills/enamel/references/space.md) · [`navigations.json`](skills/enamel/data/navigations.json)) — Choose from **8 spatial topologies** and **8 floating/non-topbar navigation paradigms** with genuine negative space (*ma*) and clean mobile degradation below `860px`.
-3. **Mineral Daylight Pigment, Type & Material Motion** ([`color.md`](skills/enamel/references/color.md) · [`typography.md`](skills/enamel/references/typography.md) · [`motion.md`](skills/enamel/references/motion.md)) — **14 WCAG 2.1 AA + OKLCH verified palettes** ([`palettes.json`](skills/enamel/data/palettes.json)), **10 curated non-slop font pairings** ([`typography.json`](skills/enamel/data/typography.json)), and weighted physical material motion with zero `transition: all` or `scale(0)` slop.
+2. **Unconstrained Spatial Craft & Floating Navs** ([`space.md`](skills/enamel/references/space.md) · [`navigations.json`](skills/enamel/data/navigations.json)) — Choose from **8 spatial topologies** and a plain top bar plus **8 floating navigation paradigms** for exploratory subjects with genuine negative space (*ma*) and clean mobile degradation below `860px`.
+3. **Mineral Daylight Pigment, Type & Material Motion** ([`color.md`](skills/enamel/references/color.md) · [`typography.md`](skills/enamel/references/typography.md) · [`motion.md`](skills/enamel/references/motion.md)) — **18 WCAG 2.1 AA + OKLCH verified palettes** ([`palettes.json`](skills/enamel/data/palettes.json)), **12 curated non-slop font pairings** ([`typography.json`](skills/enamel/data/typography.json)), and weighted physical material motion with zero `transition: all` or `scale(0)` slop.
 4. **Surgical De-Slop, Critique & Visual Hardening** ([`polish.md`](skills/enamel/references/polish.md) · [`enamel-polish`](skills/enamel-polish/SKILL.md)) — 7 steering verbs (`deslop`, `unbind`, `sculpt`, `relight`, `distill`, `quiet`, `harden`), a 5-dimension Critique Card, and a bounded 2-pass desktop/mobile Visual QA Gate.
 5. **Start Silent, Earn Every Word** ([`copy.md`](skills/enamel/references/copy.md)) — Cut decorative `// EYEBROW` tags, hype buzzwords, and subtitle bloat; name products with single grounded pre-AI nouns.
 6. **Core Pure, Platform Adapters Optional** — Optional handwritten CSS and native mobile adapters (`Compose`, `SwiftUI`, `Flutter`, `React Native`) live cleanly under [`skills/enamel/adapters/`](skills/enamel/adapters/) and [`skills/enamel-native/`](skills/enamel-native/SKILL.md).
@@ -202,7 +202,7 @@ Real migrations cannot stop at a single landing page. We inspected a real live L
 ### 1. Creative Brief & Persistent `ENAMEL.md` Engine
 
 ```bash
-# List all 14 palettes, 10 typography pairings, and 8 floating navs
+# List all 18 palettes, 12 typography pairings, and 9 navigations
 python3 skills/enamel/scripts/brief.py --list
 
 # Generate a verified 5-Line Creative Brief and save ENAMEL.md project memory
@@ -224,7 +224,7 @@ The Craft Score is a floor, not a grade: 100 means no *known* anti-pattern was f
 Every rule has a live before/after specimen in [`docs/slop.html`](docs/slop.html).
 
 ```bash
-# Audit all 14 starter palettes (light + dark WCAG 2.1 AA + OKLCH)
+# Audit all 18 starter palettes (light + dark WCAG 2.1 AA + OKLCH)
 python3 skills/enamel/scripts/audit.py --check-palettes
 
 # Audit web files (outputs 0-100 Craft Score + actionable fix hints)
@@ -279,7 +279,7 @@ All checks run automatically in [`.github/workflows/enamel-audit.yml`](.github/w
 | Main Showcase + All 6 Live Worlds + Benchmark `after.html` | `audit.py docs/index.html`, `docs/worlds/`, `docs/benchmark/after.html --strict` | **0 findings · 100/100** |
 | Real-World 5-Page Migration (`docs/studies/smart-email-nexus/`) | `brief.py --check` + `audit.py docs/studies/smart-email-nexus/ --mode web --strict` | **7/7 files · 5/5 routes · 100/100** |
 | Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings · 100/100** |
-| Brief Engine & Multi-Platform Compiler (14 palettes × 6 targets) | `brief.py --write/--check` + `compile_tokens.py` + `audit.py --strict` | **0 findings · 100/100** |
+| Brief Engine & Multi-Platform Compiler (18 palettes × 6 targets) | `brief.py --write/--check` + `compile_tokens.py` + `audit.py --strict` | **0 findings · 100/100** |
 | Visual Browser QA (`1440×900` desktop + `390×844` mobile) | Live render of `index.html`, `#atelier`, all 6 worlds, `benchmark/after.html`, and all 5 Vellum routes | **0 broken links · 0px overflow** |
 
 ---
@@ -336,9 +336,9 @@ enamel/
 │   ├── enamel/
 │   │   ├── SKILL.md                         # Universal core design skill
 │   │   ├── data/
-│   │   │   ├── palettes.json                # 14 WCAG + OKLCH palettes + material optics
-│   │   │   ├── typography.json              # 10 curated non-slop font pairings
-│   │   │   └── navigations.json             # 8 floating / non-topbar nav paradigms
+│   │   │   ├── palettes.json                # 18 WCAG + OKLCH palettes + material optics
+│   │   │   ├── typography.json              # 12 curated non-slop font pairings
+│   │   │   └── navigations.json             # plain top bar + 8 floating nav paradigms
 │   │   ├── references/
 │   │   │   ├── interpret.md                 # Plain request -> 5-line Creative Brief
 │   │   │   ├── space.md                     # 7 unconstrained spatial architectures
