@@ -443,7 +443,7 @@ class TestIssue27TodoInPrompt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for prompt in ("a TODO list app for ceramic studio potters", "TODO tracker for a zzqx frobnicate"):
                 path = str(Path(tmp) / "ENAMEL.md")
-                self.assertEqual(self.brief(prompt, "--write", path).returncode, 0)
+                self.assertEqual(self.brief(prompt, "--write", path, "--force").returncode, 0)
                 text = Path(path).read_text(encoding="utf-8")
                 filled = re.sub(r"^(\s*(?:- |--enamel-).*?)TODO\(enamel\)[^\n;]*", r"\1filled from the subject", text, flags=re.M)
                 result = self.brief("--check", path)
@@ -492,7 +492,7 @@ class TestIssue35UtilityCss(unittest.TestCase):
             self.assertEqual(walls(), 1)
             self.run_script("brief.py", "a pottery studio", "--write", "ENAMEL.md", cwd=project)
             self.assertEqual(walls(), 1)
-            self.run_script("brief.py", "a pottery studio", "--utility-css", "--write", "ENAMEL.md", cwd=project)
+            self.run_script("brief.py", "a pottery studio", "--utility-css", "--write", "ENAMEL.md", "--force", cwd=project)
             self.assertEqual(walls(), 0)
 
     def test_class_helpers_count_toward_the_wall(self) -> None:
@@ -544,6 +544,28 @@ class TestIssue31CommentsIgnored(unittest.TestCase):
         self.assertEqual([f.line for f in findings if f.rule == "transition-all"], [3])
         ignored = ".x { transition: all 1s; } /* enamel-ignore */\n"
         self.assertNotIn("transition-all", self.rules(ignored, ".css"))
+
+
+class TestIssue28NoSilentOverwrite(unittest.TestCase):
+    def brief(self, *args: str, cwd: Path) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(ROOT / "skills/enamel/scripts/brief.py"), *args], cwd=cwd, capture_output=True, text=True)
+
+    def test_write_refuses_to_replace_an_existing_brief(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            (cwd / "ENAMEL.md").write_text("MY HAND EDITS\n", encoding="utf-8")
+            result = self.brief("a pottery studio", "--write", "ENAMEL.md", cwd=cwd)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("--force", result.stderr)
+            self.assertEqual((cwd / "ENAMEL.md").read_text(encoding="utf-8"), "MY HAND EDITS\n")
+
+    def test_force_replaces_and_keeps_a_backup(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            (cwd / "ENAMEL.md").write_text("MY HAND EDITS\n", encoding="utf-8")
+            self.assertEqual(self.brief("a pottery studio", "--write", "ENAMEL.md", "--force", cwd=cwd).returncode, 0)
+            self.assertIn("enamel-meta:", (cwd / "ENAMEL.md").read_text(encoding="utf-8"))
+            self.assertEqual((cwd / "ENAMEL.md.bak").read_text(encoding="utf-8"), "MY HAND EDITS\n")
 
 if __name__ == "__main__":
     unittest.main()
