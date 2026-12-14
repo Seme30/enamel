@@ -12,7 +12,7 @@ license: MIT
 compatibility: Zero-dependency Markdown skill; Python 3.10+ stdlib only for optional scripts/brief.py, scripts/audit.py, and adapters/.
 metadata:
   author: Arkias
-  version: "2.3.0"
+  version: "2.4.0"
   repository: https://github.com/Seme30/enamel
   category: design-system
 ---

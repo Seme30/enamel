@@ -342,7 +342,6 @@ class TestIssue11ReleaseHousekeeping(unittest.TestCase):
         }
         self.assertEqual({plugin, market, changelog, *skills.values()}, {plugin}, skills)
 
-    @open_issue(11)
     def test_slop_specimen_is_linked_from_the_site_or_readme(self) -> None:
         linked = any(
             "slop.html" in (ROOT / f).read_text(encoding="utf-8")

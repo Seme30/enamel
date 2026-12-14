@@ -10,7 +10,7 @@ license: MIT
 compatibility: Zero-dependency copywriting and naming lens; Python 3.10+ stdlib only for optional audit.py verification.
 metadata:
   author: Arkias
-  version: "2.3.0"
+  version: "2.4.0"
   repository: https://github.com/Seme30/enamel
   category: ux-copywriting
 ---

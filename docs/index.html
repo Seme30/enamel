@@ -1539,6 +1539,15 @@
         border-color: var(--ink);
       }
     }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -1647,7 +1656,7 @@
     </section>
 
     <!-- PART II: The Sunlit Atelier Table (Unconstrained Draggable Studio) -->
-    <section class="atelier-section" id="atelier" aria-label="Sunlit Atelier Table">
+    <section class="atelier-section" id="atelier" aria-labelledby="atelier-title">
       <header class="table-header">
         <div>
           <span class="table-title">The studio table</span>
@@ -1671,7 +1680,7 @@
         </div>
 
         <!-- 5 Organic Glazed Ceramic Principle Pieces -->
-        <h2 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Atelier Table Principles</h2>
+        <h2 class="visually-hidden" id="atelier-title">Atelier table: five principles</h2>
         <article class="artifact piece piece-daylight glaze" data-id="daylight">
           <span class="drag-dots" aria-hidden="true">⋮⋮ drag</span>
           <h3>Daylight</h3>
@@ -1835,6 +1844,7 @@
     <div class="colophon-links">
       <a href="../skills/enamel/SKILL.md">SKILL.md</a>
       <a href="../skills/enamel/examples/before-after.html">Before &amp; After</a>
+      <a href="slop.html">Slop specimens</a>
       <a href="../README.md">README</a>
     </div>
   </footer>
