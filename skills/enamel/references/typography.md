@@ -22,7 +22,7 @@ Before picking a font, check your **Physical Metaphor** from `interpret.md`:
 | Food, bakery, menu board | Variable-width grotesk (`Archivo`) | Neutral warm sans (`DM Sans`) | `DM Mono` |
 | Quiet utility workbench | Plain public sans (`Public Sans` / system UI) | Same family | `JetBrains Mono` |
 
-See [../data/typography.json](../data/typography.json) for 10 distinct, ready-to-load pairings with Google Fonts URLs, body size baselines, and optical settings—or run `python3 ./scripts/brief.py "<your prompt>"` to match a pairing automatically.
+See [../data/typography.json](../data/typography.json) for 10 distinct, ready-to-load pairings with Google Fonts URLs, body size baselines, and optical settings—or run `python3 <enamel>/scripts/brief.py "<your prompt>"` to match a pairing automatically.
 
 ### Banned Display Defaults
 - **Never** use unstyled `Inter`, `Roboto`, `Open Sans`, `Poppins`, or `Arial` for expressive display headlines. (Neutral system sans is fine for quiet utility apps where the user's own content is the focal point.)

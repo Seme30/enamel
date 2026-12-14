@@ -46,13 +46,15 @@ nature, physical light, and unconstrained space.
    real-world nouns (`Enamel`, `Kiln`, `Loom`, `Folio`) instead of two-word
    `[Vibe]+[Tech]` compounds (`LuminaFlow`, `AuraUI`, `NexusKit`).
 
+> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), the folder this file is in. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root.
+
 ## Workflow
 
 1. **Check Persistent Memory (`ENAMEL.md`):** If `ENAMEL.md` exists at the
    project root, load and honor it so color, type, navigation, and copy never
-   drift across sessions. Validate anytime with `./scripts/brief.py --check ./ENAMEL.md`.
+   drift across sessions. Validate anytime with `python3 <enamel>/scripts/brief.py --check ./ENAMEL.md`.
 2. **Generate or Draft the 5-Line Creative Brief (+ Site Map):** For new work or site migrations, run
-   `python3 ./scripts/brief.py "<user request>" --routes "Home:index.html, ..." --write ./ENAMEL.md` to query
+   `python3 <enamel>/scripts/brief.py "<user request>" --routes "Home:index.html, ..." --write ./ENAMEL.md` to query
    the offline registry (14 WCAG/OKLCH palettes, 10 font pairings, 8 floating
    navigations, 4 material optics profiles) and lock every migrated route, shared
    navigation shell, and editorial footer—never stop at the homepage on a site migration.
@@ -62,7 +64,7 @@ nature, physical light, and unconstrained space.
    expressive web work.
 4. **Audit Against Real AI Slop:**
    ```bash
-   python3 ./scripts/audit.py <target-dir>
+   python3 <enamel>/scripts/audit.py <target-dir>
    ```
 5. **Human Visual Check:** Inspect desktop and mobile rendered views, confirm
    nothing clips or feels boxed into a generic grid, and verify every element
@@ -76,7 +78,7 @@ nature, physical light, and unconstrained space.
 
 | When You Need To… | Load / Run |
 | --- | --- |
-| Translate plain user words into a 5-Line Brief | [references/interpret.md](./references/interpret.md) · `./scripts/brief.py` |
+| Translate plain user words into a 5-Line Brief | [references/interpret.md](./references/interpret.md) · `<enamel>/scripts/brief.py` |
 | Choose a spatial architecture (8 topologies) | [references/space.md](./references/space.md) |
 | Pick a floating / non-topbar navigation paradigm (8 patterns) | [data/navigations.json](./data/navigations.json) |
 | Calibrate 60/25/12/3 mineral pigment & porcelain optical light | [references/color.md](./references/color.md) · [data/palettes.json](./data/palettes.json) |
@@ -84,5 +86,5 @@ nature, physical light, and unconstrained space.
 | Choreograph material motion, drag springs & accessibility | [references/motion.md](./references/motion.md) |
 | Critique, de-slop, steer, or harden an existing UI | [references/polish.md](./references/polish.md) |
 | Cut AI copy bloat & choose pre-AI names | [references/copy.md](./references/copy.md) |
-| Export CSS, `ENAMEL.md`/`DESIGN.md`, or native mobile tokens | [adapters/web-css.md](./adapters/web-css.md) · [adapters/native-mobile.md](./adapters/native-mobile.md) · `./adapters/compile_tokens.py` |
-| Export rules to Cursor, Copilot, Windsurf, Cline, Codex & Claude hook | `./adapters/export_harness.py` |
+| Export CSS, `ENAMEL.md`/`DESIGN.md`, or native mobile tokens | [adapters/web-css.md](./adapters/web-css.md) · [adapters/native-mobile.md](./adapters/native-mobile.md) · `<enamel>/adapters/compile_tokens.py` |
+| Export rules to Cursor, Copilot, Windsurf, Cline, Codex & Claude hook | `<enamel>/adapters/export_harness.py` |

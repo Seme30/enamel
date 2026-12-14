@@ -394,5 +394,44 @@ class TestIssue9SamenessCheck(unittest.TestCase):
             text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("Sameness Check", text, skill)
 
+
+class TestIssue26InstalledScriptPaths(unittest.TestCase):
+    STALE = re.compile(r"(?:\.\./enamel/|skills/enamel/|(?<![\w>])\./)(?:scripts|adapters)/\w+\.py|(?<![\w/>])\./compile_tokens\.py")
+    COMMAND = re.compile(r"<enamel>/((?:scripts|adapters)/\w+\.py)")
+
+    def skill_docs(self):
+        return sorted((ROOT / "skills").rglob("*.md"))
+
+    def test_docs_use_one_script_path_convention(self) -> None:
+        for doc in self.skill_docs():
+            text = doc.read_text(encoding="utf-8")
+            self.assertEqual(self.STALE.findall(text), [], doc.relative_to(ROOT))
+
+    def test_every_enamel_script_path_exists_and_is_defined(self) -> None:
+        for doc in self.skill_docs():
+            text = doc.read_text(encoding="utf-8")
+            for rel in self.COMMAND.findall(text):
+                self.assertTrue((ROOT / "skills/enamel" / rel).is_file(), f"{doc.relative_to(ROOT)}: {rel}")
+            if doc.name == "SKILL.md" and "<enamel>/" in text:
+                self.assertIn("`<enamel>` stands for", text, doc.relative_to(ROOT))
+
+    def test_installed_skill_runs_from_a_project_root(self) -> None:
+        import shutil
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            enamel = Path(tmp) / "skills" / "enamel"
+            shutil.copytree(ROOT / "skills/enamel", enamel)
+            project = Path(tmp) / "project"
+            project.mkdir()
+            (project / "index.html").write_text("<!doctype html><title>Bowls</title><main><h1>Bowls</h1></main>", encoding="utf-8")
+            run = lambda *a: subprocess.run([sys.executable, *a], cwd=project, capture_output=True, text=True)
+            self.assertEqual(run(str(enamel / "scripts/brief.py"), "a pottery studio", "--write", "./ENAMEL.md").returncode, 0)
+            brief = (project / "ENAMEL.md").read_text(encoding="utf-8")
+            self.assertIn("<enamel>/scripts/audit.py", brief)
+            self.assertNotIn("skills/enamel/scripts", brief)
+            self.assertFalse((enamel / "ENAMEL.md").exists())
+            self.assertEqual(run(str(enamel / "scripts/brief.py"), "--check", "./ENAMEL.md").returncode, 0)
+            self.assertIn(run(str(enamel / "scripts/audit.py"), ".", "--brief", "./ENAMEL.md").returncode, (0, 1))
+
 if __name__ == "__main__":
     unittest.main()

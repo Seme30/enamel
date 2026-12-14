@@ -52,7 +52,7 @@ When redesigning or migrating an existing website or web app (not a greenfield s
      - Footer column, legal link, and direct contact/social link
    - Lock the inventory into `ENAMEL.md` using:
      ```bash
-     python3 skills/enamel/scripts/brief.py "<product>" --routes "Home:index.html, About:about.html, Contact:contact.html, Privacy:privacy.html, Terms:terms.html" --write ./ENAMEL.md
+     python3 <enamel>/scripts/brief.py "<product>" --routes "Home:index.html, About:about.html, Contact:contact.html, Privacy:privacy.html, Terms:terms.html" --write ./ENAMEL.md
      ```
 2. **Zero Silent Drops — Parity Plus Dead-Link Repair:**
    - Cutting AI-slop copy (`references/copy.md`) applies to **hype bloat and filler**, never to real navigation destinations, sub-pages, forms, or legal links.
@@ -62,8 +62,8 @@ When redesigning or migrating an existing website or web app (not a greenfield s
    - Extract shared design tokens, navigation shell, modal styles, and footer styles into one shared stylesheet (e.g. `shell.css`) or layout component so every migrated page shares the exact same pigment, typography, and light temperature.
    - Every page must mark its active destination (`aria-current="page"`), collapse cleanly below `860px`, and include a complete **Editorial Footer** preserving the site's real Product / Company / Legal / Contact columns (zero 1-line stub footers when the source site had structured site navigation).
 4. **Verify Cross-Page Links & Every Route Live:**
-   - Run `python3 skills/enamel/scripts/audit.py <dir> --mode web --strict` to verify **0 broken relative HTML links**, **0 dead `#anchor` links**, and **0 errors** across all pages. The Craft Score is a floor, not a grade: it only says no *known* anti-pattern was found. A page can score 100 and still look generated, so judge the result by eye against the subject, never by the number.
-   - Run `python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md` to confirm every route declared in `ENAMEL.md` exists on disk.
+   - Run `python3 <enamel>/scripts/audit.py <dir> --mode web --strict` to verify **0 broken relative HTML links**, **0 dead `#anchor` links**, and **0 errors** across all pages. The Craft Score is a floor, not a grade: it only says no *known* anti-pattern was found. A page can score 100 and still look generated, so judge the result by eye against the subject, never by the number.
+   - Run `python3 <enamel>/scripts/brief.py --check ./ENAMEL.md` to confirm every route declared in `ENAMEL.md` exists on disk.
    - Click through every migrated route, primary modal/form, and footer link in desktop (`1440×900`) and mobile (`390×844`) viewports.
 
 ---
@@ -72,15 +72,15 @@ When redesigning or migrating an existing website or web app (not a greenfield s
 
 1. **Snapshot behavior & baseline score first:** Preserve all event handlers, state bindings, routes, and form semantics. Save a baseline audit:
    ```bash
-   python3 skills/enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
+   python3 <enamel>/scripts/audit.py <target> --json > /tmp/enamel_before.json
    ```
 2. **Establish `ENAMEL.md`:** If the repo lacks `ENAMEL.md`, generate one via `brief.py --write ./ENAMEL.md` so future PRs don't drift back to slop.
 3. **Verify before/after delta & brief drift:**
    ```bash
-   python3 skills/enamel/scripts/audit.py <target> --brief ./ENAMEL.md --baseline /tmp/enamel_before.json --strict
+   python3 <enamel>/scripts/audit.py <target> --brief ./ENAMEL.md --baseline /tmp/enamel_before.json --strict
    # Targeted domain scan or stdin pipe:
-   python3 skills/enamel/scripts/audit.py <target> --scope color,visual,motion,copy,links
-   cat styles.css | python3 skills/enamel/scripts/audit.py - --stdin-ext .css
+   python3 <enamel>/scripts/audit.py <target> --scope color,visual,motion,copy,links
+   cat styles.css | python3 <enamel>/scripts/audit.py - --stdin-ext .css
    ```
    Confirm **0 errors** across all three AI-slop generations (2022 purple-neon, 2025 faux-editorial copy/eyebrows, and 2026 neobrutalist grid/hard-offset shadows).
 
