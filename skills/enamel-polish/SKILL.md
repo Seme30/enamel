@@ -26,7 +26,7 @@ starting from a blank canvas.
 
 1. **Route, Flow & Baseline Inventory First:**
    - For any existing site or multi-page app migration, inventory **every route, navigation item, modal/form flow, and footer column** before editing (see `../enamel/references/polish.md#multi-page-site-migration--shell-parity`). Never stop at the homepage or replace a real multi-column footer with a 1-line stub.
-   - Run the Enamel auditor to capture a baseline **Craft Score** and findings:
+   - Run the Enamel auditor to capture baseline findings. The Craft Score is a floor, not a grade: it only says no *known* anti-pattern was found. A page can score 100 and still look generated, so judge the result by eye against the subject, never by the number.
    ```bash
    python3 ../enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
    ```
