@@ -726,5 +726,39 @@ class TestIssue34RoutesCheckAndJson(unittest.TestCase):
                 self.assertEqual(payload["findings"], [])
                 self.assertIn("error", payload)
 
+
+class TestIssue32MoreStyleSources(unittest.TestCase):
+    def rules(self, text: str, name: str) -> set[str]:
+        ext = Path(name).suffix
+        return {f.rule for f in audit.scan_text(text, name, ext, "auto")}
+
+    def test_css_in_js_is_checked_and_plain_scripts_are_not(self) -> None:
+        styled = 'import styled from "styled-components";\nexport const T = styled.h1`\n  transition: all 200ms;\n  -webkit-background-clip: text;\n`;\n'
+        self.assertTrue({"transition-all", "gradient-text"} <= self.rules(styled, "title.ts"))
+        plain = 'export const help = { label: "transition: all is bad" };\n'
+        self.assertEqual(self.rules(plain, "help.js"), set())
+
+    def test_tailwind_config_is_checked(self) -> None:
+        config = 'module.exports = { theme: { extend: { colors: { brand: "#4f46e5" }, fontFamily: { display: ["Inter", "sans-serif"] } } } };\n'
+        self.assertTrue({"slop-display-font", "tailwind-default-color"} <= self.rules(config, "tailwind.config.js"))
+
+    def test_inline_style_objects_are_checked(self) -> None:
+        inline = 'export const C = () => <h1 style={{ transition: "all 1s", WebkitBackgroundClip: "text" }}>Hi</h1>;\n'
+        self.assertTrue({"transition-all", "gradient-text"} <= self.rules(inline, "c.tsx"))
+
+    def test_astro_mdx_less_and_sass_are_collected_and_checked(self) -> None:
+        samples = {
+            "page.astro": '---\nconst t = "x";\n---\n<style>h1 { transition: all 1s; }</style>\n',
+            "post.mdx": '# Title\n\n<div className="transition-all">Hi</div>\n',
+            "a.less": ".a { transition: all 1s; } // note\n",
+            "b.sass": ".b\n  transition: all 1s\n",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in samples.items():
+                (root / name).write_text(text, encoding="utf-8")
+                self.assertIn("transition-all", self.rules(text, name), name)
+            self.assertEqual(sorted(p.name for p in audit.collect_files(root)), sorted(samples))
+
 if __name__ == "__main__":
     unittest.main()

@@ -32,9 +32,11 @@ import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-WEB_EXTS = {".css", ".scss", ".html", ".htm", ".tsx", ".jsx", ".vue", ".svelte"}
+WEB_EXTS = {".css", ".scss", ".sass", ".less", ".html", ".htm", ".tsx", ".jsx", ".vue", ".svelte", ".astro", ".mdx"}
 NATIVE_EXTS = {".kt", ".swift", ".dart"}
-SOURCE_EXTS = WEB_EXTS | NATIVE_EXTS | {".ts", ".js"}
+SCRIPT_EXTS = {".ts", ".js", ".mjs", ".cjs"}
+SOURCE_EXTS = WEB_EXTS | NATIVE_EXTS | SCRIPT_EXTS
+CSS_IN_JS_RE = re.compile(r"\bstyled[.(]|\bcss`|\bcreateGlobalStyle\b|\bkeyframes`|\bstyle=\{\{|\bsx=\{\{|\bStyleSheet\.create\b")
 
 SKIP_DIRS = {
     ".git",
@@ -220,7 +222,7 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
     (
         "gradient-text",
         "error",
-        re.compile(r"(?:-webkit-)?background-clip\s*:\s*text|\bbg-clip-text\b", re.I),
+        re.compile(r"(?:-webkit-|webkit)?background-?clip\s*:\s*[\"'`]?text\b|\bbg-clip-text\b", re.I),
         "Gradient headline text detected; use crisp ink or a single anchor pigment.",
         "Remove background-clip: text and set color: var(--enamel-ink) or var(--enamel-anchor).",
     ),
@@ -259,7 +261,7 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
     (
         "transition-all",
         "warning",
-        re.compile(r"\btransition\s*:\s*all\b|\btransition-all\b", re.I),
+        re.compile(r"\btransition\s*:\s*[\"'`]?all\b|\btransition-all\b", re.I),
         "Blanket 'transition: all' animates unintended layout properties and causes jank.",
         "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease.",
     ),
@@ -280,7 +282,8 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "warning",
         re.compile(
             r"--(?:enamel-)?font-(?:display|heading|title)\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b|"
-            r"\bfont-\[['\"]?(?:Inter|Geist|Roboto|Poppins|Arial)['\"]?\]",
+            r"\bfont-\[['\"]?(?:Inter|Geist|Roboto|Poppins|Arial)['\"]?\]|"
+            r"\b(?:display|heading|title)\s*:\s*\[\s*['\"](?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b",
             re.I,
         ),
         "Generic Inter/Geist/Roboto/Poppins/Arial display font detected; choose an expressive material voice.",
@@ -618,8 +621,8 @@ def scan_file(
     return scan_text(full_text, rel, ext, mode, path=path, brief_contract=brief_contract, scopes=scopes)
 
 
-LINE_COMMENT_EXTS = {".js", ".ts", ".jsx", ".tsx", ".scss", ".kt", ".swift", ".dart"}
-MARKUP_EXTS = {".html", ".htm", ".vue", ".svelte"}
+LINE_COMMENT_EXTS = {".js", ".ts", ".mjs", ".cjs", ".jsx", ".tsx", ".scss", ".sass", ".less", ".kt", ".swift", ".dart"}
+MARKUP_EXTS = {".html", ".htm", ".vue", ".svelte", ".astro", ".mdx"}
 LINE_COMMENT_OPENERS = set(" \t;{}(),=")
 
 
@@ -685,7 +688,10 @@ def scan_text(
     lines = full_text.splitlines()
     findings: list[Finding] = []
 
-    run_web = mode == "web" or (mode == "auto" and ext in WEB_EXTS)
+    styles_in_script = ext in SCRIPT_EXTS and (
+        Path(rel).name.startswith("tailwind.config") or bool(CSS_IN_JS_RE.search(full_text))
+    )
+    run_web = mode == "web" or (mode == "auto" and (ext in WEB_EXTS or styles_in_script))
     run_native = mode == "native" or (mode == "auto" and ext in NATIVE_EXTS)
 
     has_reduced_motion = bool(re.search(r"prefers-reduced-motion|useReducedMotion|motion-reduce:|reducedMotion", full_text))
