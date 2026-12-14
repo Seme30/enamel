@@ -10,7 +10,14 @@ lens** where **Z-depth, overlap, proximity, scale contrast, negative space
 
 ---
 
-## Seven Spatial Architectures (Choose per Project — Never Repeat One Default)
+## Eight Spatial Architectures (Choose per Project — Never Repeat One Default)
+
+Architectures 1, 3, 4, 5 and 6 are interactive set pieces. Use them only when
+the subject is something people come to explore: a portfolio, an exhibition,
+a game, an interactive story. Law, health, finance, government, docs and
+most commerce are better served by **8. Editorial Sections** or
+**7. Quiet Workbench**, done well. A gimmick added to satisfy a rule is worse
+than a plain layout.
 
 ### 1. The Sunlit Atelier Table (Floating Tactile Canvas)
 - **How it feels:** An open studio worktable where sculptural pieces, prints,
@@ -74,11 +81,21 @@ lens** where **Z-depth, overlap, proximity, scale contrast, negative space
 - **Use for:** Native apps, field journals, writing editors, financial ledgers,
   dashboards, daily utility tools.
 
+### 8. Editorial Sections (Conventional Structure, Done Well)
+- **How it feels:** A well-set publication: clear sections in the order a
+  visitor needs them, one idea per section, nothing to figure out.
+- **How it works:** Vertical sections with deliberate rhythm. Vary section
+  width, alignment and density instead of repeating one band; give the type
+  scale real contrast; use real photography or documents rather than icons;
+  put the primary action (call, book, sign in) where it is always reachable.
+- **Use for:** Law, health, finance, insurance, government, documentation,
+  local services, most commerce: anything people visit to get an answer.
+
 ---
 
 ## Anti-Template Guardrails
 
-- **Never default to "colored hero -> wave divider -> row of identical cards -> 2-column grid."**
+- **Never default to "colored hero -> wave divider -> row of identical cards -> 2-column grid."** Sections are fine; template sameness is not.
 - **Let negative space breathe.** At least 45–60% of a showcase viewport should
   be calm, uncluttered sunlit ground (*ma*).
 - **Use real tactile motion.** One spring curve (`cubic-bezier(0.22, 1, 0.36, 1)`)
