@@ -2,6 +2,15 @@
   "version": "1.1.0",
   "description": "Enamel floating and non-topbar navigation paradigms — replacing generic solid full-width header bars with spatial, material-honest wayfinding.",
   "navigations": {
+    "top-bar": {
+      "name": "Plain Top Bar",
+      "anchor": "Site name on the left and 3–6 page links on the right, in one row at the top; sticky only when pages are long",
+      "material": "The page ground with a 1px hairline beneath; the current page marked with an underline in `--enamel-anchor`",
+      "mobile_collapse": "Below 860px let the links wrap onto a second row under the site name, or put them behind a labelled Menu button that opens a native <dialog> listing every link; never hide links without a reachable control",
+      "aria_contract": "<nav aria-label=\"Main\">, aria-current=\"page\", visible :focus-visible outline, Menu button with aria-expanded",
+      "best_for": ["Editorial Sections", "Quiet Workbench"],
+      "tags": ["website", "business", "service", "services", "practice", "firm", "clinic", "shop", "restaurant", "school", "agency", "office", "booking", "company"]
+    },
     "floating-pebbles": {
       "name": "Floating Porcelain Pebbles",
       "anchor": "Top-left brand pill + top-right glazed ceramic swatch pebbles",

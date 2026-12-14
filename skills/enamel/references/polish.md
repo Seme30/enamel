@@ -95,7 +95,7 @@ A page that passes every check below can still look like every other Enamel outp
 
 1. **Swap the subject.** Would this page look the same for a different subject (a bakery instead of a law firm)? Name what in the layout, color, type and imagery came from *this* subject. If you can't name anything, it is a house-style page.
 2. **Justify each interaction.** For every drag, tilt, parallax, cursor effect or floating nav: which user needs it, and what would they lose without it? If the honest answer is "the skill suggested it", remove it.
-3. **Check the house defaults.** Does the page use a cream or bone ground, a serif display face, a brass or ochre accent, pastel cards, or ceramic vocabulary ("kiln", "glaze", "porcelain")? Each one needs a reason in `ENAMEL.md` that traces back to the subject. Two or more without reasons means start again from the brief, not polish.
+3. **Check the house defaults.** Does the page use a cream or bone ground, a serif display face, a brass or ochre accent, pastel cards, or ceramic vocabulary ("kiln", "glaze", "porcelain")? Each one needs a reason in `ENAMEL.md` that traces back to the subject. Two or more without reasons means start again from the brief, not polish. The auditor flags the cream + serif + ochre combination as `house-default-stack`, grain overlays as `noise-overlay`, and blur on more than two surfaces as `glass-everywhere`.
 4. **Compare against past outputs.** Open the [showcase worlds](https://github.com/Seme30/enamel/tree/main/docs/worlds) and the last page you built with Enamel side by side with this one. If the navigation, hero arrangement or palette could be swapped between them unnoticed, change the one this subject should own.
 
 ### Pass 1 — Render, Responsive & Safe-Area Inspection

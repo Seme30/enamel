@@ -20,6 +20,7 @@ step "Palettes (WCAG 2.1 AA + OKLCH)"
 "$PY" "$AUDIT" --check-palettes
 
 step "Showcase, worlds, benchmark & live study (strict web)"
+"$PY" "$BRIEF" --check docs/ENAMEL.md
 "$PY" "$AUDIT" docs/index.html --mode web --strict
 "$PY" "$AUDIT" docs/slop.html --mode web --strict
 "$PY" "$AUDIT" docs/worlds/ --mode web --strict
@@ -40,6 +41,7 @@ step "brief.py, harness exporter & token compiler smoke test"
 step "Every palette compiles to all targets and audits clean"
 for palette in $("$PY" -c 'import json; print(" ".join(json.load(open("skills/enamel/data/palettes.json"))["palettes"]))'); do
   "$PY" "$ADAPTERS/compile_tokens.py" --palette "$palette" --targets css design-md compose swiftui flutter rn --out "$OUT/$palette"
+  "$PY" "$BRIEF" "palette check" --palette "$palette" --write "$OUT/$palette/ENAMEL.md" >/dev/null
   "$PY" "$AUDIT" "$OUT/$palette" --strict
 done
 

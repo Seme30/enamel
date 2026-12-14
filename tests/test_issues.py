@@ -760,5 +760,51 @@ class TestIssue32MoreStyleSources(unittest.TestCase):
                 self.assertIn("transition-all", self.rules(text, name), name)
             self.assertEqual(sorted(p.name for p in audit.collect_files(root)), sorted(samples))
 
+
+class TestIssue36HouseDefaults(_Registries):
+    STACK = ":root {\n  --enamel-ground: #F6F1E9;\n  --font-display: \"Fraunces\", Georgia, serif;\n  --enamel-accent: #C99A3B;\n}\n"
+
+    def rules(self, text: str, contract: dict | None = None) -> set[str]:
+        return {f.rule for f in audit.scan_text(text, "x.css", ".css", "auto", brief_contract=contract)}
+
+    def test_cream_serif_ochre_together_is_flagged(self) -> None:
+        self.assertIn("house-default-stack", self.rules(self.STACK))
+        self.assertNotIn("house-default-stack", self.rules(self.STACK.replace("#F6F1E9", "#F6F7F9")))
+        self.assertNotIn("house-default-stack", self.rules(self.STACK.replace('"Fraunces", Georgia, serif', '"Schibsted Grotesk", sans-serif')))
+        self.assertNotIn("house-default-stack", self.rules(self.STACK.replace("#C99A3B", "#1F4E8C")))
+
+    def test_a_brief_that_chose_the_look_quiets_it(self) -> None:
+        declared = {"#f6f1e9", "#c99a3b"}
+        contract = {"colors": set(), "fonts": set(), "declared": declared, "path": "ENAMEL.md", "utility_css": False}
+        self.assertNotIn("house-default-stack", self.rules(self.STACK, contract))
+
+    def test_grain_and_glass_everywhere_are_flagged(self) -> None:
+        grain = "body::before { background-image: url(\"data:image/svg+xml,%3Cfilter%3E%3CfeTurbulence/%3E\"); }\n"
+        self.assertIn("noise-overlay", self.rules(grain))
+        two = ".a { backdrop-filter: blur(8px); }\n.b { backdrop-filter: blur(8px); }\n"
+        self.assertNotIn("glass-everywhere", self.rules(two))
+        self.assertIn("glass-everywhere", self.rules(two + ".c { backdrop-filter: blur(8px); }\n"))
+
+    def test_registry_offers_cool_neutral_palettes_and_sans_pairings(self) -> None:
+        plain_light = [
+            k for k, p in self.palettes.items()
+            if p["scheme"] == "light" and not audit.is_cream(p["ground"]) and not audit.is_ochre_or_terracotta(p["accent"])
+        ]
+        self.assertGreaterEqual(len(plain_light), 4, plain_light)
+        serif = [k for k, t in self.typography.items() if audit.is_serif_stack(t["display"])]
+        self.assertLessEqual(len(serif), len(self.typography) // 2, serif)
+
+    def test_floating_navigation_is_opt_in(self) -> None:
+        for prompt in ("a family law practice for divorce and custody", "a neighborhood dentist", "an accounting firm for small businesses"):
+            self.assertIn(self.recommend(prompt)["navigation_key"], (None, "top-bar"), prompt)
+        self.assertNotEqual(self.recommend("an interactive observatory star map for an art museum")["navigation_key"], "top-bar")
+
+    def test_references_no_longer_teach_grain_by_default(self) -> None:
+        for name in ("color.md", "interpret.md"):
+            text = (ROOT / "skills/enamel/references" / name).read_text(encoding="utf-8")
+            for line in text.splitlines():
+                if "grain" in line.lower() and "3–4%" in line:
+                    self.assertRegex(line.lower(), r"print|paper|only", f"{name}: {line}")
+
 if __name__ == "__main__":
     unittest.main()

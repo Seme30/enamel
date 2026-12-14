@@ -316,6 +316,8 @@ def recommend_brief(
             nav_scored.append((k, s))
         nav_scored.sort(key=lambda item: (-item[1], item[0]))
         nav_key = nav_scored[0][0]
+        if not is_utility_workspace and not exact_words & EXPLORATORY_WORDS and "top-bar" in navigations:
+            nav_key = "top-bar"
     nav = navigations[nav_key]
 
     space = "Quiet Workbench" if is_utility_workspace else pal.get("recommended_space", "Z-Plane Editorial Collage")
