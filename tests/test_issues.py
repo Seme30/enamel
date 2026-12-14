@@ -459,5 +459,66 @@ class TestIssue27TodoInPrompt(unittest.TestCase):
             path.write_text(legacy, encoding="utf-8")
             self.assertEqual(self.brief("--check", str(path)).returncode, 1)
 
+
+class TestIssue35UtilityCss(unittest.TestCase):
+    BUTTON = '<button className="px-4 py-2 mt-2 mb-2 text-sm font-medium rounded-md bg-slate-900 text-white border border-slate-800">Go</button>\n'
+    CN_BUTTON = '<button className={cn("px-4 py-2 mt-2 mb-2 text-sm font-medium rounded-md bg-slate-900 text-white border", on && "w-full")}>Go</button>\n'
+
+    def run_script(self, script: str, *args: str, cwd: Path) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(ROOT / "skills/enamel/scripts" / script), *args], cwd=cwd, capture_output=True, text=True)
+
+    def rule_ids(self, text: str, ext: str = ".tsx") -> list[str]:
+        return [f.rule for f in audit.scan_text(text, "x" + ext, ext, "auto")]
+
+    def test_brief_records_utility_css_and_check_validates_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            self.run_script("brief.py", "a pottery studio", "--write", "off.md", cwd=cwd)
+            self.run_script("brief.py", "a pottery studio", "--utility-css", "--write", "on.md", cwd=cwd)
+            self.assertIn("utility_css=false`", (cwd / "off.md").read_text(encoding="utf-8"))
+            self.assertIn("utility_css=true`", (cwd / "on.md").read_text(encoding="utf-8"))
+            self.assertEqual(self.run_script("brief.py", "--check", "on.md", cwd=cwd).returncode, 0)
+            bad = (cwd / "on.md").read_text(encoding="utf-8").replace("utility_css=true", "utility_css=yes")
+            (cwd / "bad.md").write_text(bad, encoding="utf-8")
+            self.assertEqual(self.run_script("brief.py", "--check", "bad.md", cwd=cwd).returncode, 1)
+
+    def test_auditor_finds_the_project_brief_and_honors_the_setting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            (project / ".git").mkdir()
+            (project / "src").mkdir()
+            (project / "src/Button.tsx").write_text(self.BUTTON, encoding="utf-8")
+            walls = lambda: self.run_script("audit.py", "src/Button.tsx", "--json", cwd=project).stdout.count("tailwind-utility-wall")
+            self.assertEqual(walls(), 1)
+            self.run_script("brief.py", "a pottery studio", "--write", "ENAMEL.md", cwd=project)
+            self.assertEqual(walls(), 1)
+            self.run_script("brief.py", "a pottery studio", "--utility-css", "--write", "ENAMEL.md", cwd=project)
+            self.assertEqual(walls(), 0)
+
+    def test_class_helpers_count_toward_the_wall(self) -> None:
+        self.assertIn("tailwind-utility-wall", self.rule_ids(self.CN_BUTTON))
+
+    def test_common_tailwind_patterns_are_not_flagged(self) -> None:
+        cases = {
+            "outline-none-unsafe": '<input className="outline-none focus:ring-2 focus:ring-slate-400" />',
+            "harsh-void-black": '<div className="fixed inset-0 bg-black/80" /><video className="bg-black" />',
+            "pulsing-dot": '<div className="h-12 w-12 animate-pulse rounded-full bg-slate-200" />',
+            "scale-zero-reveal": '<span className="scale-0 peer-checked:scale-100" />',
+            "side-tab-border": '<blockquote className="border-l-4 pl-4 italic">Quote</blockquote>',
+        }
+        for rule, line in cases.items():
+            self.assertNotIn(rule, self.rule_ids(line + "\n"), rule)
+
+    def test_real_problems_are_still_flagged(self) -> None:
+        cases = {
+            "outline-none-unsafe": '<input className="outline-none focus:outline-none" />',
+            "harsh-void-black": '<main className="bg-black text-white">',
+            "pulsing-dot": '<span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />',
+            "scale-zero-reveal": '<div className="scale-0 group-hover:scale-100" />',
+            "side-tab-border": '<div className="border-l-4 border-blue-500 p-4">Card</div>',
+        }
+        for rule, line in cases.items():
+            self.assertIn(rule, self.rule_ids(line + "\n"), rule)
+
 if __name__ == "__main__":
     unittest.main()

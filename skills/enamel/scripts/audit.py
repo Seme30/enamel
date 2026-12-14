@@ -253,7 +253,7 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         re.compile(
             r"background(?:-color)?\s*:(?![^;\n]*rgba?\()[^;\n]*(?:#000(?:000)?\b|\bblack\b)|"
             r"--[\w-]*(?:ground|bg|background|canvas|surface)\s*:\s*#000(?:000)?\b|"
-            r"\bbg-black\b|\bbg-\[#000(?:000)?\]",
+            r"\bbg-black\b(?!/)|\bbg-\[#000(?:000)?\]",
             re.I,
         ),
         "Pure #000000 web canvas reads harsh and synthetic; use warm kiln charcoal or mineral night.",
@@ -288,8 +288,8 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "pulsing-dot",
         "warning",
         re.compile(
-            r"""class(?:Name)?\s*=\s*["'][^"']*\banimate-(?:pulse|ping)\b[^"']*\b(?:rounded-full|w-[1-3]|h-[1-3]|dot|status|badge|pill)\b|"""
-            r"""class(?:Name)?\s*=\s*["'][^"']*\b(?:rounded-full|w-[1-3]|h-[1-3]|dot|status|badge|pill)\b[^"']*\banimate-(?:pulse|ping)\b""",
+            r"""class(?:Name)?\s*=\s*["'][^"']*\banimate-(?:pulse|ping)\b[^"']*\b(?:w-[1-3]|h-[1-3]|size-[1-3]|dot|status|badge|pill)\b|"""
+            r"""class(?:Name)?\s*=\s*["'][^"']*\b(?:w-[1-3]|h-[1-3]|size-[1-3]|dot|status|badge|pill)\b[^"']*\banimate-(?:pulse|ping)\b""",
             re.I,
         ),
         "Decorative pulsing status dot detected; reserve motion for real live telemetry, not static badges.",
@@ -425,7 +425,29 @@ GLOW_SHADOW_RE = re.compile(
     r"box-shadow\s*:[^;\n]*0\s+0\s+(\d+)px[^;\n]*rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)\s*(?:,|/)\s*([0-9.]+%?)\s*\)",
     re.I,
 )
-CLASS_ATTR_RE = re.compile(r"""\bclass(?:Name)?\s*=\s*(?:"([^"]+)"|'([^']+)')""")
+CLASS_ATTR_RE = re.compile(r"""\bclass(?:Name)?\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\s*`([^`]+)`\s*\})""")
+WEB_RULE_EXEMPTIONS = {
+    "harsh-void-black": re.compile(r"<(?:video|iframe|canvas|img|picture)\b", re.I),
+    "scale-zero-reveal": re.compile(r"\b(?:peer|group)-(?:checked|aria-checked|data-\[state=checked\]):scale-|\bdata-\[state=(?:checked|on|open)\]:scale-|\baria-checked:scale-"),
+    "side-tab-border": re.compile(r"<blockquote\b|\bblockquote\b[^{]*\{", re.I),
+}
+CLASS_CALL_RE = re.compile(r"\b(?:cn|clsx|cx|twMerge|classNames|classnames)\(((?:[^()]|\([^()]*\))*)\)")
+STRING_LITERAL_RE = re.compile(r""""([^"]*)"|'([^']*)'|`([^`]*)`""")
+FOCUS_PREFIXES = ("focus:", "focus-visible:", "focus-within:")
+
+
+def class_token_groups(line: str) -> list[list[str]]:
+    groups = [(m.group(1) or m.group(2) or m.group(3) or "").split() for m in CLASS_ATTR_RE.finditer(line)]
+    for call in CLASS_CALL_RE.finditer(line):
+        tokens: list[str] = []
+        for lit in STRING_LITERAL_RE.finditer(call.group(1)):
+            tokens.extend((lit.group(1) or lit.group(2) or lit.group(3) or "").split())
+        groups.append(tokens)
+    return groups
+
+
+def has_focus_indicator(tokens: list[str]) -> bool:
+    return any(t.startswith(FOCUS_PREFIXES) and not t.endswith("outline-none") for t in tokens)
 UTILITY_TOKEN_RE = re.compile(
     r"^(?:[a-z]+:)*(?:p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|w|h|min-w|max-w|min-h|max-h|flex|grid|gap|bg|text|border|rounded|shadow|items|justify|space|tracking|leading|font)-"
 )
@@ -496,7 +518,33 @@ def load_brief_contract(brief_path: Path) -> dict:
         except (OSError, KeyError, ValueError):
             pass
 
-    return {"colors": colors, "fonts": fonts, "path": str(brief_path)}
+    return {"colors": colors, "fonts": fonts, "path": str(brief_path), "utility_css": brief_utility_css(text)}
+
+
+def brief_utility_css(text: str) -> bool:
+    m = re.search(r"enamel-meta:[^`\n]*\butility_css=(true|false)\b", text)
+    return bool(m and m.group(1) == "true")
+
+
+def find_project_brief(target: Path) -> Path | None:
+    start = target.resolve()
+    if not start.is_dir():
+        start = start.parent
+    for folder in (start, *start.parents):
+        candidate = folder / "ENAMEL.md"
+        if candidate.is_file():
+            return candidate
+        if (folder / ".git").exists():
+            return None
+    return None
+
+
+def preference_contract(brief_path: Path) -> dict:
+    try:
+        text = brief_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return {"colors": set(), "fonts": set(), "path": str(brief_path), "utility_css": False}
+    return {"colors": set(), "fonts": set(), "path": str(brief_path), "utility_css": brief_utility_css(text)}
 
 
 def is_laser_glow(match: re.Match[str]) -> bool:
@@ -671,7 +719,7 @@ def scan_text(
                 in_body_block = False
 
             for rule_id, sev, pattern, message, fix in WEB_RULES:
-                if pattern.search(line):
+                if pattern.search(line) and not (rule_id in WEB_RULE_EXEMPTIONS and WEB_RULE_EXEMPTIONS[rule_id].search(line)):
                     findings.append(Finding(rel, idx, rule_id, sev, message, stripped[:120], fix))
 
             # Bounce / elastic overshoot easing detector (cubic-bezier y outside [-0.15, 1.15] or animate-bounce)
@@ -801,23 +849,21 @@ def scan_text(
                                 )
                             )
 
-            for cm in CLASS_ATTR_RE.finditer(line):
-                cls_val = cm.group(1) or cm.group(2) or ""
-                tokens = cls_val.split()
-                if "outline-none" in tokens and not any(t.startswith("focus-visible:") for t in tokens):
+            for tokens in class_token_groups(line):
+                if "outline-none" in tokens and not has_focus_indicator(tokens):
                     findings.append(
                         Finding(
                             rel,
                             idx,
                             "outline-none-unsafe",
                             "error",
-                            "Tailwind 'outline-none' used without a paired 'focus-visible:' indicator on the same element.",
+                            "Tailwind 'outline-none' used without a focus indicator (focus-visible: or focus: ring/outline) on the same element.",
                             stripped[:120],
                             "Pair outline-none with focus-visible:outline-2 focus-visible:outline-offset-2.",
                         )
                     )
                 util_tokens = [t for t in tokens if UTILITY_TOKEN_RE.match(t)]
-                if len(util_tokens) >= 10:
+                if len(util_tokens) >= 10 and not (brief_contract and brief_contract.get("utility_css")):
                     findings.append(
                         Finding(
                             rel,
@@ -1348,6 +1394,10 @@ def main() -> int:
             print(f"Error: brief file {bp} not found.", file=sys.stderr)
             return 2
         brief_contract = load_brief_contract(bp)
+    elif args.target and args.target != "-" and not args.check_palettes:
+        found = find_project_brief(Path(args.target))
+        if found:
+            brief_contract = preference_contract(found)
 
     findings: list[Finding] = []
     target_label = ""

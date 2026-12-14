@@ -1,7 +1,8 @@
 # Unconstrained Spatial Composition
 
-Dropping Tailwind utility soup only matters if you also drop the mental prison
-it enforces: **stacked horizontal `<section>` stripes containing centered
+Whether you write handwritten CSS or Tailwind (`utility_css` in `ENAMEL.md`),
+the layout matters more than the syntax. Drop the mental prison utility kits
+default to: **stacked horizontal `<section>` stripes containing centered
 2-column and 3-column rectangular card grids.**
 
 Treat the viewport as a **physical room, gallery wall, sunlit table, or camera
