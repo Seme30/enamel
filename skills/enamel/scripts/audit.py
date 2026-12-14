@@ -409,6 +409,7 @@ RULE_SCOPES: dict[str, str] = {
     "outline-none-unsafe": "quality",
     "skipped-heading": "quality",
     "broken-or-placeholder-image": "quality",
+    "unlabeled-control": "quality",
     "enamel-drift-color": "drift",
     "enamel-drift-font": "drift",
     "native-pure-black-canvas": "native",
@@ -904,10 +905,44 @@ def scan_text(
         if path is not None:
             findings.extend(scan_html_link_integrity(path, lines, rel))
         findings.extend(scan_html_structure_and_prose(full_text, lines, rel))
+        findings.extend(scan_unlabeled_controls(full_text, lines, rel))
 
     if scopes:
         findings = [f for f in findings if RULE_SCOPES.get(f.rule, "quality") in scopes]
 
+    return findings
+
+
+CONTROL_RE = re.compile(r"<(a|button)\b([^>]*)>(.*?)</\1\s*>", re.I | re.S)
+ACCESSIBLE_NAME_ATTR_RE = re.compile(r"\baria-label(?:ledby)?\s*=\s*[\"'][^\"']+[\"']", re.I)
+NAMED_IMG_RE = re.compile(r"<img\b[^>]*\balt\s*=\s*[\"'][^\"']+[\"']", re.I)
+
+
+def scan_unlabeled_controls(full_text: str, lines: list[str], rel: str) -> list[Finding]:
+    """Flag <a>/<button> elements with no text, no aria-label(ledby), and no alt-bearing image."""
+    findings: list[Finding] = []
+    code = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", lambda m: "\n" * m.group(0).count("\n"), full_text, flags=re.S | re.I)
+    for m in CONTROL_RE.finditer(code):
+        attrs, inner = m.group(2), m.group(3)
+        if ACCESSIBLE_NAME_ATTR_RE.search(attrs) or NAMED_IMG_RE.search(inner):
+            continue
+        visible = re.sub(r"<[^>]*\baria-hidden\s*=\s*[\"']true[\"'][^>]*>.*?</[^>]+>", " ", inner, flags=re.S | re.I)
+        if re.sub(r"<[^>]+>|&nbsp;|\s", "", visible):
+            continue
+        idx = code.count("\n", 0, m.start()) + 1
+        if "enamel-ignore" in lines[idx - 1]:
+            continue
+        findings.append(
+            Finding(
+                rel,
+                idx,
+                "unlabeled-control",
+                "error",
+                f"<{m.group(1).lower()}> has no text or aria-label, so screen readers announce nothing (title alone is not reliable).",
+                lines[idx - 1].strip()[:120],
+                "Give the control visible text, or an aria-label naming what it does or where it goes.",
+            )
+        )
     return findings
 
 

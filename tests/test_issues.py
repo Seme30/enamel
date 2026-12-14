@@ -248,13 +248,38 @@ class TestIssue8AuditorGaps(_Registries):
 
 
 class TestIssue10NavigationLabels(_Registries):
-    @open_issue(10)
     def test_mobile_collapse_never_hides_link_labels_without_aria_label(self) -> None:
         for key, nav in self.navigations.items():
             with self.subTest(nav=key):
                 rule = nav.get("mobile_collapse", "")
                 if re.search(r"\bhide\b[^.;]*\blabel", rule, re.I):
                     self.assertIn("aria-label", rule)
+
+
+    def test_unlabeled_controls_are_flagged_and_named_ones_pass(self) -> None:
+        flagged = [
+            '<button class="swatch" title="Sunlit"></button>',
+            '<a href="/"><svg aria-hidden="true"><path d="M0 0"/></svg></a>',
+            '<a href="#x"><span class="dot"></span></a>',
+            '<button>\n  <img src="x.svg" alt="">\n</button>',
+        ]
+        clean = [
+            '<button class="swatch" aria-label="Sunlit palette" title="Sunlit"></button>',
+            '<a href="/" aria-label="Home"><svg aria-hidden="true"><path d="M0 0"/></svg></a>',
+            '<a href="#practice"><span class="bead" aria-hidden="true"></span><span class="label">Practice</span></a>',
+            '<button><img src="x.svg" alt="Close"></button>',
+            '<a href="/" aria-labelledby="brand"><svg aria-hidden="true"></svg></a>',
+            '<script>const a = "<a href=x></a>";</script>',
+            '<a href="#x"></a> <!-- enamel-ignore -->',
+        ]
+        for snippet in flagged:
+            with self.subTest(flagged=snippet):
+                rules = [f.rule for f in audit.scan_text(snippet, "n.html", ".html", "web")]
+                self.assertIn("unlabeled-control", rules)
+        for snippet in clean:
+            with self.subTest(clean=snippet):
+                rules = [f.rule for f in audit.scan_text(snippet, "n.html", ".html", "web")]
+                self.assertNotIn("unlabeled-control", rules)
 
 
 class TestIssue11ReleaseHousekeeping(unittest.TestCase):
