@@ -514,8 +514,23 @@
       .citadel-whisper { justify-self: start; }
       .strata-field { display: flex; flex-direction: column; gap: 20px; }
       .stratum-2, .stratum-3 { margin-top: 0; }
-      .louver { display: none; }
-      .world-hop { display: none; }
+      .louver-stack {
+        right: 12px;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .louver, .louver-home { flex: none; }
+      .world-hop {
+        position: relative;
+        inset: auto;
+        margin-top: 64px;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 14px 20px 6px;
+      }
+      .world-hop a { flex: none; padding-block: 10px; }
     }
 
     a:focus-visible,

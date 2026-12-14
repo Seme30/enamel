@@ -355,7 +355,15 @@
     @media (max-width: 860px) {
       .terraces { grid-template-columns: 1fr; }
       .garden-stone:nth-child(2) { transform: none; }
-      .world-hop { display: none; }
+      .world-hop {
+        position: relative;
+        inset: auto;
+        margin-top: 64px;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 14px 20px 6px;
+      }
+      .world-hop a { flex: none; padding-block: 10px; }
       .botanical-dock { max-width: 94vw; overflow-x: auto; }
     }
 

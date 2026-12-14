@@ -350,5 +350,34 @@ class TestIssue11ReleaseHousekeeping(unittest.TestCase):
         self.assertTrue(linked)
 
 
+
+class TestIssue16MobileNavigation(unittest.TestCase):
+    MOBILE_MEDIA = re.compile(r"@media[^{]*max-width[^{]*\{")
+
+    def mobile_hidden_classes(self, html: str) -> set[str]:
+        hidden: set[str] = set()
+        for m in self.MOBILE_MEDIA.finditer(html):
+            depth, i = 1, m.end()
+            while depth and i < len(html):
+                depth += {"{": 1, "}": -1}.get(html[i], 0)
+                i += 1
+            for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", html[m.end():i]):
+                if re.search(r"display\s*:\s*none", body):
+                    for part in sel.split(","):
+                        target = part.split()[-1] if part.split() else ""
+                        hidden.update(re.findall(r"\.([\w-]+)", target))
+        return hidden
+
+    def test_showcase_worlds_keep_navigation_on_mobile(self) -> None:
+        for page in sorted((ROOT / "docs" / "worlds").glob("*.html")):
+            html = page.read_text(encoding="utf-8")
+            nav_classes = set()
+            for nav in re.findall(r"<nav\b[^>]*>.*?</nav>", html, flags=re.S):
+                for cls in re.findall(r"""class\s*=\s*["']([^"']+)["']""", nav):
+                    nav_classes.update(cls.split())
+            with self.subTest(page=page.name):
+                self.assertEqual(sorted(nav_classes & self.mobile_hidden_classes(html)), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -425,7 +425,16 @@
     @media (max-width: 900px) {
       .porthole-stage, .sonar-section, .zones { grid-template-columns: 1fr; }
       .zone-card:nth-child(2), .zone-card:nth-child(3) { margin-top: 0; }
-      .world-hop { display: none; }
+      .world-hop {
+        position: relative;
+        inset: auto;
+        margin-top: 64px;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        padding: 14px 20px 6px;
+        margin-right: 52px;
+      }
+      .world-hop a { flex: none; padding-block: 10px; }
       .depth-wire { width: 52px; }
       main { margin-right: 52px; }
     }
