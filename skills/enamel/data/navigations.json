@@ -4,7 +4,7 @@
   "navigations": {
     "top-bar": {
       "name": "Plain Top Bar",
-      "anchor": "Site name on the left and 3–6 page links on the right, in one row at the top; sticky only when pages are long",
+      "anchor": "Site name on the left and 3–6 page links on the right, in one row at the top (more pages: group them under a few top-level links with plain dropdowns, or use the quiet-rail for apps); sticky only when pages are long",
       "material": "The page ground with a 1px hairline beneath; the current page marked with an underline in `--enamel-anchor`",
       "mobile_collapse": "Below 860px let the links wrap onto a second row under the site name, or put them behind a labelled Menu button that opens a native <dialog> listing every link; never hide links without a reachable control",
       "aria_contract": "<nav aria-label=\"Main\">, aria-current=\"page\", visible :focus-visible outline, Menu button with aria-expanded",
@@ -49,9 +49,9 @@
     },
     "quiet-rail": {
       "name": "Slim Hairline Utility Rail",
-      "anchor": "Compact left index rail (or bottom thumb bar on mobile) with 1px hairline separation and ⌘K quick jump",
+      "anchor": "Compact left index rail with 1px hairline separation; past ~8 pages, group links under short section headings (Operations, Fleet, Crew…) with the current section open",
       "material": "Flat warm ground (`--enamel-ground`) with crisp 1px hairline and `--enamel-anchor` active indicator—zero heavy chrome",
-      "mobile_collapse": "Pin 3–4 primary actions to a clean bottom thumb-zone bar below 860px",
+      "mobile_collapse": "Below 860px a labelled Menu button opens the full grouped list in a dialog or popover; optionally pin 3\u20134 primary destinations to a bottom bar. Never drop pages from mobile",
       "aria_contract": "<nav aria-label>, aria-current=\"page\", keyboard shortcut hint, high-contrast :focus-visible outline",
       "best_for": ["Quiet Workbench"],
       "tags": ["utility", "app", "dashboard", "fintech", "banking", "treasury", "finance", "saas", "notes", "editor", "productivity", "weather"]

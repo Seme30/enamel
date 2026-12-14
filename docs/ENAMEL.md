@@ -107,6 +107,8 @@
 
 ## Site Tokens (`docs/index.html`, `docs/slop.html`)
 
+- **House look:** the subject is ceramic glaze, so the project's own pages keep it.
+
 The showcase keeps the cream ground, serif display and sun-yellow accent on purpose: the subject is ceramic glaze, and the project's own pages are where that look belongs. Other subjects should not inherit it.
 
 | Token | Value |

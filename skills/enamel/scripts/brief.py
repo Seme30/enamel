@@ -92,8 +92,10 @@ SYNONYMS: dict[str, list[str]] = {
 UTILITY_WORDS = {
     "app", "dashboard", "fintech", "banking", "treasury", "finance", "saas",
     "notes", "editor", "tracker", "ledger", "productivity", "journal", "admin",
-    "utility", "workbench", "crm", "inbox", "calendar",
+    "utility", "workbench", "crm", "inbox", "calendar", "platform", "operations", "enterprise",
+    "console", "portal", "erp", "analytics", "monitoring", "backoffice", "intranet",
 }
+TOOL_PALETTES = ("ledger", "chalk", "fjord", "garden", "coast", "signal")
 
 DARK_CUE_WORDS = {"dark", "night", "midnight", "nocturnal", "moody", "evening", "abyss", "subterranean"}
 LIGHT_CUE_WORDS = {"light", "daylight", "bright", "sunlit", "morning", "airy", "sunny"}
@@ -273,8 +275,15 @@ def recommend_brief(
         pal_scored.append((k, s, cues, tie_pref))
     pal_scored.sort(key=lambda item: (-item[1], item[3], item[0]))
 
+    is_tool = bool(exact_words & UTILITY_WORDS) and not exact_words & EXPRESSIVE_WORDS
+    if is_tool and not palette_override:
+        tool_scored = [row for row in pal_scored if row[0] in TOOL_PALETTES]
+        if tool_scored:
+            tool_scored.sort(key=lambda item: (-item[1], TOOL_PALETTES.index(item[0])))
+            pal_scored = tool_scored + [row for row in pal_scored if row[0] not in TOOL_PALETTES]
+
     top_key, top_score, top_cues, _ = pal_scored[0]
-    if not palette_override and top_score < 1.8:
+    if not palette_override and top_score < 1.8 and not is_tool:
         return open_brief(
             prompt, exact_words, pal_scored, typography, navigations, typography_override, nav_override, gloss
         )
@@ -320,6 +329,8 @@ def recommend_brief(
         nav_key = nav_override
     else:
         rec_nav = "quiet-rail" if is_utility_workspace else pal.get("recommended_nav")
+        if is_utility_workspace and "quiet-rail" in navigations:
+            rec_nav = None
         nav_scored = []
         for k, v in navigations.items():
             s, _ = score_entry(exact_words, syn_groups, k, v)
@@ -328,6 +339,8 @@ def recommend_brief(
             nav_scored.append((k, s))
         nav_scored.sort(key=lambda item: (-item[1], item[0]))
         nav_key = nav_scored[0][0]
+        if is_utility_workspace and "quiet-rail" in navigations:
+            nav_key = "quiet-rail"
         if not is_utility_workspace and not exact_words & EXPLORATORY_WORDS and "top-bar" in navigations:
             nav_key = "top-bar"
     nav = navigations[nav_key]
@@ -477,10 +490,11 @@ def table_cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def render_site_map(routes: list[tuple[str, str]] | None, source_url: str | None) -> str:
+def render_site_map(routes: list[tuple[str, str]] | None, source_url: str | None, workbench: bool = False) -> str:
     site_map_section = ""
     if routes or source_url:
-        rows = "\n".join(f"| {table_cell(label)} | `{table_cell(target)}` | Shared nav + full editorial footer |" for label, target in (routes or []))
+        contract = "Shared rail + app header" if workbench else "Shared nav + full editorial footer"
+        rows = "\n".join(f"| {table_cell(label)} | `{table_cell(target)}` | {contract} |" for label, target in (routes or []))
         source_line = f"- **Migration Source:** `{source_url}`\n" if source_url else ""
         table_block = (
             "\n| Route / Page | File / Path | Shell Contract |\n"
@@ -493,9 +507,13 @@ def render_site_map(routes: list[tuple[str, str]] | None, source_url: str | None
             "\n---\n\n"
             "## Site Map & Shared Shell\n\n"
             f"{source_line}"
-            "- **Shared Shell:** Unified `shell.css` tokens, active `aria-current=\"page\"` navigation, accessible native `<dialog>` flows, and complete multi-column editorial footer.\n"
-            "- **Zero Silent Drops:** Every live route, modal, form, and footer destination must resolve cleanly (0 broken links, 0 dead `#anchors`, 0 stub footers).\n"
-            f"{table_block}"
+            + (
+                "- **Shared Shell:** Unified `shell.css` tokens, one grouped navigation rail with `aria-current=\"page\"` (section headings past ~8 pages, a labelled Menu button on mobile), an app header with the signed-in context, and no marketing footer: at most one quiet line for version, legal and support links.\n"
+                if workbench
+                else "- **Shared Shell:** Unified `shell.css` tokens, active `aria-current=\"page\"` navigation (past ~6 pages, group links or move them to a side rail), accessible native `<dialog>` flows, and complete multi-column editorial footer.\n"
+            )
+            + "- **Zero Silent Drops:** Every live route, modal, form, and footer destination must resolve cleanly (0 broken links, 0 dead `#anchors`, 0 stub footers).\n"
+            + table_block
         )
 
     return site_map_section
@@ -507,14 +525,14 @@ def render_enamel_md(
     source_url: str | None = None,
 ) -> str:
     if b.get("open"):
-        return render_open_enamel_md(b, render_site_map(routes, source_url))
+        return render_open_enamel_md(b, render_site_map(routes, source_url, b.get('space') == 'Quiet Workbench'))
     p = b["palette"]
     t = b["typography"]
     n = b["navigation"]
     m = b["motion"]
     css_block = render_css_block(p, t, m)
     bespoke_note = f"\n> **Bespoke Guidance:** {b['bespoke_hint']}\n" if b["bespoke_hint"] else ""
-    site_map_section = render_site_map(routes, source_url)
+    site_map_section = render_site_map(routes, source_url, b.get('space') == 'Quiet Workbench')
 
     return f"""# ENAMEL.md — Project Design Memory
 

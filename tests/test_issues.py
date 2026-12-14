@@ -775,7 +775,7 @@ class TestIssue36HouseDefaults(_Registries):
 
     def test_a_brief_that_chose_the_look_quiets_it(self) -> None:
         declared = {"#f6f1e9", "#c99a3b"}
-        contract = {"colors": set(), "fonts": set(), "declared": declared, "path": "ENAMEL.md", "utility_css": False}
+        contract = {"colors": set(), "fonts": set(), "declared": declared, "house_look": True, "path": "ENAMEL.md", "utility_css": False}
         self.assertNotIn("house-default-stack", self.rules(self.STACK, contract))
 
     def test_grain_and_glass_everywhere_are_flagged(self) -> None:
@@ -981,6 +981,60 @@ class TestIssue39Gloss(_Registries):
     def test_skills_document_gloss(self) -> None:
         for rel in ("skills/enamel/SKILL.md", "skills/enamel-web/SKILL.md", "skills/enamel/references/interpret.md"):
             self.assertIn("--gloss", (ROOT / rel).read_text(encoding="utf-8"), rel)
+
+
+class TestAirlineTrialFindings(_Registries):
+    def rules(self, text: str, ext: str = ".css", contract: dict | None = None) -> set[str]:
+        return {f.rule for f in audit.scan_text(text, "x" + ext, ext, "auto", brief_contract=contract)}
+
+    def test_tool_subjects_get_tool_presets_whatever_stray_words_they_contain(self) -> None:
+        for prompt in (
+            "Airline operations management platform. Pages: Executive Operations Dashboard, Maintenance Scheduling & History",
+            "an enterprise platform for a global airline that manages flight operations",
+            "a crm dashboard for a museum gift shop",
+        ):
+            b = self.recommend(prompt)
+            self.assertIn(b["palette_key"], brief.TOOL_PALETTES, prompt)
+            self.assertEqual(b["navigation_key"], "quiet-rail", prompt)
+            self.assertEqual(b["space"], "Quiet Workbench", prompt)
+        self.assertNotIn(self.recommend("an interactive museum exhibition about flight history")["palette_key"], brief.TOOL_PALETTES)
+
+    def test_workbench_brief_has_rail_shell_and_no_marketing_footer(self) -> None:
+        routes = [(f"Page {i}", f"p{i}.html") for i in range(12)]
+        tool = brief.render_enamel_md(self.recommend("an airline operations dashboard"), routes)
+        site = brief.render_enamel_md(self.recommend("a neighborhood dentist"), routes)
+        self.assertIn("grouped navigation rail", tool)
+        self.assertIn("no marketing footer", tool)
+        self.assertNotIn("editorial footer", tool)
+        self.assertIn("editorial footer", site)
+
+    def test_house_stack_needs_a_stated_reason_not_just_declared_colors(self) -> None:
+        css = TestIssue36HouseDefaults.STACK
+        declared = {"#f6f1e9", "#c99a3b"}
+        base = {"colors": set(), "fonts": set(), "declared": declared, "path": "ENAMEL.md", "utility_css": False}
+        self.assertIn("house-default-stack", self.rules(css, contract={**base, "house_look": False}))
+        self.assertNotIn("house-default-stack", self.rules(css, contract={**base, "house_look": True}))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ENAMEL.md"
+            path.write_text("> `enamel-meta: palette=amber typography=archive-specimen navigation=top-bar motion=linen`\n", encoding="utf-8")
+            self.assertFalse(audit.load_brief_contract(path)["house_look"])
+            path.write_text(path.read_text(encoding="utf-8") + "- **House look:** a 1920s tea room archive\n", encoding="utf-8")
+            self.assertTrue(audit.load_brief_contract(path)["house_look"])
+
+    def test_dash_placeholders_in_cells_are_not_prose(self) -> None:
+        cells = "<table>" + "<tr><td>KST 1</td><td>—</td><td>&mdash;</td></tr>" * 6 + "</table>"
+        self.assertNotIn("em-dash-overuse", self.rules(cells, ".html"))
+        self.assertIn("em-dash-overuse", self.rules("<p>" + "word — word " * 8 + "</p>", ".html"))
+
+    def test_real_alerts_may_use_a_side_border(self) -> None:
+        self.assertNotIn("side-tab-border", self.rules(".state.error {\n  padding: 1rem;\n  border-left: 4px solid red;\n}\n"))
+        self.assertNotIn("side-tab-border", self.rules('<div role="alert" style="border-left: 4px solid red">x</div>\n', ".html"))
+        self.assertIn("side-tab-border", self.rules(".card {\n  padding: 1rem;\n  border-left: 4px solid red;\n}\n"))
+
+    def test_data_screen_color_guidance(self) -> None:
+        color = (ROOT / "skills/enamel/references/color.md").read_text(encoding="utf-8")
+        self.assertIn("## Data Screens", color)
+        self.assertIn("1.4.11", color)
 
 if __name__ == "__main__":
     unittest.main()

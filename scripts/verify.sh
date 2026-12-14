@@ -42,6 +42,7 @@ step "Every palette compiles to all targets and audits clean"
 for palette in $("$PY" -c 'import json; print(" ".join(json.load(open("skills/enamel/data/palettes.json"))["palettes"]))'); do
   "$PY" "$ADAPTERS/compile_tokens.py" --palette "$palette" --targets css design-md compose swiftui flutter rn --out "$OUT/$palette"
   "$PY" "$BRIEF" "palette check" --palette "$palette" --write "$OUT/$palette/ENAMEL.md" >/dev/null
+  printf '\n- **House look:** compiled palette specimen\n' >> "$OUT/$palette/ENAMEL.md"
   "$PY" "$AUDIT" "$OUT/$palette" --strict
 done
 
