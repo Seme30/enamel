@@ -379,5 +379,20 @@ class TestIssue16MobileNavigation(unittest.TestCase):
                 self.assertEqual(sorted(nav_classes & self.mobile_hidden_classes(html)), [])
 
 
+
+class TestIssue9SamenessCheck(unittest.TestCase):
+    QUESTIONS = ("different subject", "the skill suggested it", "cream", "brass", "pastel card")
+
+    def test_polish_reference_asks_the_sameness_questions(self) -> None:
+        text = (ROOT / "skills/enamel/references/polish.md").read_text(encoding="utf-8").lower()
+        self.assertIn("## sameness check", text.replace("###", "##"))
+        for phrase in self.QUESTIONS:
+            self.assertIn(phrase, text)
+
+    def test_every_visual_verify_step_points_to_the_sameness_check(self) -> None:
+        for skill in ("enamel", "enamel-web", "enamel-polish"):
+            text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("Sameness Check", text, skill)
+
 if __name__ == "__main__":
     unittest.main()
