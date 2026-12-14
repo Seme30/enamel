@@ -72,12 +72,12 @@ When redesigning or migrating an existing website or web app (not a greenfield s
 
 1. **Snapshot behavior & baseline score first:** Preserve all event handlers, state bindings, routes, and form semantics. Save a baseline audit:
    ```bash
-   python3 <enamel>/scripts/audit.py <target> --json > /tmp/enamel_before.json
+   python3 <enamel>/scripts/audit.py <target> --json > ./.enamel-before.json
    ```
 2. **Establish `ENAMEL.md`:** If the repo lacks `ENAMEL.md`, generate one via `brief.py --write ./ENAMEL.md` so future PRs don't drift back to slop.
 3. **Verify before/after delta & brief drift:**
    ```bash
-   python3 <enamel>/scripts/audit.py <target> --brief ./ENAMEL.md --baseline /tmp/enamel_before.json --strict
+   python3 <enamel>/scripts/audit.py <target> --brief ./ENAMEL.md --baseline ./.enamel-before.json --strict
    # Targeted domain scan or stdin pipe:
    python3 <enamel>/scripts/audit.py <target> --scope color,visual,motion,copy,links
    cat styles.css | python3 <enamel>/scripts/audit.py - --stdin-ext .css

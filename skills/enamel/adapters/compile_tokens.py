@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -21,6 +22,19 @@ ALL_TARGETS = ("css", "design-md", "compose", "swiftui", "flutter", "rn")
 DEFAULT_TARGETS = ["css", "design-md"]
 
 
+def read_text_any(path: Path) -> str:
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8-sig", errors="replace")
+
+
+def use_safe_console() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def load_data() -> tuple[dict, dict, dict]:
     pal_doc = json.loads(PALETTES_PATH.read_text(encoding="utf-8"))
     typo_doc = json.loads(TYPOGRAPHY_PATH.read_text(encoding="utf-8"))
@@ -28,7 +42,7 @@ def load_data() -> tuple[dict, dict, dict]:
 
 
 def parse_enamel_brief(path: Path) -> dict[str, str]:
-    text = path.read_text(encoding="utf-8")
+    text = read_text_any(path)
     m = re.search(
         r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)\s+navigation=([a-z0-9-]+)\s+motion=([a-z0-9-]+)",
         text,
@@ -339,6 +353,7 @@ def compile_design_md(key: str, p: dict, typo_key: str, t: dict, m: dict) -> str
 
 
 def main() -> int:
+    use_safe_console()
     parser = argparse.ArgumentParser(description="Compile Enamel unified design tokens for web and optional native platforms.")
     parser.add_argument("--palette", default=None, help="Palette key from data/palettes.json (default: sunlit)")
     parser.add_argument("--typography", default=None, help="Typography key from data/typography.json (default: palette recommendation)")

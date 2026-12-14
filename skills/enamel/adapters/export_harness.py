@@ -68,6 +68,19 @@ Do not apply them to backend APIs, database migrations, DevOps, or non-UI logic.
 """
 
 
+def read_text_any(path: Path) -> str:
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8-sig", errors="replace")
+
+
+def use_safe_console() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def build_rules_markdown(brief_excerpt: str | None = None) -> str:
     if not brief_excerpt:
         return CORE_RULES_BODY.strip() + "\n"
@@ -295,7 +308,7 @@ def export_targets(
     if brief_path is not None:
         if not brief_path.is_file():
             raise FileNotFoundError(f"Brief file not found: {brief_path}")
-        brief_excerpt = brief_path.read_text(encoding="utf-8")
+        brief_excerpt = read_text_any(brief_path)
 
     body = build_rules_markdown(brief_excerpt)
     written: list[Path] = []
@@ -338,6 +351,7 @@ def export_targets(
 
 
 def main() -> int:
+    use_safe_console()
     parser = argparse.ArgumentParser(description="Export Enamel craft rules for Cursor, Copilot, Windsurf, Cline, Codex, and Claude Code hooks.")
     parser.add_argument(
         "--targets",

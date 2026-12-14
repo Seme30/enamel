@@ -46,7 +46,7 @@ nature, physical light, and unconstrained space.
    real-world nouns (`Enamel`, `Kiln`, `Loom`, `Folio`) instead of two-word
    `[Vibe]+[Tech]` compounds (`LuminaFlow`, `AuraUI`, `NexusKit`).
 
-> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), the folder this file is in. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root.
+> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), the folder this file is in. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root. On Windows, use `py -3` wherever a command says `python3`.
 
 ## Workflow
 

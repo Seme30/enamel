@@ -66,6 +66,19 @@ class Finding:
 
 # ── Pure-Python sRGB -> OKLCH & WCAG 2.1 Math ─────────────────────────────────
 
+def read_text_any(path: Path) -> str:
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8-sig", errors="replace")
+
+
+def use_safe_console() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def parse_hex(color: str) -> tuple[int, int, int] | None:
     s = color.strip().lstrip("#")
     if len(s) == 8 and s.lower().startswith("ff"):
@@ -480,7 +493,7 @@ GENERIC_FONTS = {
 
 def load_brief_contract(brief_path: Path) -> dict:
     """Parse allowed hex colors and font families from an ENAMEL.md persistent brief."""
-    text = brief_path.read_text(encoding="utf-8")
+    text = read_text_any(brief_path)
     contract_text = re.sub(r"^\s*- \*\*Subject:\*\*.*$", "", text, flags=re.M)
     colors = {f"#{h.lower()}" for h in re.findall(r"#([0-9a-fA-F]{6})\b", contract_text)}
     colors.add("#ffffff")
@@ -542,7 +555,7 @@ def find_project_brief(target: Path) -> Path | None:
 
 def preference_contract(brief_path: Path) -> dict:
     try:
-        text = brief_path.read_text(encoding="utf-8")
+        text = read_text_any(brief_path)
     except (OSError, UnicodeDecodeError):
         return {"colors": set(), "fonts": set(), "path": str(brief_path), "utility_css": False}
     return {"colors": set(), "fonts": set(), "path": str(brief_path), "utility_css": brief_utility_css(text)}
@@ -576,7 +589,7 @@ def scan_file(
         full_text = path.read_text(encoding="utf-8", errors="ignore")
     except OSError:
         return []
-    rel = str(path.relative_to(root)) if path != root else path.name
+    rel = path.relative_to(root).as_posix() if path != root else path.name
     return scan_text(full_text, rel, ext, mode, path=path, brief_contract=brief_contract, scopes=scopes)
 
 
@@ -1418,6 +1431,7 @@ def collect_files(target: Path) -> list[Path]:
 
 
 def main() -> int:
+    use_safe_console()
     parser = argparse.ArgumentParser(description="Audit source files and pigment studies against Enamel rules.")
     parser.add_argument("target", nargs="?", help="File, directory, or '-' to read from stdin")
     parser.add_argument("--mode", default="auto", choices=("auto", "web", "native"), help="Audit mode")
@@ -1499,7 +1513,7 @@ def main() -> int:
             print(f"Error: baseline file {base_path} not found.", file=sys.stderr)
             return 2
         try:
-            prev = json.loads(base_path.read_text(encoding="utf-8"))
+            prev = json.loads(read_text_any(base_path))
             delta = {
                 "before_score": int(prev["score"]),
                 "before_grade": str(prev.get("grade", "")),
