@@ -104,7 +104,6 @@ class _Registries(unittest.TestCase):
 
 
 class TestIssue2ZeroSignalFallback(_Registries):
-    @open_issue(2)
     def test_zero_signal_prompts_do_not_get_the_sunlit_atelier_preset(self) -> None:
         for prompt in ZERO_SIGNAL_PROMPTS:
             with self.subTest(prompt=prompt):
@@ -112,14 +111,47 @@ class TestIssue2ZeroSignalFallback(_Registries):
                 preset = (b.get("palette_key"), b.get("typography_key"), b.get("space"))
                 self.assertNotEqual(preset, ("sunlit", "porcelain-editorial", "Sunlit Atelier Table"))
 
-    @open_issue(2)
-    def test_unrelated_prompts_do_not_collapse_to_one_brief(self) -> None:
+    def test_unrelated_prompts_do_not_collapse_to_one_preset(self) -> None:
         combos = [
-            (b.get("palette_key"), b.get("typography_key"), b.get("space"))
+            (b["palette_key"], b["typography_key"], b["space"])
             for b in map(self.recommend, ZERO_SIGNAL_PROMPTS)
+            if not b["open"]
         ]
-        most_common = max(combos.count(c) for c in combos)
-        self.assertLessEqual(most_common, len(combos) // 3, combos)
+        most_common = max((combos.count(c) for c in combos), default=0)
+        self.assertLessEqual(most_common, len(ZERO_SIGNAL_PROMPTS) // 3, combos)
+
+    def test_open_brief_blocks_check_until_filled_then_drives_drift_audit(self) -> None:
+        b = self.recommend("law firm website")
+        self.assertTrue(b["open"])
+        self.assertIsNone(b["palette_key"])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ENAMEL.md"
+            path.write_text(brief.render_enamel_md(b), encoding="utf-8")
+            self.assertIn("palette=custom", path.read_text(encoding="utf-8"))
+            self.assertEqual(brief.check_enamel_md(path, self.palettes, self.typography, self.navigations), 1)
+
+            filled = path.read_text(encoding="utf-8")
+            values = iter(["#F4F5F7", "#FFFFFF", "#1B2430", "#4A5563", "#D5D9E0", "#23395B", "#FFFFFF", "#9E2A2B", "#FFFFFF",
+                           '"Source Serif 4", Georgia, serif', '"Source Sans 3", system-ui, sans-serif', "ui-monospace, monospace"])
+            filled = re.sub(r"(--enamel-[a-z-]+): TODO;", lambda m: f"{m.group(1)}: {next(values)};", filled)
+            filled = re.sub(r"TODO[^\n]*", "Clients in a hard week; book a consult", filled)
+            path.write_text(filled, encoding="utf-8")
+            self.assertEqual(brief.check_enamel_md(path, self.palettes, self.typography, self.navigations), 0)
+
+            contract = audit.load_brief_contract(path)
+            self.assertIn("#23395b", contract["colors"])
+            self.assertIn("source serif 4", contract["fonts"])
+            css = ".cta {\n  background: #23395B;\n  color: #E59A1A;\n}\n"
+            drift = [f for f in audit.scan_text(css, "a.css", ".css", "web", brief_contract=contract) if f.rule == "enamel-drift-color"]
+            self.assertEqual(len(drift), 1, drift)
+
+    def test_palette_override_still_produces_a_full_preset_brief(self) -> None:
+        b = brief.recommend_brief(
+            "law firm website", self.palettes, self.optics, self.typography, self.navigations, palette_override="coast"
+        )
+        self.assertFalse(b["open"])
+        self.assertEqual(b["palette_key"], "coast")
+        self.assertIn("enamel-meta: palette=coast", brief.render_enamel_md(b))
 
 
 class TestIssue3PaletteSpread(_Registries):

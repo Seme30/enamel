@@ -22,7 +22,7 @@ A focused web lens for the core `enamel` design system. Use it whenever a user a
 
 ## Required Sequence
 
-1. **Check or create `ENAMEL.md` first:** If `ENAMEL.md` exists at the repo root, load it so visual decisions stay consistent. Otherwise run `python3 ../enamel/scripts/brief.py "<request>" --write ./ENAMEL.md` (or follow `../enamel/references/interpret.md`).
+1. **Check or create `ENAMEL.md` first:** If `ENAMEL.md` exists at the repo root, load it so visual decisions stay consistent. Otherwise run `python3 ../enamel/scripts/brief.py "<request>" --write ./ENAMEL.md` (or follow `../enamel/references/interpret.md`). If it reports an **open brief** (no preset fits the subject), fill every `TODO` in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
 2. **Choose a Spatial Architecture, Shared Navigation & Editorial Footer** from `../enamel/references/space.md` (7 topologies) and `../enamel/data/navigations.json` (8 floating/non-topbar paradigms). Never default to stacked horizontal stripes or identical 3-column card grids. For multi-page sites or migrations, keep one shared `shell.css` (navigation with `aria-current="page"` + complete multi-column editorial footer) and migrate every route listed in `ENAMEL.md` — never stop at the homepage.
 3. **Color, Type & Material Motion:**
    - Pigment & porcelain optics: `../enamel/references/color.md` + `../enamel/data/palettes.json` (12 WCAG/OKLCH verified studies).

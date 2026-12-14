@@ -37,6 +37,7 @@ starting from a blank canvas.
    If missing, generate persistent project memory with
    `python3 ../enamel/scripts/brief.py "<product>" --routes "Home:index.html, ..." --write ./ENAMEL.md`
    so every migrated page shares one unified token system, navigation shell, and full editorial footer.
+   If it reports an **open brief** (no preset fits the subject), fill every `TODO` in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
 4. **Pick 1–2 Surgical Steering Verbs** from `../enamel/references/polish.md`:
    - `deslop` — strip neon gradients, laser glows, `transition: all`, hype pills,
      `// EYEBROW` tags, and bare `Inter`/`Roboto` display fonts.
