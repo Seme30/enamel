@@ -151,6 +151,41 @@ To verify that Enamel works cold for an independent coding agent—not just hand
 
 ---
 
+## Real-World Multi-Page Site Migration (`smart-email-nexus.lovable.app` → `Vellum`)
+
+Real migrations cannot stop at a single landing page. We inspected a real live Lovable-built AI-slop SaaS site (`https://smart-email-nexus.lovable.app/`), inventoried every header item, CTA, modal, form, and footer column, and passed the **entire site** through Enamel's **Multi-Page Migration & Shell Parity** workflow (`brief.py --routes` → `shell.css`/`shell.js` → 5 full routes → `audit.py --strict` → live browser QA).
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/studies/smart-email-nexus/original-live.jpg">
+        <img src="docs/studies/smart-email-nexus/original-live.jpg" alt="Live AI-slop original — Smart Email Nexus with #8B5CF6 purple orbs and broken wrapping Try It nav" width="100%" />
+      </a>
+      <br />
+      <strong>Before — Live <code>smart-email-nexus.lovable.app</code></strong><br />
+      <code>#0F172A</code> void + <code>#8B5CF6</code> purple glow orbs, broken 2-line <code>Try / It</code> nav pill, empty <code>1,550 px</code> <code>#timeline</code> gap, fake <code>Sarah Chen, CEO, TechFlow</code> quote, no-op trial/pricing buttons, Rickroll demo modal, dead <code>#about</code>/<code>#contact</code> links, and <code>/privacy</code> + <code>/terms</code> 404s.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/studies/smart-email-nexus/redesign.html">
+        <img src="docs/studies/smart-email-nexus/redesign-live.jpg" alt="After — 5-page Enamel Vellum migration scoring 100/100 across 7 files" width="100%" />
+      </a>
+      <br />
+      <strong>After — 5-Page <code>Vellum</code> Migration (<a href="docs/studies/smart-email-nexus/redesign.html"><code>redesign.html</code></a>)</strong><br />
+      <strong>Craft Score 100/100 (Museum Craft)</strong> across all 7 files (<code>kiln</code> + <code>hearth-press</code> + <code>margin-spine</code>), live Drafting Sheet above the fold, working <code>&lt;dialog&gt;</code> trial &amp; walkthrough modals, full Contact Sales form, 4-column editorial footer, and <code>5/5</code> verified routes.
+    </td>
+  </tr>
+</table>
+
+| Live Migration Metric ([`docs/studies/smart-email-nexus/`](docs/studies/smart-email-nexus/ENAMEL.md)) | Live Original | Enamel Migration (`Vellum`) | Outcome |
+| --- | ---: | ---: | --- |
+| **Working Routes Verified (HTTP 200)** | `1` *(2 × 404s + 2 dead anchors)* | **`5 / 5`** (`redesign`, `about`, `contact`, `privacy`, `terms`) | **0 broken links · 0 dead anchors** |
+| **Broken Interactive Controls / Dead Flows** | `5` *(no-op CTAs, failing API toast, Rickroll modal, 3 no-op icons)* | **`0`** *(live Drafting Sheet, `<dialog>` trial/walkthrough, Contact form, billing toggle)* | **100% working live** |
+| **Empty Broken Layout Voids** | `1,550 px` empty `#timeline` | **`0 px`** | **Eliminated** |
+| **Enamel Strict Audit (`audit.py --strict`)** | Multiple palette, copy & link defects | **`100 / 100`** *(7 files · 0 errors · 0 warnings)* | **Museum Craft** |
+| **Desktop (`1440×900`) & Mobile (`390×844`) QA** | Wrapping `"Try / It"` nav pill | **`0 px` overflow · `0` console errors** | **Verified across all 5 pages** |
+
+---
+
 ## Core Design Principles
 
 1. **Interpret User Intent & Persist Memory (`ENAMEL.md`)** ([`interpret.md`](skills/enamel/references/interpret.md) · [`brief.py`](skills/enamel/scripts/brief.py)) — Translate any plain request into a verified 5-line Creative Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) and save it as persistent `ENAMEL.md` project memory so future sessions never drift.
@@ -173,7 +208,13 @@ python3 skills/enamel/scripts/brief.py --list
 # Generate a verified 5-Line Creative Brief and save ENAMEL.md project memory
 python3 skills/enamel/scripts/brief.py "Himalayan alpine cloud tea house" --write ./ENAMEL.md
 
-# Validate an existing ENAMEL.md against registries
+# Lock a multi-page site migration map into ENAMEL.md (and verify every route exists on disk)
+python3 skills/enamel/scripts/brief.py "calm editorial correspondence desk" \
+  --source-url "https://example.com" \
+  --routes "Desk:index.html, About:about.html, Contact:contact.html, Privacy:privacy.html, Terms:terms.html" \
+  --write ./ENAMEL.md
+
+# Validate an existing ENAMEL.md against registries and declared route files
 python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md
 ```
 
@@ -195,7 +236,7 @@ python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode n
 python3 skills/enamel/scripts/audit.py ./src --sarif
 ```
 
-Precision checks include lightness- and chroma-aware OKLCH electric neon detection, WCAG 2.1 contrast verification, CSS/Tailwind v3 & v4 neon gradients, CSS Color 4 & rgba glow shadows, `transition: all`, `scale(0)`/`scale: 0` reveals, `missing-reduced-motion`, bare `Inter`/`Roboto`/`Poppins` display fonts, locally scoped `outline: none`, pure `#000000` void canvases, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, and native mobile checks. Inline (`enamel-ignore`) and next-line (`enamel-ignore-next-line`) suppressions are supported.
+Precision checks include lightness- and chroma-aware OKLCH electric neon detection, WCAG 2.1 contrast verification, CSS/Tailwind v3 & v4 neon gradients, CSS Color 4 & rgba glow shadows, `transition: all`, `scale(0)`/`scale: 0` reveals, `missing-reduced-motion`, bare `Inter`/`Roboto`/`Poppins` display fonts, locally scoped `outline: none`, pure `#000000` void canvases, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, cross-page HTML link & anchor integrity (`broken-local-link`, `dead-hash-anchor`), and native mobile checks. Inline (`enamel-ignore`) and next-line (`enamel-ignore-next-line`) suppressions are supported.
 
 ### 3. Optional Unified Multi-Platform Token Compiler
 
@@ -230,12 +271,13 @@ All checks run automatically in [`.github/workflows/enamel-audit.yml`](.github/w
 
 | Verification Check | Command | Result |
 | --- | --- | --- |
-| Unit Tests, Regression & Trigger Eval Sanity | `python3 -m unittest discover -s tests -v` | **21/21 passing** |
+| Unit Tests, Regression & Trigger Eval Sanity | `python3 -m unittest discover -s tests -v` | **22/22 passing** |
 | 12 Starter Palettes (Light + Dark WCAG 2.1 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings · 100/100** |
 | Main Showcase + All 6 Live Worlds + Benchmark `after.html` | `audit.py docs/index.html`, `docs/worlds/`, `docs/benchmark/after.html --strict` | **0 findings · 100/100** |
+| Real-World 5-Page Migration (`docs/studies/smart-email-nexus/`) | `brief.py --check` + `audit.py docs/studies/smart-email-nexus/ --mode web --strict` | **7/7 files · 5/5 routes · 100/100** |
 | Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings · 100/100** |
 | Brief Engine & Multi-Platform Compiler (12 palettes × 6 targets) | `brief.py --write/--check` + `compile_tokens.py` + `audit.py --strict` | **0 findings · 100/100** |
-| Visual Browser QA (`1440×900` desktop + `390×844` mobile) | Live render of `index.html`, `#atelier`, all 6 worlds, and `benchmark/after.html` | **0 broken images · 0px overflow** |
+| Visual Browser QA (`1440×900` desktop + `390×844` mobile) | Live render of `index.html`, `#atelier`, all 6 worlds, `benchmark/after.html`, and all 5 Vellum routes | **0 broken links · 0px overflow** |
 
 ---
 
@@ -277,6 +319,14 @@ enamel/
 │   │   ├── after.html                       # Blind Enamel subagent redesign (100/100)
 │   │   ├── ENAMEL.md                        # Generated persistent project brief
 │   │   └── metrics.json                     # Verified before/after empirical metrics
+│   ├── studies/
+│   │   └── smart-email-nexus/               # Real-world 5-page live site migration (Vellum)
+│   │       ├── ENAMEL.md                    # Brief + 5-route site map contract
+│   │       ├── shell.css / shell.js         # Shared margin spine, 4-col footer & <dialog> flows
+│   │       ├── redesign.html                # Desk + Drafting Sheet + Rhythm + Trust + Rates
+│   │       ├── about.html / contact.html    # Repaired #about, #security & Contact Sales form
+│   │       ├── privacy.html / terms.html    # Repaired /privacy and /terms 404 routes
+│   │       └── original-live.jpg / redesign-live.jpg
 │   ├── assets/                              # Sunlit porcelain, human & world studio imagery
 │   └── screenshots/                         # Verified 1440x900 visual QA & benchmark captures
 ├── skills/

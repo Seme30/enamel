@@ -23,11 +23,13 @@ jobs:
       - name: Verify all 12 starter palettes (WCAG 2.1 AA + OKLCH)
         run: python3 skills/enamel/scripts/audit.py --check-palettes
 
-      - name: Audit main showcase, all 6 worlds & benchmark after.html (strict web mode)
+      - name: Audit main showcase, all 6 worlds, benchmark & 5-page live study (strict web mode)
         run: |
           python3 skills/enamel/scripts/audit.py docs/index.html --mode web --strict
           python3 skills/enamel/scripts/audit.py docs/worlds/ --mode web --strict
           python3 skills/enamel/scripts/audit.py docs/benchmark/after.html --baseline docs/benchmark/before-audit.json --mode web --strict
+          python3 skills/enamel/scripts/brief.py --check docs/studies/smart-email-nexus/ENAMEL.md
+          python3 skills/enamel/scripts/audit.py docs/studies/smart-email-nexus/ --mode web --strict
 
       - name: Audit optional native adapter examples (strict native mode)
         run: python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
