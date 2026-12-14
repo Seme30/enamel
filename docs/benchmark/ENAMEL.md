@@ -39,7 +39,7 @@
   --enamel-frost: #DCE5EE;
   --enamel-slate-mist: #B8C7D6;
 
-  --enamel-font-display: "Instrument Serif", Georgia, serif;
+  --enamel-font-display: "Hanken Grotesk", -apple-system, sans-serif;
   --enamel-font-body: "Manrope", -apple-system, sans-serif;
   --enamel-font-mono: "Red Hat Mono", ui-monospace, monospace;
   --enamel-display-tracking: -0.02em;
@@ -78,12 +78,12 @@
 
 ## Typography (`Alpine Pennant` · `alpine-pennant`)
 
-- **Display:** `"Instrument Serif", Georgia, serif` (weight `400`, tracking `-0.02em`, leading `0.88`, `font-optical-sizing: auto`)
+- **Display:** `"Hanken Grotesk", -apple-system, sans-serif` (weight `300`, tracking `-0.03em`, leading `0.88`)
 - **Body:** `"Manrope", -apple-system, sans-serif` (`1.02rem`, line-height `1.56`, measure `<= 62ch`)
 - **Mono / Coordinates:** `"Red Hat Mono", ui-monospace, monospace` (`font-variant-numeric: tabular-nums`)
 - **Optical Note:** Razor-fine vertical display serif floating over crisp, airy light-weight geometric sans.
-- **Dark-Mode Note:** Keep Instrument Serif at 48px+ on dark slate so condensed stems stay luminous.
-- **Google Fonts:** `https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap`
+- **Dark-Mode Note:** Step display up to 400 on dark slate so thin stems stay visible.
+- **Google Fonts:** `https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..500&family=Manrope:wght@300;400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap`
 
 ---
 

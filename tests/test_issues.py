@@ -176,12 +176,10 @@ class TestIssue3PaletteSpread(_Registries):
 
 
 class TestIssue4TypographyDefaults(_Registries):
-    @open_issue(4)
     def test_serif_display_faces_are_at_most_half_the_pairings(self) -> None:
         serif = [k for k, t in self.typography.items() if generic_family(t["display"]) == "serif"]
         self.assertLessEqual(len(serif), len(self.typography) // 2, serif)
 
-    @open_issue(4)
     def test_overused_ai_default_faces_appear_in_at_most_two_pairings(self) -> None:
         hits = [
             k for k, t in self.typography.items()
@@ -189,7 +187,6 @@ class TestIssue4TypographyDefaults(_Registries):
         ]
         self.assertLessEqual(len(hits), 2, hits)
 
-    @open_issue(4)
     def test_auditor_warns_on_overused_display_face_without_a_brief(self) -> None:
         css = "h1 {\n  font-family: \"Fraunces\", Georgia, serif;\n}\n"
         findings = audit.scan_text(css, "page.css", ".css", "web")
@@ -197,6 +194,14 @@ class TestIssue4TypographyDefaults(_Registries):
             any(audit.RULE_SCOPES.get(f.rule) == "type" for f in findings),
             [f.rule for f in findings],
         )
+
+    def test_overused_display_face_is_quiet_when_the_brief_names_it(self) -> None:
+        css = "h1 {\n  font-family: \"Fraunces\", Georgia, serif;\n}\np { font-family: \"Fraunces\", serif; }\n"
+        contract = {"colors": set(), "fonts": {"fraunces"}, "path": "ENAMEL.md"}
+        named = [f.rule for f in audit.scan_text(css, "page.css", ".css", "web", brief_contract=contract)]
+        bare = [f.rule for f in audit.scan_text(css, "page.css", ".css", "web")]
+        self.assertNotIn("overused-display-font", named)
+        self.assertEqual(bare.count("overused-display-font"), 1)
 
 
 class TestIssue5ReferenceCopyExamples(unittest.TestCase):
