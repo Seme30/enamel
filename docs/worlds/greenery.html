@@ -6,7 +6,7 @@
   <title>Canopy — Living Greenery Civilization · Enamel Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --limestone: #f3f6ee;
@@ -18,13 +18,14 @@
       --clay: #cf663f;
       --water: #3a7b82;
       --hairline: rgba(20, 36, 25, 0.12);
-      --display: "Fraunces", Georgia, serif;
-      --body: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --display: "Spectral", Georgia, serif;
+      --body: "Instrument Sans", -apple-system, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--limestone); }
+    img { height: auto; }
+    html { scroll-behavior: smooth; background: var(--limestone); scroll-padding-top: 88px; scroll-padding-bottom: 128px; }
 
     body {
       background: var(--limestone);
@@ -440,7 +441,7 @@
   <main>
     <section class="valley-hero" id="valley">
       <div class="arch-panorama">
-        <img src="../assets/world-greenery.jpg" alt="Sunlit terraced limestone arches, hanging moss gardens, wooden footbridges, and misty waterfalls" />
+        <img width="1600" height="900" fetchpriority="high" src="../assets/world-greenery.jpg" alt="Sunlit terraced limestone arches, hanging moss gardens, wooden footbridges, and misty waterfalls" />
         <div class="arch-veil">
           <h1>Canopy</h1>
           <p>Limestone arches, gravity-fed waterfalls, and living cedar terraces where architecture grows at the pace of rain.</p>

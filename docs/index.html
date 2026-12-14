@@ -133,9 +133,14 @@
       padding: 0;
     }
 
+    img { height: auto; }
+
     html {
       scroll-behavior: smooth;
       background: var(--ground);
+      scroll-padding-top: 96px;
+      scroll-padding-bottom: 112px;
+
     }
 
     body {
@@ -671,6 +676,11 @@
       box-shadow:
         0 38px 72px -18px var(--umber-deep),
         0 12px 26px -8px var(--umber-soft);
+    }
+
+    .artifact.is-lifted {
+      outline: 2px solid var(--primary);
+      outline-offset: 6px;
     }
 
     .artifact.is-settling {
@@ -1619,6 +1629,9 @@
 
       <figure class="hands-print">
         <img
+          width="1600"
+          height="1600"
+          fetchpriority="high"
           src="assets/enamel-hands.jpg"
           alt="Warm sunlit hands cradling a pearlescent porcelain sculpture beside cobalt and marigold glazed stones"
           loading="eager"
@@ -1627,6 +1640,8 @@
 
       <figure class="smile-print">
         <img
+          width="1194"
+          height="1600"
           src="assets/enamel-smile.jpg"
           alt="Joyful person laughing in golden morning light wearing a cobalt linen shirt before warm marigold tones"
           loading="eager"
@@ -1664,7 +1679,7 @@
               <path d="M8 1.5V14.5M1.5 8H14.5M8 1.5L5.8 3.7M8 1.5L10.2 3.7M8 14.5L5.8 12.3M8 14.5L10.2 12.3M1.5 8L3.7 5.8M1.5 8L3.7 10.2M14.5 8L12.3 5.8M14.5 8L12.3 10.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          <span id="dragBeaconText">Grab &amp; drag any ceramic stone, print, or sheet</span>
+          <span id="dragBeaconText">Drag a piece, or click it and then click where it goes. Arrow keys move a focused piece.</span>
         </div>
 
         <!-- 5 Organic Glazed Ceramic Principle Pieces -->
@@ -1703,6 +1718,8 @@
         <figure class="artifact tiles-print" data-id="tiles">
           <span class="tiles-drag-badge" aria-hidden="true">⋮⋮ drag</span>
           <img
+            width="1600"
+            height="1194"
             src="assets/enamel-tiles.jpg"
             alt="Sunlit hand placing a glazed cobalt ceramic tile among marigold, celadon, coral, and sky tiles"
             loading="lazy"
@@ -1748,7 +1765,7 @@
       <div class="worlds-field">
         <a class="world-portal portal-galactic" href="worlds/galactic.html">
           <div class="portal-media">
-            <img src="assets/world-galactic.jpg" alt="Astrolabe galactic observatory: brushed brass armillary sphere under deep starry mountain night" loading="lazy" />
+            <img width="1600" height="900" src="assets/world-galactic.jpg" alt="Astrolabe galactic observatory: brushed brass armillary sphere under deep starry mountain night" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
@@ -1761,7 +1778,7 @@
 
         <a class="world-portal portal-desert" href="worlds/desert.html">
           <div class="portal-media">
-            <img src="assets/world-desert.jpg" alt="Silt alkali desert: solitary sandstone monolith casting crisp shadow across empty salt flats" loading="lazy" />
+            <img width="1600" height="900" src="assets/world-desert.jpg" alt="Silt alkali desert: solitary sandstone monolith casting crisp shadow across empty salt flats" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
@@ -1774,7 +1791,7 @@
 
         <a class="world-portal portal-greenery" href="worlds/greenery.html">
           <div class="portal-media">
-            <img src="assets/world-greenery.jpg" alt="Canopy greenery civilization: sunlit limestone arches, hanging gardens, wooden bridges, and waterfalls" loading="lazy" />
+            <img width="1600" height="900" src="assets/world-greenery.jpg" alt="Canopy greenery civilization: sunlit limestone arches, hanging gardens, wooden bridges, and waterfalls" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
@@ -1787,7 +1804,7 @@
 
         <a class="world-portal portal-wasteland" href="worlds/wasteland.html">
           <div class="portal-media">
-            <img src="assets/world-wasteland.jpg" alt="Rust wind-citadel: colossal curved Corten steel monoliths and linen condensation sails across a red desert basin" loading="lazy" />
+            <img width="1600" height="900" src="assets/world-wasteland.jpg" alt="Rust wind-citadel: colossal curved Corten steel monoliths and linen condensation sails across a red desert basin" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
@@ -1800,7 +1817,7 @@
 
         <a class="world-portal portal-fathom" href="worlds/fathom.html">
           <div class="portal-media">
-            <img src="assets/world-fathom.jpg" alt="Fathom abyssal trench: riveted bronze bathysphere casting warm tungsten beam onto hydrothermal basalt chimneys" loading="lazy" />
+            <img width="1600" height="900" src="assets/world-fathom.jpg" alt="Fathom abyssal trench: riveted bronze bathysphere casting warm tungsten beam onto hydrothermal basalt chimneys" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
@@ -1813,7 +1830,7 @@
 
         <a class="world-portal portal-cirrus" href="worlds/cirrus.html">
           <div class="portal-media">
-            <img src="assets/world-cirrus.jpg" alt="Cirrus wind monastery: whitewashed cliffside pavilions above morning clouds with cinnabar wind pennants" loading="lazy" />
+            <img width="1600" height="900" src="assets/world-cirrus.jpg" alt="Cirrus wind monastery: whitewashed cliffside pavilions above morning clouds with cinnabar wind pennants" loading="lazy" />
           </div>
           <div class="portal-meta">
             <div>
@@ -1975,8 +1992,10 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
 
       /* Live porcelain specular glint tracks pointer position */
       document.querySelectorAll(".glaze").forEach((el) => {
+        let r = null;
+        el.addEventListener("pointerenter", () => { r = el.getBoundingClientRect(); });
         el.addEventListener("pointermove", (e) => {
-          const r = el.getBoundingClientRect();
+          if (!r || el.classList.contains("is-dragging")) r = el.getBoundingClientRect();
           const x = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
           const y = Math.max(8, Math.min(92, ((e.clientY - r.top) / r.height) * 100));
           el.style.setProperty("--lx", x.toFixed(1) + "%");
@@ -2088,6 +2107,8 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
           const origTop = parseFloat(el.style.top) || 0;
           const baseRot = parseFloat(el.dataset.rot) || 0;
           let didDrag = false;
+          const maxL = Math.max(8, table.clientWidth - el.offsetWidth - 8);
+          const maxT = Math.max(8, table.clientHeight - el.offsetHeight - 8);
 
           function onMove(ev) {
             const dx = ev.clientX - startX;
@@ -2100,8 +2121,6 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
                 dragBeaconText.textContent = "Arrange freely · click Tidy anytime";
               }
             }
-            const maxL = Math.max(8, table.clientWidth - el.offsetWidth - 8);
-            const maxT = Math.max(8, table.clientHeight - el.offsetHeight - 8);
             const nx = Math.max(8, Math.min(maxL, origLeft + dx));
             const ny = Math.max(8, Math.min(maxT, origTop + dy));
             const tilt = Math.max(-9, Math.min(9, baseRot + dx * 0.015));
@@ -2112,6 +2131,7 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
           }
 
           function onUp() {
+            if (!didDrag) setLifted(lifted === el ? null : el);
             el.classList.remove("is-dragging");
             el.style.transform = `rotate(${baseRot.toFixed(1)}deg) scale(1)`;
             el.removeEventListener("pointermove", onMove);
@@ -2122,6 +2142,42 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
           el.addEventListener("pointermove", onMove);
           el.addEventListener("pointerup", onUp);
           el.addEventListener("pointercancel", onUp);
+        });
+      });
+
+      let lifted = null;
+      function setLifted(el) {
+        if (lifted) lifted.classList.remove("is-lifted");
+        lifted = el;
+        if (lifted) lifted.classList.add("is-lifted");
+      }
+
+      function moveTo(el, left, top) {
+        const maxL = Math.max(8, table.clientWidth - el.offsetWidth - 8);
+        const maxT = Math.max(8, table.clientHeight - el.offsetHeight - 8);
+        el.classList.add("is-settling");
+        el.style.left = Math.max(8, Math.min(maxL, left)) + "px";
+        el.style.top = Math.max(8, Math.min(maxT, top)) + "px";
+        setTimeout(() => el.classList.remove("is-settling"), 760);
+      }
+
+      table.addEventListener("click", (e) => {
+        if (!lifted || e.target !== table) return;
+        const r = table.getBoundingClientRect();
+        moveTo(lifted, e.clientX - r.left - lifted.offsetWidth / 2, e.clientY - r.top - lifted.offsetHeight / 2);
+        setLifted(null);
+      });
+
+      const STEP = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      artifacts.forEach((el) => {
+        el.tabIndex = 0;
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") return setLifted(null);
+          const d = STEP[e.key];
+          if (!d || e.target !== el || window.innerWidth <= 860) return;
+          e.preventDefault();
+          const step = e.shiftKey ? 72 : 24;
+          moveTo(el, (parseFloat(el.style.left) || 0) + d[0] * step, (parseFloat(el.style.top) || 0) + d[1] * step);
         });
       });
 

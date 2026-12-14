@@ -862,5 +862,40 @@ class TestIssue38Wcag22AndVitals(unittest.TestCase):
         for needle in ("2.4.11", "2.5.7", "2.5.8", "scroll-padding", "24×24px", "INP ≤ 200ms", "LCP ≤ 2.5s", "CLS ≤ 0.1", "pointermove"):
             self.assertIn(needle, text, needle)
 
+
+class TestShowcaseFollowsOwnGuidance(unittest.TestCase):
+    def rules(self, text: str, contract: dict | None = None) -> set[str]:
+        return {f.rule for f in audit.scan_text(text, "x.css", ".css", "auto", brief_contract=contract)}
+
+    def test_overused_face_is_caught_under_any_variable_name(self) -> None:
+        self.assertIn("overused-display-font", self.rules(':root { --display: "Fraunces", serif; }\n'))
+        self.assertIn("overused-display-font", self.rules(':root { --serif: "Syne", sans-serif; }\nh1 {\n  font-family: var(--serif);\n}\n'))
+        self.assertNotIn("overused-display-font", self.rules(':root { --display: "Spectral", serif; }\n'))
+
+    def test_auto_found_brief_that_names_the_face_quiets_it(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            brief_path = Path(tmp) / "ENAMEL.md"
+            brief_path.write_text('```css\n--enamel-font-display: "Playfair Display", Georgia, serif;\n```\n', encoding="utf-8")
+            contract = audit.preference_contract(brief_path)
+        css = ':root { --font-display: "Playfair Display", serif; }\n'
+        self.assertIn("overused-display-font", self.rules(css))
+        self.assertNotIn("overused-display-font", self.rules(css, contract))
+
+    def test_showcase_pages_meet_wcag22_and_cwv_basics(self) -> None:
+        docs = ROOT / "docs"
+        pages = [docs / "index.html", docs / "slop.html", docs / "benchmark/after.html", *sorted((docs / "worlds").glob("*.html"))]
+        for page in pages + [docs / "studies/smart-email-nexus/shell.css"]:
+            self.assertIn("scroll-padding-top", page.read_text(encoding="utf-8"), page.name)
+        for page in pages:
+            if page.name == "slop.html":
+                continue
+            for tag in re.findall(r"<img\b[^>]*>", page.read_text(encoding="utf-8")):
+                self.assertTrue("width=" in tag and "height=" in tag, f"{page.name}: {tag[:80]}")
+        dial = (docs / "worlds/wasteland.html").read_text(encoding="utf-8")
+        self.assertIn('dial.addEventListener("keydown"', dial)
+        table = (docs / "index.html").read_text(encoding="utf-8")
+        self.assertIn("setLifted", table)
+        self.assertIn('el.addEventListener("keydown"', table)
+
 if __name__ == "__main__":
     unittest.main()
