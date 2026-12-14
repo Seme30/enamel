@@ -679,6 +679,7 @@ def main() -> int:
     parser.add_argument("--routes", help="Comma-separated 'Label:path' site map for multi-page projects/migrations")
     parser.add_argument("--source-url", help="Optional source URL when migrating an existing website")
     parser.add_argument("--write", metavar="PATH", help="Write persistent ENAMEL.md memory file to PATH")
+    parser.add_argument("--force", action="store_true", help="With --write, replace an existing file (the old one is kept as <file>.bak)")
     parser.add_argument("--check", metavar="PATH", help="Validate an existing ENAMEL.md file against registries")
     parser.add_argument("--utility-css", action="store_true", help="Record that this project styles with utility classes (Tailwind); the auditor then skips the utility-wall rule")
     parser.add_argument("--json", action="store_true", help="Emit full recommendation as JSON")
@@ -724,6 +725,17 @@ def main() -> int:
     routes = parse_routes(args.routes)
     if args.write:
         out_path = Path(args.write)
+        if out_path.exists():
+            if not args.force:
+                print(
+                    f"Error: {out_path} already exists; load and honor it instead. "
+                    "Pass --force only if the user wants a fresh brief (the old one is kept as a .bak copy).",
+                    file=sys.stderr,
+                )
+                return 1
+            backup = out_path.with_name(out_path.name + ".bak")
+            backup.write_bytes(out_path.read_bytes())
+            print(f"Kept the previous brief as {backup}")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(render_enamel_md(brief, routes=routes, source_url=args.source_url), encoding="utf-8")
         print(f"Wrote persistent Enamel design memory to {out_path}")

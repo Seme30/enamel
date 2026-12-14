@@ -58,6 +58,7 @@ nature, physical light, and unconstrained space.
    the offline registry (14 WCAG/OKLCH palettes, 10 font pairings, 8 floating
    navigations, 4 material optics profiles) and lock every migrated route, shared
    navigation shell, and editorial footer—never stop at the homepage on a site migration.
+   `--write` refuses to replace an existing `ENAMEL.md`; add `--force` only when the user asks for a fresh brief (the old one is kept as `ENAMEL.md.bak`).
    If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
 3. **Build by Hand:** Compose unconstrained space, non-slop typography,
    sculptural light, and physical motion. Write handwritten CSS unless
