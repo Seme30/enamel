@@ -28,6 +28,13 @@ TYPOGRAPHY_PATH = DATA_DIR / "typography.json"
 SUBJECT_LIMIT = 240
 
 
+def parse_meta(text: str) -> dict[str, str] | None:
+    line = re.search(r"enamel-meta:([^\n]*)", text, re.I)
+    if not line:
+        return None
+    return {k.lower(): v.lower() for k, v in re.findall(r"(\w+)=([^\s`]+)", line.group(1))}
+
+
 def read_text_any(path: Path) -> str:
     raw = path.read_bytes()
     if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
@@ -402,27 +409,63 @@ def render_css_block(p: dict, t: dict, m: dict) -> str:
     return "\n".join(lines)
 
 
+def split_route(item: str) -> tuple[str, str]:
+    scheme = re.search(r"[A-Za-z][\w+.-]*://", item)
+    cut = item.rfind(":", 0, scheme.start()) if scheme else item.rfind(":")
+    if cut <= 0:
+        return item, item
+    return item[:cut].strip(), item[cut + 1:].strip()
+
+
+def looks_like_path(chunk: str) -> bool:
+    return "/" in chunk or bool(re.search(r"\.\w{2,5}(?:[#?]|$)", chunk))
+
+
 def parse_routes(raw: str | None) -> list[tuple[str, str]]:
-    """Parse --routes 'Home:index.html, About:about.html' into (label, target) pairs."""
+    """Parse --routes 'Home:index.html, About:about.html' into (label, target) pairs.
+
+    Split on commas; `\\,` keeps a literal comma. A piece with no colon that is not a path joins the
+    next piece's label ("About, Us:about.html") or, at the end, the previous target ("x.com/a,b").
+    The label ends at the last colon, or the colon before a URL scheme.
+    """
     if not raw:
         return []
+    chunks = [c.replace("\0", ",") for c in raw.replace("\\,", "\0").split(",")]
+    items: list[str] = []
+    carry = ""
+    for i, chunk in enumerate(chunks):
+        piece = (carry + "," + chunk) if carry else chunk
+        carry = ""
+        if ":" not in piece and not looks_like_path(piece.strip()):
+            if i + 1 < len(chunks):
+                carry = piece
+                continue
+            if items:
+                items[-1] += "," + piece
+                continue
+        if piece.strip():
+            items.append(piece)
     routes: list[tuple[str, str]] = []
-    for chunk in raw.split(","):
-        item = chunk.strip()
-        if not item:
+    seen: set[str] = set()
+    for item in items:
+        label, target = split_route(item.strip())
+        label = label.replace("`", "").strip()
+        target = target.replace("`", "").strip()
+        if not target or target in seen:
             continue
-        if ":" in item:
-            label, target = item.split(":", 1)
-            routes.append((label.strip(), target.strip()))
-        else:
-            routes.append((item, item))
+        seen.add(target)
+        routes.append((label or target, target))
     return routes
+
+
+def table_cell(text: str) -> str:
+    return text.replace("|", "\\|")
 
 
 def render_site_map(routes: list[tuple[str, str]] | None, source_url: str | None) -> str:
     site_map_section = ""
     if routes or source_url:
-        rows = "\n".join(f"| {label} | `{target}` | Shared nav + full editorial footer |" for label, target in (routes or []))
+        rows = "\n".join(f"| {table_cell(label)} | `{table_cell(target)}` | Shared nav + full editorial footer |" for label, target in (routes or []))
         source_line = f"- **Migration Source:** `{source_url}`\n" if source_url else ""
         table_block = (
             "\n| Route / Page | File / Path | Shell Contract |\n"
@@ -605,20 +648,29 @@ python3 <enamel>/scripts/audit.py . --brief ./ENAMEL.md --mode auto --strict
 """
 
 
-def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: dict) -> int:
+def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: dict, optics: dict | None = None) -> int:
+    if optics is None:
+        optics = load_registries()[1]
     if not path.is_file():
         print(f"Error: {path} not found.", file=sys.stderr)
         return 2
     text = read_text_any(path)
-    m = re.search(r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)\s+navigation=([a-z0-9-]+)\s+motion=([a-z0-9-]+)", text)
-    if not m:
+    meta = parse_meta(text)
+    if meta is None:
         print(f"Warning: {path} is missing an `enamel-meta:` header line.", file=sys.stderr)
         return 1
-    pal_k, typ_k, nav_k, mot_k = m.groups()
+    missing = [k for k in ("palette", "typography", "navigation", "motion") if k not in meta]
+    if missing:
+        print(f"ENAMEL.md error: the enamel-meta line is missing {', '.join(k + '=' for k in missing)}", file=sys.stderr)
+        return 1
+    pal_k, typ_k, nav_k, mot_k = meta["palette"], meta["typography"], meta["navigation"], meta["motion"]
     errors: list[str] = []
-    util = re.search(r"enamel-meta:[^`\n]*\butility_css=(\S*?)(?=[`\s]|$)", text)
-    if util and util.group(1) not in ("true", "false"):
-        errors.append(f"utility_css must be true or false, not '{util.group(1)}'")
+    if "utility_css" in meta and meta["utility_css"] not in ("true", "false"):
+        errors.append(f"utility_css must be true or false, not '{meta['utility_css']}'")
+    if mot_k != "custom" and mot_k not in optics:
+        errors.append(f"Unknown motion '{mot_k}'")
+    if "## 5-Line Creative Brief" not in text:
+        errors.append("Missing the '## 5-Line Creative Brief' section")
     if pal_k != "custom" and pal_k not in palettes:
         errors.append(f"Unknown palette '{pal_k}'")
     if typ_k != "custom" and typ_k not in typography:
@@ -633,8 +685,8 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
     site_map_match = re.search(r"## Site Map & Shared Shell\b(.*?)(?:\n## |\Z)", text, flags=re.S)
     verified_routes = 0
     if site_map_match:
-        for row_target in re.findall(r"^\|\s*[^|]+\|\s*`([^`]+)`\s*\|", site_map_match.group(1), flags=re.M):
-            clean = row_target.split("#", 1)[0].split("?", 1)[0].strip()
+        for row_target in re.findall(r"^\|\s*(?:[^|\\]|\\.)+\|\s*`([^`]+)`\s*\|", site_map_match.group(1), flags=re.M):
+            clean = row_target.replace("\\|", "|").split("#", 1)[0].split("?", 1)[0].strip()
             if clean.lower().endswith((".html", ".htm")) and not re.match(r"^(?:https?:|/|#)", clean):
                 verified_routes += 1
                 if not (path.parent / clean).is_file():
@@ -711,7 +763,7 @@ def main() -> int:
     palettes, optics, typography, navigations = load_registries()
 
     if args.check:
-        return check_enamel_md(Path(args.check), palettes, typography, navigations)
+        return check_enamel_md(Path(args.check), palettes, typography, navigations, optics)
 
     if args.list:
         print(f"Palettes ({len(palettes)} WCAG/OKLCH verified):")

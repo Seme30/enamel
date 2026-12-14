@@ -85,6 +85,13 @@ class Finding:
 
 # ── Pure-Python sRGB -> OKLCH & WCAG 2.1 Math ─────────────────────────────────
 
+def parse_meta(text: str) -> dict[str, str] | None:
+    line = re.search(r"enamel-meta:([^\n]*)", text, re.I)
+    if not line:
+        return None
+    return {k.lower(): v.lower() for k, v in re.findall(r"(\w+)=([^\s`]+)", line.group(1))}
+
+
 def read_text_any(path: Path) -> str:
     raw = path.read_bytes()
     if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
@@ -524,9 +531,9 @@ def load_brief_contract(brief_path: Path) -> dict:
             if name and name not in GENERIC_FONTS:
                 fonts.add(name)
 
-    meta = re.search(r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)", text)
-    if meta and DEFAULT_PALETTES.is_file():
-        pal_k, typ_k = meta.groups()
+    meta = parse_meta(text) or {}
+    if "palette" in meta and "typography" in meta and DEFAULT_PALETTES.is_file():
+        pal_k, typ_k = meta["palette"], meta["typography"]
         try:
             pal_doc = json.loads(DEFAULT_PALETTES.read_text(encoding="utf-8")).get("palettes", {})
             if pal_k in pal_doc:
@@ -555,8 +562,7 @@ def load_brief_contract(brief_path: Path) -> dict:
 
 
 def brief_utility_css(text: str) -> bool:
-    m = re.search(r"enamel-meta:[^`\n]*\butility_css=(true|false)\b", text)
-    return bool(m and m.group(1) == "true")
+    return (parse_meta(text) or {}).get("utility_css") == "true"
 
 
 def find_project_brief(target: Path) -> Path | None:
@@ -1449,6 +1455,13 @@ def collect_files(target: Path) -> list[Path]:
     return sorted(files)
 
 
+def usage_error(args: argparse.Namespace, target: str, message: str) -> int:
+    print(f"Error: {message}", file=sys.stderr)
+    if args.json:
+        print(json.dumps({"target": target, "error": message, "findings": []}, indent=2))
+    return 2
+
+
 def main() -> int:
     use_safe_console()
     parser = argparse.ArgumentParser(description="Audit source files and pigment studies against Enamel rules.")
@@ -1480,8 +1493,7 @@ def main() -> int:
     if args.brief:
         bp = Path(args.brief)
         if not bp.is_file():
-            print(f"Error: brief file {bp} not found.", file=sys.stderr)
-            return 2
+            return usage_error(args, args.target or "", f"brief file {bp} not found.")
         brief_contract = load_brief_contract(bp)
     elif args.target and args.target != "-" and not args.check_palettes:
         found = find_project_brief(Path(args.target))
@@ -1507,16 +1519,14 @@ def main() -> int:
         target = Path(args.target).resolve()
         target_label = str(target)
         if not target.exists():
-            print(f"Error: {target} does not exist.", file=sys.stderr)
-            return 2
+            return usage_error(args, target_label, f"{target} does not exist.")
         files = collect_files(target)
         if not files:
-            print(
-                f"Error: No supported source files found at {target} "
-                f"(supported: {', '.join(sorted(SOURCE_EXTS))}).",
-                file=sys.stderr,
+            return usage_error(
+                args,
+                target_label,
+                f"No supported source files found at {target} (supported: {', '.join(sorted(SOURCE_EXTS))}).",
             )
-            return 2
         files_scanned = len(files)
         for f in files:
             findings.extend(scan_file(f, target, args.mode, brief_contract=brief_contract, scopes=scopes))
