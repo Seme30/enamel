@@ -60,8 +60,9 @@ nature, physical light, and unconstrained space.
    navigation shell, and editorial footer—never stop at the homepage on a site migration.
    If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
 3. **Build by Hand:** Compose unconstrained space, non-slop typography,
-   sculptural light, and physical motion—skip Tailwind utility walls on
-   expressive web work.
+   sculptural light, and physical motion. Write handwritten CSS unless
+   `ENAMEL.md` sets `utility_css=true` (the user asked for Tailwind, or the
+   codebase already uses it); see [adapters/web-css.md](./adapters/web-css.md).
 4. **Audit Against Real AI Slop:**
    ```bash
    python3 <enamel>/scripts/audit.py <target-dir>

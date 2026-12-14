@@ -41,10 +41,11 @@ Do not apply them to backend APIs, database migrations, DevOps, or non-UI logic.
 
 ## 1. Persistent Project Memory (`ENAMEL.md`)
 - If `ENAMEL.md` exists at the repository root, load and honor its palette, typography, floating navigation, and motion contract.
+- Honor its `utility_css` setting: handwritten CSS when `false` (the default); tidy Tailwind built on the brief's tokens when `true`.
 - For new work, define a 5-Line Creative Brief (Posture, Physical Metaphor, Spatial Architecture, Light & Pigment, Copy Cut) before writing UI code.
 
 ## 2. Unconstrained Space & Floating Navigation
-- Never default to stacked horizontal marketing stripes or identical 3-column Tailwind card grids.
+- Never default to stacked horizontal marketing stripes or identical 3-column card grids.
 - Treat the viewport as a physical room, studio table, or horizon using Z-depth, overlap, asymmetric negative space (45–60% calm ground), and floating/non-topbar navigation (`floating-pebbles`, `orbital-compass`, `margin-spine`, `botanical-dock`, `quiet-rail`, `corten-louvers`, `depth-wire`, `catenary-pennants`).
 - Collapse freeform desktop spaces cleanly into uncluttered touch stacks below `860px`; use `100svh`/`100dvh` and `env(safe-area-inset-bottom)`.
 
