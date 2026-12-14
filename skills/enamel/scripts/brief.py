@@ -25,6 +25,14 @@ PALETTES_PATH = DATA_DIR / "palettes.json"
 TYPOGRAPHY_PATH = DATA_DIR / "typography.json"
 
 
+SUBJECT_LIMIT = 240
+
+
+def clean_subject(prompt: str) -> str:
+    text = re.sub(r"[#`<>|*_\[\]\\]", "", " ".join(prompt.split())).strip()
+    return text if len(text) <= SUBJECT_LIMIT else text[:SUBJECT_LIMIT].rstrip() + "…"
+
+
 LEGACY_TODO_RE = re.compile(r"^\s*- \*\*(?!Subject:)[^*\n]+:\*\* TODO\b|^\s*- TODO:|^\s*--enamel-[a-z-]+: TODO;", re.M)
 
 
@@ -446,7 +454,7 @@ def render_enamel_md(
 {bespoke_note}
 ## 5-Line Creative Brief
 
-- **Subject:** {b['prompt']}
+- **Subject:** {clean_subject(b['prompt'])}
 - **Posture:** {b['posture']}
 - **Physical Metaphor:** {b['metaphor']}
 - **Spatial Architecture:** {b['space']} (see `references/space.md` — never fall back to stacked rectangular card grids)
@@ -525,7 +533,7 @@ def render_open_enamel_md(b: dict, site_map_section: str) -> str:
 
 ## 5-Line Creative Brief
 
-- **Subject:** {b['prompt']}
+- **Subject:** {clean_subject(b['prompt'])}
 - **Audience & Job:** TODO(enamel): who arrives, and what they need to do or find
 - **Posture:** {b['posture'] or 'TODO(enamel): Expressive or Instrumental · Sculptural/Tactile or Crisp/Quiet, from the audience'}
 - **Reference World:** TODO(enamel): a real place, object, or document this audience already trusts
