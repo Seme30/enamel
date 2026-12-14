@@ -73,7 +73,7 @@ nature, physical light, and unconstrained space.
 | When You Need To… | Load / Run |
 | --- | --- |
 | Translate plain user words into a 5-Line Brief | [references/interpret.md](./references/interpret.md) · `./scripts/brief.py` |
-| Choose an unconstrained spatial architecture (7 topologies) | [references/space.md](./references/space.md) |
+| Choose a spatial architecture (8 topologies) | [references/space.md](./references/space.md) |
 | Pick a floating / non-topbar navigation paradigm (8 patterns) | [data/navigations.json](./data/navigations.json) |
 | Calibrate 60/25/12/3 mineral pigment & porcelain optical light | [references/color.md](./references/color.md) · [data/palettes.json](./data/palettes.json) |
 | Pair non-slop display/body/mono type & optical sizing | [references/typography.md](./references/typography.md) · [data/typography.json](./data/typography.json) |

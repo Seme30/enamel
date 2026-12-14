@@ -254,11 +254,19 @@ class TestIssue6CraftVocabulary(_Registries):
 
 
 class TestIssue7ConventionalLayouts(_Registries):
-    @open_issue(7)
     def test_trust_driven_subjects_never_get_novelty_layouts(self) -> None:
         for prompt in TRUST_PROMPTS:
             with self.subTest(prompt=prompt):
                 self.assertNotIn(self.recommend(prompt).get("space"), NOVELTY_SPACES)
+
+    def test_exploratory_subjects_keep_their_interactive_space(self) -> None:
+        for prompt, space in [
+            ("astronomy observatory", "Orbital / Constellation Field"),
+            ("ceramics portfolio", "Sunlit Atelier Table"),
+            ("natural history museum", "Pannable Specimen Wall"),
+        ]:
+            with self.subTest(prompt=prompt):
+                self.assertEqual(self.recommend(prompt)["space"], space)
 
 
 class TestIssue8AuditorGaps(_Registries):

@@ -134,9 +134,23 @@ def score_entry(
     return round(score, 2), unique_matched
 
 
+EXPRESSIVE_WORDS = {"showcase", "monograph", "exhibition", "gallery", "editorial", "cinema", "world"}
+EXPLORATORY_WORDS = EXPRESSIVE_WORDS | {
+    "portfolio", "museum", "game", "toy", "interactive", "experimental", "art", "artist",
+    "story", "storytelling", "immersive", "installation", "studio", "observatory", "planetarium", "photography",
+}
+NOVELTY_SPACES = {
+    "Sunlit Atelier Table",
+    "Orbital / Constellation Field",
+    "Pinned Spatial Journey",
+    "Pannable Specimen Wall",
+    "Diagonal Ribbon & Horizon Drift",
+}
+
+
 def detect_posture(exact_words: set[str], pairing: dict) -> tuple[str, bool]:
     utility_hits = exact_words & UTILITY_WORDS
-    is_expressive_override = bool(exact_words & {"showcase", "monograph", "exhibition", "gallery", "editorial", "cinema", "world"})
+    is_expressive_override = bool(exact_words & EXPRESSIVE_WORDS)
     if utility_hits and not is_expressive_override:
         return "Instrumental · Crisp/Quiet", True
     return pairing.get("posture", "Expressive · Sculptural"), False
@@ -265,6 +279,8 @@ def recommend_brief(
     nav = navigations[nav_key]
 
     space = "Quiet Workbench" if is_utility_workspace else pal.get("recommended_space", "Z-Plane Editorial Collage")
+    if space in NOVELTY_SPACES and not exact_words & EXPLORATORY_WORDS:
+        space = "Editorial Sections"
     motion_key = pal.get("recommended_motion", "porcelain")
     motion = optics[motion_key]
 
@@ -499,7 +515,7 @@ def render_open_enamel_md(b: dict, site_map_section: str) -> str:
 - **Audience & Job:** TODO: who arrives, and what they need to do or find
 - **Posture:** {b['posture'] or 'TODO: Expressive or Instrumental · Sculptural/Tactile or Crisp/Quiet, from the audience'}
 - **Reference World:** TODO: a real place, object, or document this audience already trusts
-- **Spatial Architecture:** {b['space'] or 'TODO: from references/space.md, or a conventional layout done well'}
+- **Spatial Architecture:** {b['space'] or 'TODO: Editorial Sections or Quiet Workbench unless the subject is something people come to explore (see references/space.md)'}
 - **Copy Cut:** {b['copy_cut']}
 
 Nearest registry palettes (reference only, not chosen): {nearest}
