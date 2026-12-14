@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -133,8 +134,8 @@ class TestIssue2ZeroSignalFallback(_Registries):
             filled = path.read_text(encoding="utf-8")
             values = iter(["#F4F5F7", "#FFFFFF", "#1B2430", "#4A5563", "#D5D9E0", "#23395B", "#FFFFFF", "#9E2A2B", "#FFFFFF",
                            '"Source Serif 4", Georgia, serif', '"Source Sans 3", system-ui, sans-serif', "ui-monospace, monospace"])
-            filled = re.sub(r"(--enamel-[a-z-]+): TODO;", lambda m: f"{m.group(1)}: {next(values)};", filled)
-            filled = re.sub(r"TODO[^\n]*", "Clients in a hard week; book a consult", filled)
+            filled = re.sub(r"(--enamel-[a-z-]+): TODO\(enamel\);", lambda m: f"{m.group(1)}: {next(values)};", filled)
+            filled = re.sub(r"TODO\(enamel\)[^\n]*", "Clients in a hard week; book a consult", filled)
             path.write_text(filled, encoding="utf-8")
             self.assertEqual(brief.check_enamel_md(path, self.palettes, self.typography, self.navigations), 0)
 
@@ -432,6 +433,31 @@ class TestIssue26InstalledScriptPaths(unittest.TestCase):
             self.assertFalse((enamel / "ENAMEL.md").exists())
             self.assertEqual(run(str(enamel / "scripts/brief.py"), "--check", "./ENAMEL.md").returncode, 0)
             self.assertIn(run(str(enamel / "scripts/audit.py"), ".", "--brief", "./ENAMEL.md").returncode, (0, 1))
+
+
+class TestIssue27TodoInPrompt(unittest.TestCase):
+    def brief(self, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(ROOT / "skills/enamel/scripts/brief.py"), *args], capture_output=True, text=True)
+
+    def test_todo_in_the_prompt_does_not_block_check(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for prompt in ("a TODO list app for ceramic studio potters", "TODO tracker for a zzqx frobnicate"):
+                path = str(Path(tmp) / "ENAMEL.md")
+                self.assertEqual(self.brief(prompt, "--write", path).returncode, 0)
+                text = Path(path).read_text(encoding="utf-8")
+                filled = re.sub(r"^(\s*(?:- |--enamel-).*?)TODO\(enamel\)[^\n;]*", r"\1filled from the subject", text, flags=re.M)
+                result = self.brief("--check", path)
+                self.assertEqual(result.returncode, 0 if filled == text else 1, prompt)
+                Path(path).write_text(filled, encoding="utf-8")
+                self.assertEqual(self.brief("--check", path).returncode, 0, self.brief("--check", path).stderr)
+
+    def test_legacy_open_brief_fields_still_block_check(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ENAMEL.md"
+            self.assertEqual(self.brief("zzqx frobnicate", "--write", str(path)).returncode, 0)
+            legacy = path.read_text(encoding="utf-8").replace("TODO(enamel)", "TODO")
+            path.write_text(legacy, encoding="utf-8")
+            self.assertEqual(self.brief("--check", str(path)).returncode, 1)
 
 if __name__ == "__main__":
     unittest.main()

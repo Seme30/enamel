@@ -25,6 +25,9 @@ PALETTES_PATH = DATA_DIR / "palettes.json"
 TYPOGRAPHY_PATH = DATA_DIR / "typography.json"
 
 
+LEGACY_TODO_RE = re.compile(r"^\s*- \*\*(?!Subject:)[^*\n]+:\*\* TODO\b|^\s*- TODO:|^\s*--enamel-[a-z-]+: TODO;", re.M)
+
+
 def enamel_dir_hint() -> str:
     root = Path(__file__).resolve().parent.parent
     try:
@@ -166,10 +169,10 @@ def detect_posture(exact_words: set[str], pairing: dict) -> tuple[str, bool]:
 
 
 OPEN_HINT = (
-    "No registry preset fits this subject, so none was chosen. Fill every TODO in ENAMEL.md "
+    "No registry preset fits this subject, so none was chosen. Fill every field in ENAMEL.md still marked TODO "
     "from the subject itself: who uses it, what they already trust, and what they came to do. "
     "Do not borrow a preset just because it is the first one listed. "
-    "`brief.py --check ENAMEL.md` fails until every TODO is filled."
+    "`brief.py --check ENAMEL.md` fails until every such field is filled."
 )
 
 
@@ -506,10 +509,10 @@ def render_open_enamel_md(b: dict, site_map_section: str) -> str:
     n = b["navigation"]
     typo_key = b["typography_key"] or "custom"
     nav_key = b["navigation_key"] or "custom"
-    display = t["display"] if t else "TODO"
-    body = t["body"] if t else "TODO"
-    mono = t["mono"] if t else "TODO"
-    nav_line = f"`{n['name']}` ({nav_key}): {n['anchor']}" if n else "TODO: how people move between pages, sized to the site (a plain top bar is fine)"
+    display = t["display"] if t else "TODO(enamel)"
+    body = t["body"] if t else "TODO(enamel)"
+    mono = t["mono"] if t else "TODO(enamel)"
+    nav_line = f"`{n['name']}` ({nav_key}): {n['anchor']}" if n else "TODO(enamel): how people move between pages, sized to the site (a plain top bar is fine)"
     nearest = ", ".join(f"`{r['palette']}`" for r in b["runners_up"]) or "none"
     return f"""# ENAMEL.md — Project Design Memory
 
@@ -523,10 +526,10 @@ def render_open_enamel_md(b: dict, site_map_section: str) -> str:
 ## 5-Line Creative Brief
 
 - **Subject:** {b['prompt']}
-- **Audience & Job:** TODO: who arrives, and what they need to do or find
-- **Posture:** {b['posture'] or 'TODO: Expressive or Instrumental · Sculptural/Tactile or Crisp/Quiet, from the audience'}
-- **Reference World:** TODO: a real place, object, or document this audience already trusts
-- **Spatial Architecture:** {b['space'] or 'TODO: Editorial Sections or Quiet Workbench unless the subject is something people come to explore (see references/space.md)'}
+- **Audience & Job:** TODO(enamel): who arrives, and what they need to do or find
+- **Posture:** {b['posture'] or 'TODO(enamel): Expressive or Instrumental · Sculptural/Tactile or Crisp/Quiet, from the audience'}
+- **Reference World:** TODO(enamel): a real place, object, or document this audience already trusts
+- **Spatial Architecture:** {b['space'] or 'TODO(enamel): Editorial Sections or Quiet Workbench unless the subject is something people come to explore (see references/space.md)'}
 - **Copy Cut:** {b['copy_cut']}
 
 Nearest registry palettes (reference only, not chosen): {nearest}
@@ -539,15 +542,15 @@ Nearest registry palettes (reference only, not chosen): {nearest}
 
 ```css
 :root {{
-  --enamel-ground: TODO;
-  --enamel-paper: TODO;
-  --enamel-ink: TODO;
-  --enamel-muted: TODO;
-  --enamel-hairline: TODO;
-  --enamel-anchor: TODO;
-  --enamel-on-anchor: TODO;
-  --enamel-accent: TODO;
-  --enamel-on-accent: TODO;
+  --enamel-ground: TODO(enamel);
+  --enamel-paper: TODO(enamel);
+  --enamel-ink: TODO(enamel);
+  --enamel-muted: TODO(enamel);
+  --enamel-hairline: TODO(enamel);
+  --enamel-anchor: TODO(enamel);
+  --enamel-on-anchor: TODO(enamel);
+  --enamel-accent: TODO(enamel);
+  --enamel-on-accent: TODO(enamel);
 
   --enamel-font-display: {display};
   --enamel-font-body: {body};
@@ -565,7 +568,7 @@ Nearest registry palettes (reference only, not chosen): {nearest}
 
 ## Motion
 
-- **Curves & durations:** TODO: quick and quiet for tools, slower only where it means something
+- **Curves & durations:** TODO(enamel): quick and quiet for tools, slower only where it means something
 - **Guardrails:** Never use `transition: all`, never scale in from `scale(0)`, gate hover transforms with `@media (hover: hover) and (pointer: fine)`, keep `>= 44x44px` tap targets, provide `:focus-visible` rings, and honor `@media (prefers-reduced-motion: reduce)`.{site_map_section}
 
 ---
@@ -598,7 +601,7 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
         errors.append(f"Unknown typography '{typ_k}'")
     if nav_k != "custom" and nav_k not in navigations:
         errors.append(f"Unknown navigation '{nav_k}'")
-    todos = len(re.findall(r"\bTODO\b", text))
+    todos = len(re.findall(r"TODO\(enamel\)", text)) + len(LEGACY_TODO_RE.findall(text))
     if todos:
         errors.append(f"Open brief still has {todos} TODO field(s); fill them from the subject")
 
@@ -634,7 +637,7 @@ def render_terminal(b: dict) -> str:
             "Palette & Type: derive from the subject (no preset chosen)",
             f"Nearest:        {nearest} (reference only)",
             f"\n{b['bespoke_hint']}",
-            "\nTip: pass --write ./ENAMEL.md, fill every TODO, then run --check.",
+            "\nTip: pass --write ./ENAMEL.md, fill every TODO(enamel) marker, then run --check.",
         ])
     p = b["palette"]
     t = b["typography"]
