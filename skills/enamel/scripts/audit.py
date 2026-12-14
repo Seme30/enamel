@@ -185,6 +185,18 @@ NOISE_OVERLAY_RE = re.compile(r"feTurbulence|url\([^)\n]*(?:noise|grain)[^)\n]*\
 BACKDROP_BLUR_RE = re.compile(r"backdrop-filter\s*:\s*[^;\n]*blur|\bbackdrop-blur(?:-\w+)?\b", re.I)
 
 
+EMOJI_ICON_RE = re.compile(
+    r"<(?:h[1-6]|button|li|a|summary)\b[^>]*>\s*(?:<span\b[^>]*>\s*)?"
+    r"(?![\u2605\u2606\u2713-\u2718\u2192])[\U0001F300-\U0001FAFF\u2600-\u27BF]"
+)
+ICON_HEADING_RE = re.compile(
+    r"(?:</svg>|<i\b[^>]*>\s*</i>|<[A-Z]\w*\b[^>]*/>)\s*(?:</(?:div|span)>\s*)?<h[2-4]\b"
+)
+CARD_KIT_RE = re.compile(r"\brounded-(?:xl|2xl|3xl)\b[^\"'`]*\bshadow(?:-(?:sm|md|lg|xl|2xl))?\b|\bshadow(?:-(?:sm|md|lg|xl|2xl))?\b[^\"'`]*\brounded-(?:xl|2xl|3xl)\b")
+SECTION_NUMBER_RE = re.compile(r">\s*0([1-9])\s*(?:[./\u2014\u2013-]+\s*)?</\w+>\s*(?:<[^>]+>\s*)*?<h[1-6]\b|<h[1-6]\b[^>]*>\s*0([1-9])\s*[./\u2014\u2013-]", re.S)
+LINK_RE = re.compile(r"<a\b[^>]*>(.*?)</a>", re.S | re.I)
+
+
 def is_cream(hex_color: str) -> bool:
     rgb = parse_hex(hex_color)
     if rgb is None:
@@ -474,6 +486,30 @@ COPY_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
         "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom).",
     ),
+    (
+        "ai-buzzword-word",
+        "warning",
+        re.compile(
+            r"\b(?:empower(?:s|ed|ing)?|elevates?|elevated|effortless|seamless(?:ly)?|next-gen|ai-powered|"
+            r"hyper-personali[sz]ed|cutting-edge|unprecedented|game-changing|unlock (?:your|the|new|a)|transform your)\b",
+            re.I,
+        ),
+        "Marketing buzzword from the enamel-copy ban list; say what the thing does.",
+        "Replace the word with the concrete action or result it stands for, or delete it.",
+    ),
+    (
+        "fake-social-proof",
+        "warning",
+        re.compile(
+            r"★★★★★|\b(?:trusted|loved|used|chosen) by (?:over |more than )?[\d,.]+\s*[km]?\+?\s*"
+            r"(?:teams|companies|customers|users|developers|businesses|people|creators|brands)\b|"
+            r"\b(?:join|joined by) (?:over |more than )?[\d,.]+\s*[km]?\+?\s*(?:teams|companies|customers|users|developers|businesses|creators)\b|"
+            r"\btrusted by (?:the world's|leading|top|thousands|millions|teams at|industry)\b",
+            re.I,
+        ),
+        "Unsourced social proof (star rows, 'trusted by 500+ teams') reads as fabricated.",
+        "Show real, attributable testimonials or logos you have permission to use, or remove the line.",
+    ),
 ]
 
 RULE_SCOPES: dict[str, str] = {
@@ -503,6 +539,13 @@ RULE_SCOPES: dict[str, str] = {
     "bounce-easing": "motion",
     "marquee-no-pause": "motion",
     "house-default-stack": "color",
+    "ai-buzzword-word": "copy",
+    "fake-social-proof": "copy",
+    "emoji-icon": "copy",
+    "icon-card-grid": "visual",
+    "uniform-radius-shadow": "visual",
+    "numbered-section-markers": "copy",
+    "arrow-link-suffix": "copy",
     "noise-overlay": "visual",
     "glass-everywhere": "visual",
     "code-eyebrow": "copy",
@@ -1133,6 +1176,77 @@ def scan_text(
                     "Grain or noise overlay detected; texture laid over every page is a common AI tell.",
                     noise.group(0)[:120],
                     "Drop it unless the subject is itself printed or paper (a letterpress, a zine, an archive).",
+                )
+            )
+        for idx, line in enumerate(lines, 1):
+            emoji = EMOJI_ICON_RE.search(line)
+            if emoji:
+                findings.append(
+                    Finding(
+                        rel,
+                        idx,
+                        "emoji-icon",
+                        "warning",
+                        "Emoji used as an icon in a heading, button, link or list item.",
+                        line.strip()[:120],
+                        "Drop the emoji or use one drawn icon set consistently; let the words carry the meaning.",
+                    )
+                )
+        def line_of(pos: int) -> int:
+            return full_text.count("\n", 0, pos) + 1
+
+        icon_heads = list(ICON_HEADING_RE.finditer(full_text))
+        if len(icon_heads) >= 3:
+            findings.append(
+                Finding(
+                    rel,
+                    line_of(icon_heads[0].start()),
+                    "icon-card-grid",
+                    "warning",
+                    f"An icon sits directly above {len(icon_heads)} headings: the stock icon-title-blurb feature card.",
+                    icon_heads[0].group(0)[:120],
+                    "Lead with the content itself (a photo, a number, the real example) or drop the icons.",
+                )
+            )
+        kits = list(CARD_KIT_RE.finditer(full_text))
+        if len(kits) >= 6:
+            findings.append(
+                Finding(
+                    rel,
+                    line_of(kits[0].start()),
+                    "uniform-radius-shadow",
+                    "warning",
+                    f"The same large radius plus shadow appears on {len(kits)} elements; every surface looks like the same card.",
+                    kits[0].group(0)[:120],
+                    "Vary surfaces by role: hairlines for lists, flat grounds for sections, elevation only for things that float.",
+                )
+            )
+        numbers = [int(m.group(1) or m.group(2)) for m in SECTION_NUMBER_RE.finditer(full_text)]
+        if numbers and (len(numbers) < 3 or numbers != list(range(1, len(numbers) + 1))):
+            first = SECTION_NUMBER_RE.search(full_text)
+            findings.append(
+                Finding(
+                    rel,
+                    line_of(first.start()),
+                    "numbered-section-markers",
+                    "warning",
+                    "01/02-style markers on headings that are not a real step-by-step sequence.",
+                    first.group(0)[:120],
+                    "Number only real ordered steps (three or more, in order); otherwise drop the numbers.",
+                )
+            )
+        links = [m for m in LINK_RE.finditer(full_text)]
+        arrows = [m for m in links if re.search(r"(?:\u2192|&rarr;|->)\s*(?:<[^>]+>\s*)*$", m.group(1).strip())]
+        if len(arrows) >= 3 and len(arrows) * 5 >= len(links) * 3:
+            findings.append(
+                Finding(
+                    rel,
+                    line_of(arrows[0].start()),
+                    "arrow-link-suffix",
+                    "warning",
+                    f"{len(arrows)} of {len(links)} links end in an arrow; the arrow stops meaning anything.",
+                    arrows[0].group(0)[:120],
+                    "Keep an arrow only where it means 'leaves this page' or 'next step'; plain links elsewhere.",
                 )
             )
         blurs = list(BACKDROP_BLUR_RE.finditer(full_text))

@@ -29,6 +29,8 @@ A focused copywriting and naming lens for `enamel`. Use it whenever an interface
    - Button or action label: 1–3 concrete verbs (`Order a loaf`, `Open kiln`, `Press leaf`).
    - Empty state: 1 honest sentence + 1 action.
    - Decorative `// EYEBROW` tags above headings: **0**.
+   - Social proof: only real, attributable quotes or logos. No star rows or "trusted by 10,000+ teams".
+   - Emoji as icons in headings, buttons or links: **0**.
 3. **Never narrate the obvious.** If the button reads `Save`, do not add *"Click here to securely save your progress to the cloud."*
 4. **Ban AI buzzwords and hype.** Delete `seamless`, `elevate`, `unlock`, `empower`, `next-gen`, `effortless`, `AI-powered`, `hyper-personalized`, `cutting-edge`, `unprecedented`, `game-changer`, `workflow`, `transform your`.
 5. **Pre-AI Naming:** Choose a single real-world noun from craft, geology, botany, light, or the human body (`Enamel`, `Kiln`, `Hearth`, `Loom`, `Marrow`, `Vellum`, `Chalk`, `Reed`). Ban `[Vibe]+[Tech]` compounds (`LuminaFlow`, `AuraCraft`, `NexusAI`, `PixelSpark`).

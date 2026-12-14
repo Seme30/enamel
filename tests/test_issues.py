@@ -806,5 +806,48 @@ class TestIssue36HouseDefaults(_Registries):
                 if "grain" in line.lower() and "3–4%" in line:
                     self.assertRegex(line.lower(), r"print|paper|only", f"{name}: {line}")
 
+
+class TestIssue37NewTells(unittest.TestCase):
+    def rules(self, text: str, ext: str = ".html") -> set[str]:
+        return {f.rule for f in audit.scan_text(text, "x" + ext, ext, "auto")}
+
+    def test_banned_words_from_enamel_copy_are_flagged(self) -> None:
+        for word in ("empower", "elevate", "seamless", "next-gen", "AI-powered", "cutting-edge", "unprecedented", "transform your"):
+            self.assertIn("ai-buzzword-word", self.rules(f"<p>We {word} teams.</p>"), word)
+        self.assertNotIn("ai-buzzword-word", self.rules("<p>Bread baked at 6am.</p>"))
+
+    def test_fake_social_proof(self) -> None:
+        self.assertIn("fake-social-proof", self.rules("<p>Trusted by 10,000+ teams</p>"))
+        self.assertIn("fake-social-proof", self.rules("<p>Join 2k+ creators</p>"))
+        self.assertIn("fake-social-proof", self.rules("<span>★★★★★</span>"))
+        self.assertNotIn("fake-social-proof", self.rules("<p>Used by the Alemu family since 1998.</p>"))
+
+    def test_emoji_as_icon(self) -> None:
+        self.assertIn("emoji-icon", self.rules("<h3>🚀 Fast setup</h3>"))
+        self.assertIn("emoji-icon", self.rules("<button>✨ Generate</button>"))
+        self.assertNotIn("emoji-icon", self.rules("<p>We loved it 🙂</p>"))
+
+    def test_icon_above_heading_grid(self) -> None:
+        card = '<div class="card"><svg viewBox="0 0 24 24"><path d="M0 0"/></svg><h3>Title</h3><p>Blurb</p></div>\n'
+        self.assertIn("icon-card-grid", self.rules(card * 3))
+        self.assertNotIn("icon-card-grid", self.rules(card * 2))
+
+    def test_uniform_radius_and_shadow(self) -> None:
+        el = '<div class="rounded-2xl shadow-lg p-6">x</div>\n'
+        self.assertIn("uniform-radius-shadow", self.rules(el * 6))
+        self.assertNotIn("uniform-radius-shadow", self.rules(el * 5))
+
+    def test_numbered_section_markers(self) -> None:
+        fake = '<span>01</span><h2>Craft</h2>\n<span>02</span><h2>Care</h2>\n'
+        self.assertIn("numbered-section-markers", self.rules(fake))
+        steps = "".join(f"<span>0{i}</span><h2>Step {i}</h2>\n" for i in range(1, 4))
+        self.assertNotIn("numbered-section-markers", self.rules(steps))
+
+    def test_arrow_on_every_link(self) -> None:
+        links = "".join(f'<a href="/{i}">Read more →</a>\n' for i in range(4))
+        self.assertIn("arrow-link-suffix", self.rules(links))
+        mixed = links[:2 * len(links) // 4] + "".join(f'<a href="/p{i}">Page {i}</a>\n' for i in range(4))
+        self.assertNotIn("arrow-link-suffix", self.rules(mixed))
+
 if __name__ == "__main__":
     unittest.main()
