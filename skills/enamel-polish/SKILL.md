@@ -22,20 +22,22 @@ A focused refinement and visual QA lens for the `enamel` design system. Use it
 whenever you are **improving an existing screen or codebase** rather than
 starting from a blank canvas.
 
+> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), which is `../enamel` next to this skill. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root.
+
 ## Required Sequence
 
 1. **Route, Flow & Baseline Inventory First:**
    - For any existing site or multi-page app migration, inventory **every route, navigation item, modal/form flow, and footer column** before editing (see `../enamel/references/polish.md#multi-page-site-migration--shell-parity`). Never stop at the homepage or replace a real multi-column footer with a 1-line stub.
    - Run the Enamel auditor to capture baseline findings. The Craft Score is a floor, not a grade: it only says no *known* anti-pattern was found. A page can score 100 and still look generated, so judge the result by eye against the subject, never by the number.
    ```bash
-   python3 ../enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
+   python3 <enamel>/scripts/audit.py <target> --json > /tmp/enamel_before.json
    ```
 2. **Present the 5-Dimension Critique Card** (when asked to critique or review)
    from `../enamel/references/polish.md`, including the **Physical World
    Coherence** check (light angle, shadow tint, motion material, and type voice).
 3. **Load or Create `ENAMEL.md` (with Site Map):** Check if `ENAMEL.md` exists at the repo root.
    If missing, generate persistent project memory with
-   `python3 ../enamel/scripts/brief.py "<product>" --routes "Home:index.html, ..." --write ./ENAMEL.md`
+   `python3 <enamel>/scripts/brief.py "<product>" --routes "Home:index.html, ..." --write ./ENAMEL.md`
    so every migrated page shares one unified token system, navigation shell, and full editorial footer.
    If it reports an **open brief** (no preset fits the subject), fill every `TODO` in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
 4. **Pick 1–2 Surgical Steering Verbs** from `../enamel/references/polish.md`:
@@ -55,7 +57,7 @@ starting from a blank canvas.
 5. **Prove Improvement & Visually Verify (Max 2 Passes):**
    - Compare against baseline:
      ```bash
-     python3 ../enamel/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
+     python3 <enamel>/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
      ```
    - Inspect rendered desktop (`1440×900`) and mobile (`390×844`) views for
      zero overlap, zero clipping, and zero horizontal overflow.

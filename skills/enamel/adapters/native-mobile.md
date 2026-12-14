@@ -22,7 +22,7 @@ and OS idioms.
 
 ## Optional Token Compilation
 ```bash
-python3 ./compile_tokens.py --palette garden --targets compose swiftui --out ./theme
+python3 <enamel>/adapters/compile_tokens.py --palette garden --targets compose swiftui --out ./theme
 ```
 
 See independent reference screens:

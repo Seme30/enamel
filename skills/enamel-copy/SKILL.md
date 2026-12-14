@@ -19,6 +19,8 @@ metadata:
 
 A focused copywriting and naming lens for `enamel`. Use it whenever an interface feels wordy, over-explained, or named by a marketing committee.
 
+> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), which is `../enamel` next to this skill. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root.
+
 ## Rules (Full Reference: `../enamel/references/copy.md`)
 
 1. **Start silent.** Remove every paragraph, subtitle, tooltip, and helper line first. Add a word back only when a real human would genuinely stall without it.
@@ -34,5 +36,5 @@ A focused copywriting and naming lens for `enamel`. Use it whenever an interface
 ## Verification
 
 ```bash
-python3 ../enamel/scripts/audit.py <target> --mode web
+python3 <enamel>/scripts/audit.py <target> --mode web
 ```

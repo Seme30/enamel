@@ -20,6 +20,8 @@ metadata:
 
 An optional platform adapter for the core `enamel` design system. Use this lens **only** when the user asks to design or refactor a native mobile app (Jetpack Compose, SwiftUI, Flutter, or React Native). Do not inject mobile frameworks into web or general design tasks.
 
+> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), which is `../enamel` next to this skill. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root.
+
 ## Required Sequence
 
 1. **Interpret the prompt first** using `../enamel/references/interpret.md`. Most utility apps choose the **Quiet** posture unless the user asks for an expressive showcase or playful toy.
@@ -30,11 +32,11 @@ An optional platform adapter for the core `enamel` design system. Use this lens 
    - One dominant primary action per screen; zero subtitle lectures beneath titles or buttons.
 4. **Optionally compile native tokens** only when requested:
    ```bash
-   python3 ../enamel/adapters/compile_tokens.py --palette sunlit --targets compose swiftui --out ./theme
+   python3 <enamel>/adapters/compile_tokens.py --palette sunlit --targets compose swiftui --out ./theme
    ```
 5. **Audit native files** with:
    ```bash
-   python3 ../enamel/scripts/audit.py <target> --mode native
+   python3 <enamel>/scripts/audit.py <target> --mode native
    ```
 
 ## Reference Examples

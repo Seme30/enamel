@@ -19,5 +19,5 @@ properties.
 
 ## Optional Token Compilation
 ```bash
-python3 ./compile_tokens.py --palette sunlit --targets css design-md --out ./styles
+python3 <enamel>/adapters/compile_tokens.py --palette sunlit --targets css design-md --out ./styles
 ```
