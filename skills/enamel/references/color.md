@@ -77,6 +77,6 @@ sheen, and warm cast shadows.
 
 ---
 
-## Starter Pigment Studies (12 Verified Worlds — Not a Rigid Cage)
+## Starter Pigment Studies (14 Verified Worlds — Not a Rigid Cage)
 
-See [../data/palettes.json](../data/palettes.json) for **12 WCAG 2.1 AA + OKLCH verified pigment studies** (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**, **Astrolabe**, **Silt**, **Canopy**, **Rust**, **Fathom**, **Cirrus**, **Amber**) plus their declarative `material_optics` lighting signatures. Treat them as starting studies—or mix a bespoke palette for your subject and verify contrast and daylight chroma with `scripts/audit.py`.
+See [../data/palettes.json](../data/palettes.json) for **14 WCAG 2.1 AA + OKLCH verified pigment studies** (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**, **Astrolabe**, **Silt**, **Canopy**, **Rust**, **Fathom**, **Cirrus**, **Amber**, **Placard**, **Baize**) plus their declarative `material_optics` lighting signatures. Treat them as starting studies—or mix a bespoke palette for your subject and verify contrast and daylight chroma with `scripts/audit.py`.

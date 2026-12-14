@@ -535,6 +535,84 @@
         "accent": "#D8B064",
         "onAccent": "#171614"
       }
+    },
+    "placard": {
+      "name": "Placard",
+      "light": "Flat overcast daylight on a printed notice board",
+      "scheme": "light",
+      "mood": "plain, direct, civic, legible, public, trustworthy",
+      "metaphor": "A printed notice pinned to a town hall board",
+      "recommended_typography": "archive-specimen",
+      "recommended_space": "Quiet Workbench",
+      "recommended_nav": "quiet-rail",
+      "recommended_motion": "linen",
+      "tags": ["civic", "council", "public", "notice", "notices", "government", "municipal", "election", "transit", "community", "announcement", "poster", "signage"],
+      "ground": "#F1E2A8",
+      "paper": "#F8EFC9",
+      "ink": "#171614",
+      "muted": "#4D4637",
+      "hairline": "#D8C47E",
+      "anchor": "#1C2B4A",
+      "onAnchor": "#F8EFC9",
+      "accent": "#B42E22",
+      "onAccent": "#FFFFFF",
+      "pigments": {
+        "sky": "#B9CDE3",
+        "brick": "#E7A699",
+        "stock": "#F8EFC9",
+        "slate": "#CFCAB8",
+        "leaf": "#B7D1A6"
+      },
+      "dark": {
+        "ground": "#16140F",
+        "paper": "#211E17",
+        "ink": "#F2EBD3",
+        "muted": "#ADA48D",
+        "hairline": "#37322A",
+        "anchor": "#F0D36B",
+        "onAnchor": "#16140F",
+        "accent": "#E8806F",
+        "onAccent": "#16140F"
+      }
+    },
+    "baize": {
+      "name": "Baize",
+      "light": "Low lamplight over green felt and chalked wood",
+      "scheme": "dark",
+      "mood": "focused, convivial, quiet, evening, members, unhurried",
+      "metaphor": "A green felt table under a single hanging lamp",
+      "recommended_typography": "botanical-terrace",
+      "recommended_space": "Z-Plane Editorial Collage",
+      "recommended_nav": "margin-spine",
+      "recommended_motion": "linen",
+      "tags": ["club", "pub", "bar", "snooker", "billiards", "chess", "cardroom", "bookshop", "whisky", "members", "tavern", "quiz"],
+      "ground": "#173A2E",
+      "paper": "#1F4638",
+      "ink": "#F1EDE1",
+      "muted": "#B9C7B8",
+      "hairline": "#2F5747",
+      "anchor": "#F2B8C0",
+      "onAnchor": "#173A2E",
+      "accent": "#A8C8E8",
+      "onAccent": "#173A2E",
+      "pigments": {
+        "chalk": "#EDE8D9",
+        "rose": "#F2B8C0",
+        "lamp": "#D9B66B",
+        "felt": "#9CC4A8",
+        "cue": "#C9B79A"
+      },
+      "dark": {
+        "ground": "#173A2E",
+        "paper": "#1F4638",
+        "ink": "#F1EDE1",
+        "muted": "#B9C7B8",
+        "hairline": "#2F5747",
+        "anchor": "#F2B8C0",
+        "onAnchor": "#173A2E",
+        "accent": "#A8C8E8",
+        "onAccent": "#173A2E"
+      }
     }
   }
 }

@@ -53,7 +53,7 @@ nature, physical light, and unconstrained space.
    drift across sessions. Validate anytime with `./scripts/brief.py --check ./ENAMEL.md`.
 2. **Generate or Draft the 5-Line Creative Brief (+ Site Map):** For new work or site migrations, run
    `python3 ./scripts/brief.py "<user request>" --routes "Home:index.html, ..." --write ./ENAMEL.md` to query
-   the offline registry (12 WCAG/OKLCH palettes, 10 font pairings, 8 floating
+   the offline registry (14 WCAG/OKLCH palettes, 10 font pairings, 8 floating
    navigations, 4 material optics profiles) and lock every migrated route, shared
    navigation shell, and editorial footer—never stop at the homepage on a site migration.
    If it reports an **open brief** (no preset fits the subject), fill every `TODO` in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.

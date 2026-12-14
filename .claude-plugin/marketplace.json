@@ -4,7 +4,7 @@
     "name": "Arkias"
   },
   "metadata": {
-    "description": "Enamel — unconstrained human-first design philosophy, ENAMEL.md creative brief engine, 12 verified mineral palettes, de-slop steering, and zero-dependency OKLCH/WCAG/motion auditor."
+    "description": "Enamel — unconstrained human-first design philosophy, ENAMEL.md creative brief engine, 14 verified palettes, de-slop steering, and zero-dependency OKLCH/WCAG/motion auditor."
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
       },
       "license": "MIT",
       "repository": "https://github.com/Seme30/enamel",
-      "description": "Core Enamel design skill + enamel-web, enamel-polish, enamel-native, and enamel-copy lenses, 12 verified pigment studies, 10 typography pairings, 8 floating navs, brief.py memory engine, and zero-dependency auditor with Craft Score.",
+      "description": "Core Enamel design skill + enamel-web, enamel-polish, enamel-native, and enamel-copy lenses, 14 verified pigment studies, 10 typography pairings, 8 floating navs, brief.py memory engine, and zero-dependency auditor with Craft Score.",
       "version": "2.3.0"
     }
   ]
