@@ -642,5 +642,27 @@ class TestIssue29Windows(unittest.TestCase):
             if doc.name == "SKILL.md" and "`<enamel>` stands for" in text:
                 self.assertIn("py -3", text, doc.relative_to(ROOT))
 
+
+class TestIssue33SkipDirsAndSpeed(unittest.TestCase):
+    def test_build_and_cache_directories_are_skipped(self) -> None:
+        skipped = [".nuxt", ".svelte-kit", ".output", ".astro", ".turbo", ".vercel", ".cache", ".expo", "out", "coverage", "storybook-static", "vendor", "target"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in skipped:
+                (root / name).mkdir()
+                (root / name / "a.css").write_text(".a { transition: all 1s; }\n", encoding="utf-8")
+            (root / "src").mkdir()
+            (root / "src/a.css").write_text(".a { color: #1a1a1a; }\n", encoding="utf-8")
+            self.assertEqual([p.relative_to(root).as_posix() for p in audit.collect_files(root)], ["src/a.css"])
+
+    def test_long_gradient_lines_stay_fast_and_still_match(self) -> None:
+        import time
+        line = "bg-gradient-to-r " * 20000
+        start = time.perf_counter()
+        audit.scan_text(f'<div className="{line}"></div>\n', "x.tsx", ".tsx", "auto")
+        self.assertLess(time.perf_counter() - start, 3.0)
+        hit = '<div className="bg-gradient-to-r from-purple-500 to-cyan-400">x</div>\n'
+        self.assertIn("synthetic-neon-gradient", {f.rule for f in audit.scan_text(hit, "x.tsx", ".tsx", "auto")})
+
 if __name__ == "__main__":
     unittest.main()
