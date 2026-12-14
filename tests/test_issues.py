@@ -950,5 +950,37 @@ class TestTrialFindings(_Registries):
         for case in ("No real photos yet", "Detail pages not in the nav", "Premium or luxury subjects", "Data-heavy apps"):
             self.assertIn(case, web)
 
+
+class TestIssue39Gloss(_Registries):
+    AMHARIC = "ለትንሽ የጥርስ ህክምና ክሊኒክ ድህረ ገጽ"
+
+    def test_gloss_lets_a_non_english_prompt_match_a_preset(self) -> None:
+        self.assertTrue(self.recommend(self.AMHARIC).get("open"))
+        b = brief.recommend_brief(
+            self.AMHARIC, self.palettes, self.optics, self.typography, self.navigations, gloss="website for a small dental clinic"
+        )
+        self.assertFalse(b.get("open"))
+        self.assertEqual(b["prompt"], self.AMHARIC)
+
+    def test_brief_keeps_original_subject_and_records_gloss(self) -> None:
+        b = brief.recommend_brief(
+            self.AMHARIC, self.palettes, self.optics, self.typography, self.navigations, gloss="website for a small dental clinic"
+        )
+        text = brief.render_enamel_md(b)
+        self.assertIn(f"- **Subject:** {self.AMHARIC}", text)
+        self.assertIn("- **English gloss:** website for a small dental clinic", text)
+
+    def test_cli_hints_at_gloss_for_non_latin_prompts(self) -> None:
+        run = lambda *a: subprocess.run(
+            [sys.executable, str(ROOT / "skills/enamel/scripts/brief.py"), *a], capture_output=True, text=True, encoding="utf-8"
+        )
+        self.assertIn("--gloss", run(self.AMHARIC).stderr)
+        self.assertNotIn("--gloss", run("a small dental clinic").stderr)
+        self.assertNotIn("Note:", run(self.AMHARIC, "--gloss", "a small dental clinic").stderr)
+
+    def test_skills_document_gloss(self) -> None:
+        for rel in ("skills/enamel/SKILL.md", "skills/enamel-web/SKILL.md", "skills/enamel/references/interpret.md"):
+            self.assertIn("--gloss", (ROOT / rel).read_text(encoding="utf-8"), rel)
+
 if __name__ == "__main__":
     unittest.main()

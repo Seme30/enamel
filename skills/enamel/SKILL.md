@@ -61,6 +61,7 @@ nature, physical light, and unconstrained space.
    the offline registry (18 WCAG/OKLCH palettes, 12 font pairings, a plain top
    bar plus 8 floating navigations, 4 material optics profiles) and lock every migrated route, shared
    navigation shell, and editorial footer—never stop at the homepage on a site migration.
+   If the request is not in English (Amharic, Afaan Oromo, Tigrinya, Japanese…), add `--gloss "<short English description of the subject>"`: matching is English-only, and the original text stays the Subject.
    `--write` refuses to replace an existing `ENAMEL.md`; add `--force` only when the user asks for a fresh brief (the old one is kept as `ENAMEL.md.bak`).
    If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then run `python3 <enamel>/scripts/brief.py --check ./ENAMEL.md --brief-only` until it passes (it also checks your colors meet 4.5:1). The full `--check` also requires every route file, so it passes once the pages exist. Never substitute a preset you were not given.
 3. **Build by Hand:** Compose unconstrained space, non-slop typography,
