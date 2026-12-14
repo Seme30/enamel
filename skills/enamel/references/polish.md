@@ -1,0 +1,76 @@
+# De-Slop, Steering & Visual Hardening
+
+Most real design work is not greenfield. You inherit a working app or landing page that looks statistically AI-generated: dark `#0F172A` chrome, purple-to-cyan headline gradients, stacked `max-w-7xl` 3-column icon cards, `transition-all` bounce, `// FEATURES` eyebrows, and three sentences explaining every button.
+
+Enamel provides a **5-Dimension Critique Rubric**, **7 surgical steering verbs**, and a **bounded 2-pass Visual QA Gate** so you can transform existing UI without breaking business logic or burning infinite agent turns.
+
+---
+
+## Pre-Edit Critique Card (Use When Asked to Critique or Audit)
+
+Before editing an existing UI, run `audit.py <target> --json > before.json` and score the surface honestly across 5 dimensions (`1–5` each):
+
+```text
+Enamel Critique — <surface> (Automated Craft Score: <N>/100)
+1. Space & Silhouette (1-5):     Is negative space breathing, or boxed into symmetric rows/columns?
+2. Light & Pigment (1-5):        One physical light temperature & 60/25/12/3 ratio, or synthetic neon?
+3. Typography & Scale (1-5):     Material-honest display/body contrast, or timid Inter defaults?
+4. Tactile Motion & State (1-5): Weighted curves, :focus-visible, reduced motion, honest states?
+5. Copy & Signal (1-5):          Earned words & real nouns, or eyebrows, hype pills & filler?
+Physical World Coherence:        Do light angle (~135°), shadow tint, motion material, and type voice
+                                 all belong to the SAME physical metaphor in ENAMEL.md?
+Top 3 Surgical Moves:            <verb 1>, <verb 2>, <verb 3>
+```
+
+---
+
+## Seven Surgical Steering Verbs
+
+Match the user's critique to the right steering pass—do not rewrite everything when a focused pass solves the problem:
+
+| Verb | Trigger Signal from User | Exact Surgical Moves |
+| --- | --- | --- |
+| **`deslop`** | *"Looks AI-generated"*, *"vibe-coded"*, *"fix this SaaS template"* | Run `audit.py <target> --mode auto` first. Delete neon gradients, laser glow shadows, `// EYEBROW` tags, hype pills, AI buzzwords, `transition: all`, and `Inter`/`Roboto` display fonts. Establish or load `ENAMEL.md`. |
+| **`unbind`** | *"Too boxed"*, *"too rigid"*, *"everything is rows and columns"* | Replace stacked `<section>` stripes and symmetric 3-column card grids with one spatial architecture from `references/space.md` and one floating nav from `data/navigations.json`. Keep 45–60% calm negative space (*ma*). |
+| **`sculpt`** | *"Too timid"*, *"flat"*, *"lacks presence or 3D craft"* | Escalate display-to-body scale contrast (`4:1–10:1`), introduce one directional studio light sheen + warm umber depth, add organic silhouette framing, and anchor a sculptural focal point. |
+| **`relight`** | *"Colors feel muddy, synthetic, or flat"* | Unify under one physical daylight or warm-dusk temperature (`data/palettes.json`). Apply the 60 / 25 / 12 / 3 proportion law, warm umber shadows, and subtle porcelain specular luster—never neon glows. |
+| **`distill`** | *"Too busy"*, *"too wordy"*, *"over-explained"* | Start silent: strip every card subtitle, helper caption under obvious buttons, fake metric badge, and redundant icon. Keep words only where a human would genuinely stall without them (`references/copy.md`). |
+| **`quiet`** | *"Too loud for a daily tool"*, *"calmer app"* | Shift posture toward *Quiet Workbench*: 85%+ calm ground, `1px` warm hairlines, `quiet-rail` or bottom thumb-zone primary action, bold anchor pigment reserved strictly for the primary action and active state. |
+| **`harden`** | *"Ship-ready polish"*, *"edge cases"*, *"accessibility"* | Run the **Bounded Visual QA & Edge-Case Gate** below: responsive `1440×900` + `390×844` check, `:focus-visible`, `>= 44×44px` tap targets, safe-area insets, dialog focus traps, empty/loading/error states, and reduced-motion parity. |
+
+---
+
+## Refactoring Existing Code Without Breaking Logic
+
+1. **Snapshot behavior & baseline score first:** Preserve all event handlers, state bindings, routes, and form semantics. Save a baseline audit:
+   ```bash
+   python3 skills/enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
+   ```
+2. **Establish `ENAMEL.md`:** If the repo lacks `ENAMEL.md`, generate one via `brief.py --write ./ENAMEL.md` so future PRs don't drift back to slop.
+3. **Verify before/after delta:**
+   ```bash
+   python3 skills/enamel/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
+   ```
+   Confirm **0 errors** and **95+ Craft Score (Museum Craft)**.
+
+---
+
+## Bounded Visual QA & Edge-Case Gate (Max 2 Passes)
+
+Never ship expressive or refactored UI based on code reading alone. Run a **bounded verification loop** (at most **2 fix passes** so agents never spin indefinitely):
+
+### Pass 1 — Render, Responsive & Safe-Area Inspection
+- **Desktop (`1440×900`)** and **Mobile (`390×844`)** visual check:
+  - Zero broken images (`naturalWidth > 0`, HTTP `200`).
+  - Zero unintended text clipping or Z-layer overlap (monumental display type must stay legible beside/over imagery).
+  - Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`).
+  - Use `100svh` / `100dvh` instead of raw `100vh` so mobile browser URL bars never clip heroes; pad bottom floating docks with `padding-bottom: max(16px, env(safe-area-inset-bottom))`.
+  - Floating navigation (compass, spine, dock, louvers, depth wire, pennants) never covers interactive buttons or ledger text on scroll.
+  - Below `860px`, freeform/draggable tables collapse cleanly into touch-friendly decks.
+
+### Pass 2 — Tactile, Modal, State & Accessibility Hardening
+- **Interactive affordances:** Draggable artifacts display clear tactile cues (`⋮⋮ drag`, grab cursor, dashed hover halo, `Tidy` reset); hover transforms are gated behind `@media (hover: hover) and (pointer: fine)` so touch taps never stick; buttons give `120–180ms` press feedback (`scale(0.97)`).
+- **Dialogs & drawers:** Use native `<dialog>` or trap keyboard focus inside open drawers, close on `Escape`, return focus to the opener, set `overscroll-behavior: contain`, and mark background inert.
+- **Keyboard & contrast:** Tab through every link/control and confirm unmistakable `:focus-visible` rings, `>= 44×44px` touch hit areas, and WCAG AA contrast (`>= 4.5:1` body, `>= 3:1` large display).
+- **Honest states & overflow:** Verify empty state (1 honest sentence + 1 action), loading state (calm skeleton or quiet indicator—zero hype copy), error state (plain human recovery), and long names / non-Latin scripts (`text-wrap: balance`, no tight negative tracking on connected scripts).
+- **Media query parity:** Confirm `@media (prefers-reduced-motion: reduce)` stops continuous drift/canvas loops and `@media (prefers-contrast: more)` removes low-contrast translucency.

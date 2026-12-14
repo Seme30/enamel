@@ -1,7 +1,7 @@
 {
   "name": "enamel",
-  "version": "2.0.0",
-  "description": "Unconstrained human-first design philosophy, design-brief interpreter, porcelain glaze optics, and zero-dependency anti-AI-slop auditor (with optional platform adapters).",
+  "version": "2.2.0",
+  "description": "Unconstrained human-first design philosophy, ENAMEL.md creative brief engine, porcelain glaze optics, de-slop steering workflows, and zero-dependency OKLCH/WCAG/motion/a11y auditor.",
   "license": "MIT",
   "keywords": [
     "design-system",
@@ -9,6 +9,10 @@
     "unconstrained-layout",
     "spatial-design",
     "porcelain-glaze",
+    "typography",
+    "motion",
+    "polish",
+    "audit",
     "css",
     "copywriting",
     "oklch",
@@ -17,6 +21,7 @@
   "skills": [
     "./skills/enamel",
     "./skills/enamel-web",
+    "./skills/enamel-polish",
     "./skills/enamel-native",
     "./skills/enamel-copy"
   ]

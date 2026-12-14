@@ -4,14 +4,14 @@
     "name": "Arkias"
   },
   "metadata": {
-    "description": "Enamel — unconstrained human-first design philosophy, design-brief interpreter, blissful daylight pigment system, and zero-dependency anti-AI-slop auditor."
+    "description": "Enamel — unconstrained human-first design philosophy, ENAMEL.md creative brief engine, 12 verified mineral palettes, de-slop steering, and zero-dependency OKLCH/WCAG/motion auditor."
   },
   "plugins": [
     {
       "name": "enamel",
       "source": "./",
-      "description": "Core Enamel design skill + enamel-web, enamel-native (optional mobile adapter), and enamel-copy lenses, 5 pigment studies, and pure-Python OKLCH/WCAG auditor.",
-      "version": "2.0.0"
+      "description": "Core Enamel design skill + enamel-web, enamel-polish, enamel-native, and enamel-copy lenses, 12 verified pigment studies, 10 typography pairings, 8 floating navs, brief.py memory engine, and zero-dependency auditor with Craft Score.",
+      "version": "2.2.0"
     }
   ]
 }

@@ -14,6 +14,7 @@ Enamel is built around four simple standards: **human-first daylight pigment**, 
 Run the full Enamel verification suite from the repository root:
 
 ```bash
+python3 -m unittest discover -s tests -v
 python3 skills/enamel/scripts/audit.py --check-palettes
 python3 skills/enamel/scripts/audit.py docs/ --mode web --strict
 python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict

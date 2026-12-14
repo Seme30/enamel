@@ -435,6 +435,14 @@
       .world-hop { display: none; }
       .orbital-compass { width: 118px; height: 118px; right: 14px; bottom: 14px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>

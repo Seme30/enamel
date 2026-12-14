@@ -1,6 +1,11 @@
 ---
 name: enamel-copy
-description: Copywriting and naming lens for the Enamel design system. Use when cutting AI-generated UI bloat, deleting redundant subtitles, writing crisp headlines, or choosing human pre-AI product names.
+description: >-
+  Mute-button copywriting and pre-AI product naming lens for Enamel. Use when
+  cutting AI UI bloat, deleting // EYEBROW labels, hype badges, buzzwords,
+  motivational clutter, or redundant button/card subtitles, writing crisp
+  2-word labels and headlines, or choosing grounded single-noun product names.
+  Do not use for backend logs, API schemas, or legal contracts.
 ---
 
 # Enamel Copy — Start Silent, Earn Every Word

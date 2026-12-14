@@ -328,6 +328,14 @@
       .sun-ribbon, .distance-band { grid-template-columns: 1fr; }
       .marker:nth-child(2), .marker:nth-child(3) { margin-top: 0; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>

@@ -1,11 +1,13 @@
 ---
 name: enamel
 description: >-
-  Unconstrained, human-first design philosophy and anti-AI-slop craft.
-  Use when designing, building, or redesigning websites, digital products,
-  color palettes, typography, material motion, spatial layouts, or UI copy so
-  interfaces feel joyful, sculptural, straightforward, and unmistakably made
-  by a human rather than generated from rigid templates.
+  Unconstrained, human-first design philosophy, ENAMEL.md creative brief engine,
+  and anti-AI-slop craft for HTML/CSS, React, Tailwind, and mobile products.
+  Use when designing, building, or redesigning websites, landing pages, portfolios,
+  dark mode, daylight color palettes, serif/sans typography, porcelain CSS luster,
+  draggable spring motion, floating navigation, WCAG accessibility, or UI copy so
+  interfaces feel sculptural and human rather than vibe-coded SaaS slop. Do not
+  use for backend APIs, databases, DevOps, or non-UI code.
 ---
 
 # Enamel
@@ -67,5 +69,6 @@ nature, physical light, and unconstrained space.
 | Calibrate 60/25/12/3 mineral pigment & porcelain optical light | [references/color.md](./references/color.md) · [data/palettes.json](./data/palettes.json) |
 | Pair non-slop display/body/mono type & optical sizing | [references/typography.md](./references/typography.md) · [data/typography.json](./data/typography.json) |
 | Choreograph material motion, drag springs & accessibility | [references/motion.md](./references/motion.md) |
+| Critique, de-slop, steer, or harden an existing UI | [references/polish.md](./references/polish.md) |
 | Cut AI copy bloat & choose pre-AI names | [references/copy.md](./references/copy.md) |
 | Export CSS, `ENAMEL.md`/`DESIGN.md`, or native mobile tokens | [adapters/web-css.md](./adapters/web-css.md) · [adapters/native-mobile.md](./adapters/native-mobile.md) · `./adapters/compile_tokens.py` |

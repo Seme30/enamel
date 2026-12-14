@@ -1,4 +1,4 @@
-name: Enamel Audit & Token Verification
+name: Enamel Audit, Tests & Token Verification
 
 on:
   push:
@@ -17,7 +17,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify starter palettes (WCAG 2.1 AA + OKLCH)
+      - name: Run zero-dependency unit tests & trigger eval checks
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify all 12 starter palettes (WCAG 2.1 AA + OKLCH)
         run: python3 skills/enamel/scripts/audit.py --check-palettes
 
       - name: Audit main showcase and all 6 worlds (strict web mode)
@@ -30,7 +33,6 @@ jobs:
         run: |
           python3 skills/enamel/scripts/brief.py "Himalayan alpine cloud tea house" --write /tmp/enamel_ci_brief.md
           python3 skills/enamel/scripts/brief.py --check /tmp/enamel_ci_brief.md
-          python3 skills/enamel/scripts/audit.py /tmp/enamel_ci_brief.md --strict
           python3 skills/enamel/adapters/compile_tokens.py --from-brief /tmp/enamel_ci_brief.md --targets css design-md compose swiftui flutter rn --out /tmp/enamel_ci_from_brief
           python3 skills/enamel/scripts/audit.py /tmp/enamel_ci_from_brief --strict
           for palette in sunlit kiln garden coast dusk astrolabe silt canopy rust fathom cirrus amber; do

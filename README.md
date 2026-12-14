@@ -27,6 +27,7 @@ npx skills add Seme30/enamel
 
 # Or install a focused lens
 npx skills add Seme30/enamel --skill enamel-web
+npx skills add Seme30/enamel --skill enamel-polish
 npx skills add Seme30/enamel --skill enamel-copy
 npx skills add Seme30/enamel --skill enamel-native
 ```
@@ -114,44 +115,57 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
 
 ## Core Design Principles
 
-1. **Interpret User Intent First** ([`interpret.md`](skills/enamel/references/interpret.md)) — Translate every plain request into a 5-line Design Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) before writing code.
-2. **Unconstrained Spatial Craft** ([`space.md`](skills/enamel/references/space.md)) — Choose from 6 non-grid topologies (*Sunlit Atelier Table*, *Z-Plane Editorial Collage*, *Pinned Spatial Journey*, *Orbital Field*, *Specimen Wall*, *Diagonal Ribbon*) with genuine negative space (*ma*) and clean mobile degradation below `860px`.
-3. **Mineral Daylight Pigment & Porcelain Glaze** ([`color.md`](skills/enamel/references/color.md)) — Follow the 60 / 25 / 12 / 3 natural ratio and physical optical luster (sunlit radial sheen, inset lip glint, warm umber shadows) rather than electric neon glows. Five WCAG-verified starter studies (`sunlit`, `kiln`, `garden`, `coast`, `dusk`) live in [`palettes.json`](skills/enamel/data/palettes.json).
-4. **Start Silent, Earn Every Word** ([`copy.md`](skills/enamel/references/copy.md)) — Cut decorative `// EYEBROW` tags, marketing hype buzzwords, and subtitle bloat. Name products with single grounded pre-AI nouns.
-5. **Core Pure, Platform Adapters Optional** — Keep the core philosophy framework-agnostic. Optional handwritten CSS and native mobile adapters (`Compose`, `SwiftUI`, `Flutter`, `React Native`) live cleanly under [`skills/enamel/adapters/`](skills/enamel/adapters/) and [`skills/enamel-native/`](skills/enamel-native/SKILL.md).
+1. **Interpret User Intent & Persist Memory (`ENAMEL.md`)** ([`interpret.md`](skills/enamel/references/interpret.md) · [`brief.py`](skills/enamel/scripts/brief.py)) — Translate any plain request into a verified 5-line Creative Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) and save it as persistent `ENAMEL.md` project memory so future sessions never drift.
+2. **Unconstrained Spatial Craft & Floating Navs** ([`space.md`](skills/enamel/references/space.md) · [`navigations.json`](skills/enamel/data/navigations.json)) — Choose from **7 spatial topologies** and **8 floating/non-topbar navigation paradigms** with genuine negative space (*ma*) and clean mobile degradation below `860px`.
+3. **Mineral Daylight Pigment, Type & Material Motion** ([`color.md`](skills/enamel/references/color.md) · [`typography.md`](skills/enamel/references/typography.md) · [`motion.md`](skills/enamel/references/motion.md)) — **12 WCAG 2.1 AA + OKLCH verified palettes** ([`palettes.json`](skills/enamel/data/palettes.json)), **10 curated non-slop font pairings** ([`typography.json`](skills/enamel/data/typography.json)), and weighted physical material motion with zero `transition: all` or `scale(0)` slop.
+4. **Surgical De-Slop, Critique & Visual Hardening** ([`polish.md`](skills/enamel/references/polish.md) · [`enamel-polish`](skills/enamel-polish/SKILL.md)) — 7 steering verbs (`deslop`, `unbind`, `sculpt`, `relight`, `distill`, `quiet`, `harden`), a 5-dimension Critique Card, and a bounded 2-pass desktop/mobile Visual QA Gate.
+5. **Start Silent, Earn Every Word** ([`copy.md`](skills/enamel/references/copy.md)) — Cut decorative `// EYEBROW` tags, hype buzzwords, and subtitle bloat; name products with single grounded pre-AI nouns.
+6. **Core Pure, Platform Adapters Optional** — Optional handwritten CSS and native mobile adapters (`Compose`, `SwiftUI`, `Flutter`, `React Native`) live cleanly under [`skills/enamel/adapters/`](skills/enamel/adapters/) and [`skills/enamel-native/`](skills/enamel-native/SKILL.md).
 
 ---
 
 ## CLI Tools (Pure Python, Zero Dependencies)
 
-### 1. Anti-Slop, OKLCH & WCAG Auditor
+### 1. Creative Brief & Persistent `ENAMEL.md` Engine
 
 ```bash
-# Audit starter palettes for WCAG 2.1 AA contrast & OKLCH mineral chroma
+# List all 12 palettes, 10 typography pairings, and 8 floating navs
+python3 skills/enamel/scripts/brief.py --list
+
+# Generate a verified 5-Line Creative Brief and save ENAMEL.md project memory
+python3 skills/enamel/scripts/brief.py "Himalayan alpine cloud tea house" --write ./ENAMEL.md
+
+# Validate an existing ENAMEL.md against registries
+python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md
+```
+
+### 2. Anti-Slop Auditor & Craft Score Engine
+
+```bash
+# Audit all 12 starter palettes (light + dark WCAG 2.1 AA + OKLCH)
 python3 skills/enamel/scripts/audit.py --check-palettes
 
-# Audit web files (strict exits non-zero on warnings too)
+# Audit web files (outputs 0-100 Craft Score + actionable fix hints)
 python3 skills/enamel/scripts/audit.py docs/ --mode web --strict
 
-# Audit native mobile code (Compose, SwiftUI, Flutter, React Native)
-python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
+# Track before/after Craft Score delta during refactoring
+python3 skills/enamel/scripts/audit.py ./src --json > before.json
+python3 skills/enamel/scripts/audit.py ./src --baseline before.json --strict
 
-# Emit GitHub Code Scanning SARIF output
+# Audit native mobile code or emit GitHub SARIF
+python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
 python3 skills/enamel/scripts/audit.py ./src --sarif
 ```
 
-Precision checks include lightness- and chroma-aware OKLCH synthetic neon detection, WCAG 2.1 contrast verification, gradient headlines, alpha-aware chromatic neon glows, utility-class walls, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, and native mobile chrome gradients. Inline intentional exceptions are supported via `enamel-ignore`.
+Precision checks include lightness- and chroma-aware OKLCH electric neon detection, WCAG 2.1 contrast verification, CSS/Tailwind v3 & v4 neon gradients, CSS Color 4 & rgba glow shadows, `transition: all`, `scale(0)`/`scale: 0` reveals, `missing-reduced-motion`, bare `Inter`/`Roboto`/`Poppins` display fonts, locally scoped `outline: none`, pure `#000000` void canvases, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, and native mobile checks. Inline (`enamel-ignore`) and next-line (`enamel-ignore-next-line`) suppressions are supported.
 
-### 2. Optional Multi-Platform Token Compiler
+### 3. Optional Unified Multi-Platform Token Compiler
 
 ```bash
-# List all starter pigment studies
-python3 skills/enamel/adapters/compile_tokens.py --list
+# Compile directly from persistent ENAMEL.md (unified color + type + motion CSS + DESIGN.md)
+python3 skills/enamel/adapters/compile_tokens.py --from-brief ./ENAMEL.md --out ./theme
 
-# Default output: enamel.css + DESIGN.md
-python3 skills/enamel/adapters/compile_tokens.py --palette sunlit --out ./theme
-
-# Explicit multi-platform targets
+# Or specify palette + explicit multi-platform targets
 python3 skills/enamel/adapters/compile_tokens.py \
   --palette kiln \
   --targets css design-md compose swiftui flutter rn \
@@ -166,10 +180,11 @@ All checks run automatically in [`.github/workflows/enamel-audit.yml`](.github/w
 
 | Verification Check | Command | Result |
 | --- | --- | --- |
-| Starter Palettes (WCAG 2.1 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings** |
-| Main Showcase + All 6 Live Worlds | `python3 skills/enamel/scripts/audit.py docs/ --mode web --strict` | **0 findings** |
-| Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings** |
-| Multi-Platform Token Compiler (all 5 palettes × 6 targets) | `compile_tokens.py --targets css design-md compose swiftui flutter rn` + `audit.py --strict` | **0 findings** |
+| Unit Tests, Regression & Trigger Eval Sanity | `python3 -m unittest discover -s tests -v` | **All passing** |
+| 12 Starter Palettes (Light + Dark WCAG 2.1 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings · 100/100** |
+| Main Showcase + All 6 Live Worlds | `python3 skills/enamel/scripts/audit.py docs/ --mode web --strict` | **0 findings · 100/100** |
+| Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings · 100/100** |
+| Brief Engine & Multi-Platform Compiler (12 palettes × 6 targets) | `brief.py --write/--check` + `compile_tokens.py` + `audit.py --strict` | **0 findings · 100/100** |
 | Visual Browser QA (`1440×900` desktop) | Live render of `index.html`, `#atelier` drag indicators, and all 6 worlds | **0 broken images / 0 overlaps** |
 
 ---
@@ -211,14 +226,21 @@ enamel/
 ├── skills/
 │   ├── enamel/
 │   │   ├── SKILL.md                         # Universal core design skill
-│   │   ├── data/palettes.json               # 5 WCAG + OKLCH verified pigment studies
+│   │   ├── data/
+│   │   │   ├── palettes.json                # 12 WCAG + OKLCH palettes + material optics
+│   │   │   ├── typography.json              # 10 curated non-slop font pairings
+│   │   │   └── navigations.json             # 8 floating / non-topbar nav paradigms
 │   │   ├── references/
-│   │   │   ├── interpret.md                 # Plain request -> 5-line Design Brief
-│   │   │   ├── space.md                     # 6 unconstrained spatial architectures
+│   │   │   ├── interpret.md                 # Plain request -> 5-line Creative Brief
+│   │   │   ├── space.md                     # 7 unconstrained spatial architectures
 │   │   │   ├── color.md                     # 60/25/12/3 pigment + porcelain glaze optics
+│   │   │   ├── typography.md                # Physical-imprint type & optical sizing
+│   │   │   ├── motion.md                    # Material motion, Hooke's-law springs & a11y
+│   │   │   ├── polish.md                    # 7 steering verbs, Critique Card & Visual QA Gate
 │   │   │   └── copy.md                      # Mute-button copy & pre-AI naming
 │   │   ├── scripts/
-│   │   │   └── audit.py                     # Zero-dependency OKLCH, WCAG & anti-slop auditor
+│   │   │   ├── brief.py                     # Design intelligence & ENAMEL.md memory engine
+│   │   │   └── audit.py                     # Zero-dep OKLCH, WCAG, motion & Craft Score auditor
 │   │   ├── adapters/                        # Optional platform layer
 │   │   │   ├── web-css.md
 │   │   │   ├── native-mobile.md
@@ -229,8 +251,13 @@ enamel/
 │   │   └── examples/
 │   │       └── before-after.html
 │   ├── enamel-web/SKILL.md
+│   ├── enamel-polish/SKILL.md
 │   ├── enamel-copy/SKILL.md
 │   └── enamel-native/SKILL.md
+├── evals/
+│   └── trigger-evals.json                   # 30 positive + 22 negative trigger evals
+├── tests/
+│   └── test_enamel.py                       # Zero-dependency unittest suite
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 └── LICENSE

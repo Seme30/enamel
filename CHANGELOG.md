@@ -2,6 +2,19 @@
 
 All notable changes to **Enamel** are documented here.
 
+## [2.2.0] — Craft Depth, Offline Design Intelligence, De-Slop Steering & Automated Verification
+
+### Added
+- **Typography & Material Motion References** (`skills/enamel/references/typography.md`, `skills/enamel/references/motion.md`) covering optical scale math, variable axes (`SOFT`/`WONK`/`GRAD`), metric-matched CLS fallbacks, dark-mode optical compensation, non-Latin script safety, material motion curves, Hooke's-law spring drag physics, and accessibility parity.
+- **Offline Design-Intelligence Registries** (`skills/enamel/data/`): expanded `palettes.json` to **12 WCAG 2.1 AA + OKLCH verified palettes** + declarative `material_optics`, added `typography.json` (**10 curated non-slop pairings**), and `navigations.json` (**8 floating/non-topbar navigation paradigms** including `quiet-rail`).
+- **Creative Brief & Persistent Memory CLI** (`skills/enamel/scripts/brief.py`) with confidence scoring, runners-up, honest `bespoke` mixing guidance, `--write ./ENAMEL.md`, and `--check ./ENAMEL.md`.
+- **De-Slop, Steering & Visual Hardening** (`skills/enamel/references/polish.md` + `skills/enamel-polish/SKILL.md`): 5-Dimension Critique Card (with Physical World Coherence check), 7 surgical steering verbs (`deslop`, `unbind`, `sculpt`, `relight`, `distill`, `quiet`, `harden`), and bounded 2-pass Visual QA Gate.
+- **Unit Test Suite & Trigger Evals** (`tests/test_enamel.py` + `evals/trigger-evals.json` with 30 positive and 22 negative evals including near-miss UI-adjacent negatives), wired directly into GitHub Actions CI.
+
+### Changed
+- Upgraded `skills/enamel/scripts/audit.py` with motion (`transition: all`, `scale(0)`/`scale: 0`, `missing-reduced-motion` across CSS/HTML/JSX/TSX), typography (`slop-display-font`), accessibility (locally scoped `outline-none-unsafe`), CSS Color 4 & Tailwind v4 detection, `harsh-void-black`, `enamel-ignore-next-line`, file-normalized **0–100 Craft Score**, `--baseline` delta comparisons, and full `dark.*` OKLCH + `anchor` WCAG verification in `--check-palettes`.
+- Upgraded `skills/enamel/adapters/compile_tokens.py` to support `--from-brief ./ENAMEL.md`, emit unified color + typography + motion/optics CSS tokens, and fix `color-scheme` and dark-native Compose/Flutter schemes.
+
 ## [2.0.0] — Unconstrained Spatial Craft & Six-World Showcase
 
 ### Added

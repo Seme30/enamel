@@ -1,0 +1,57 @@
+---
+name: enamel-polish
+description: >-
+  Surgical de-slop, critique, steering, accessibility, and visual hardening lens
+  for existing websites, React/Tailwind components, and UI codebases. Use when
+  asked to critique, audit, de-slop, fix vibe-coded or AI-slop SaaS screens,
+  calm down, sculpt, relight, unbox, fix jerky animations, reduced-motion,
+  focus-visible, or run desktop/mobile visual QA. Do not use for backend APIs,
+  database migrations, DevOps, or non-UI logic bugs.
+---
+
+# Enamel Polish — Critique, De-Slop & Harden Existing UI
+
+A focused refinement and visual QA lens for the `enamel` design system. Use it
+whenever you are **improving an existing screen or codebase** rather than
+starting from a blank canvas.
+
+## Required Sequence
+
+1. **Snapshot Baseline with Math First:** Run the Enamel auditor to capture a
+   baseline **Craft Score** and findings:
+   ```bash
+   python3 skills/enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
+   ```
+2. **Present the 5-Dimension Critique Card** (when asked to critique or review)
+   from `../enamel/references/polish.md`, including the **Physical World
+   Coherence** check (light angle, shadow tint, motion material, and type voice).
+3. **Load or Create `ENAMEL.md`:** Check if `ENAMEL.md` exists at the repo root.
+   If missing, generate persistent project memory with
+   `python3 skills/enamel/scripts/brief.py "<product>" --write ./ENAMEL.md`.
+4. **Pick 1–2 Surgical Steering Verbs** from `../enamel/references/polish.md`:
+   - `deslop` — strip neon gradients, laser glows, `transition: all`, hype pills,
+     `// EYEBROW` tags, and bare `Inter`/`Roboto` display fonts.
+   - `unbind` — replace stacked 3-column bento cages with an unconstrained
+     topology (`../enamel/references/space.md`) and a fitting floating nav.
+   - `sculpt` — lift flat, timid UIs with `4:1–10:1` display scale contrast,
+     directional porcelain light sheen, and a strong sculptural focal point.
+   - `relight` — unify under one physical light temperature and 60/25/12/3
+     mineral pigment (`../enamel/references/color.md`).
+   - `distill` — cut redundant subtitles and AI marketing verbs (`../enamel/references/copy.md`).
+   - `quiet` — shift daily utility tools toward *Quiet Workbench* (85%+ calm
+     ground, `1px` hairlines, thumb-zone primary action).
+   - `harden` — fix keyboard `:focus-visible`, `>= 44px` tap targets, safe-area
+     insets, dialog focus traps, `prefers-reduced-motion`, and empty/error states.
+5. **Prove Improvement & Visually Verify (Max 2 Passes):**
+   - Compare against baseline:
+     ```bash
+     python3 skills/enamel/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
+     ```
+   - Inspect rendered desktop (`1440×900`) and mobile (`390×844`) views for
+     zero overlap, zero clipping, and zero horizontal overflow.
+
+## Hard Rules
+
+- Never break existing functional state, routes, or event handlers while refactoring presentation.
+- Never replace one AI template with another—honor the project's physical metaphor.
+- Cap visual fix loops at **2 bounded passes**.

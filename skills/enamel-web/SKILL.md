@@ -1,6 +1,12 @@
 ---
 name: enamel-web
-description: Unconstrained web design lens for the Enamel design system. Use when designing websites, landing pages, portfolios, monographs, or web apps without rigid utility-grid box traps, stacked-band templates, or synthetic AI color slop.
+description: >-
+  Unconstrained HTML/CSS, React, and Tailwind web design lens for Enamel. Use
+  when building websites, landing pages, portfolios, monographs, exhibitions,
+  dark-mode astronomy/industrial worlds, floating navigation (docks, spines,
+  compasses, pennants), porcelain CSS luster, serif typography, or draggable
+  spring motion without rigid grid box traps or AI neon slop. Do not use for
+  backend services, print CSS bugfixes, or pure JS logic debugging.
 ---
 
 # Enamel Web — Unconstrained Spatial Web Craft

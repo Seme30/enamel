@@ -1,0 +1,306 @@
+{
+  "version": "1.0.0",
+  "schema": "agentskills-trigger-evals/v1",
+  "description": "Trigger evaluation suite for the Enamel skill family — measures accurate skill activation across explicit, implicit, and conversational design prompts while preventing false positives on non-UI engineering tasks.",
+  "skills": [
+    "enamel",
+    "enamel-web",
+    "enamel-polish",
+    "enamel-copy",
+    "enamel-native"
+  ],
+  "should_trigger": [
+    {
+      "id": "trig-01",
+      "prompt": "Design a website for a neighborhood sourdough bakery and stone flour mill that feels joyful and human.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-02",
+      "prompt": "My landing page looks like generic AI purple-gradient SaaS slop. Make it feel warm, sunlit, and handcrafted.",
+      "expected_skills": ["enamel", "enamel-polish"],
+      "style": "implicit"
+    },
+    {
+      "id": "trig-03",
+      "prompt": "Build an interactive portfolio with floating draggable studio cards instead of a boring 3-column Tailwind grid.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-04",
+      "prompt": "Pick a daylight mineral color palette and serif/sans font pairing for an architectural desert monograph.",
+      "expected_skills": ["enamel"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-05",
+      "prompt": "Audit our frontend CSS for neon glow shadows, transition: all, and WCAG contrast bugs.",
+      "expected_skills": ["enamel", "enamel-polish"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-06",
+      "prompt": "Our hero section has way too many subtitles, // EYEBROW labels, and buzzwords like 'effortlessly elevate your workflow'. Strip it down.",
+      "expected_skills": ["enamel-copy", "enamel-polish"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-07",
+      "prompt": "Help me choose a grounded product name for our ceramic kiln timer—not something cheesy like LuminaFlow.",
+      "expected_skills": ["enamel-copy", "enamel"],
+      "style": "conversational"
+    },
+    {
+      "id": "trig-08",
+      "prompt": "Refactor this Jetpack Compose app screen so it drops the top-bar gradient and feels calm and daylight-first.",
+      "expected_skills": ["enamel-native", "enamel"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-09",
+      "prompt": "Create a quiet SwiftUI field journal app for hikers with crisp hairlines and one thumb-zone primary button.",
+      "expected_skills": ["enamel-native", "enamel"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-10",
+      "prompt": "Make this dark-mode astronomy observatory site look atmospheric and poetic using brass and deep indigo, not cyberpunk neon.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "implicit"
+    },
+    {
+      "id": "trig-11",
+      "prompt": "Everything on our homepage is trapped in stacked boxes. Rethink the spatial layout and navigation.",
+      "expected_skills": ["enamel", "enamel-web", "enamel-polish"],
+      "style": "conversational"
+    },
+    {
+      "id": "trig-12",
+      "prompt": "Generate an ENAMEL.md design brief and CSS tokens for a deep-ocean bathysphere telemetry dashboard.",
+      "expected_skills": ["enamel"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-13",
+      "prompt": "This page feels too loud and cluttered for a daily notes tool—calm it down into a quiet workbench.",
+      "expected_skills": ["enamel-polish", "enamel"],
+      "style": "implicit"
+    },
+    {
+      "id": "trig-14",
+      "prompt": "Fix the jerky animations and add prefers-reduced-motion and focus-visible rings before we ship.",
+      "expected_skills": ["enamel-polish", "enamel-web"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-15",
+      "prompt": "Can we design a lush solarpunk botanical showcase with a floating bottom glass dock instead of a top navbar?",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-16",
+      "prompt": "Cut all the redundant helper text under our buttons and write crisp 2-word labels.",
+      "expected_skills": ["enamel-copy"],
+      "style": "shorthand"
+    },
+    {
+      "id": "trig-17",
+      "prompt": "Export our Enamel kiln palette into Flutter Material 3 and React Native theme tokens.",
+      "expected_skills": ["enamel-native", "enamel"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-18",
+      "prompt": "Give this alpine cloud-monastery landing page more air, finer serif typography, and wind-swaying navigation.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "conversational"
+    },
+    {
+      "id": "trig-19",
+      "prompt": "Critique my React landing page and tell me what makes it look vibe-coded.",
+      "expected_skills": ["enamel-polish", "enamel"],
+      "style": "conversational"
+    },
+    {
+      "id": "trig-20",
+      "prompt": "De-slop src/components/Hero.tsx without breaking any click handlers or analytics.",
+      "expected_skills": ["enamel-polish"],
+      "style": "shorthand"
+    },
+    {
+      "id": "trig-21",
+      "prompt": "Replace Inter on our exhibition site with a better editorial serif + tabular mono pairing.",
+      "expected_skills": ["enamel", "enamel-web", "enamel-polish"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-22",
+      "prompt": "How do I give ceramic buttons real 3D specular porcelain luster in CSS without neon shadows?",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "conversational"
+    },
+    {
+      "id": "trig-23",
+      "prompt": "Build a museum amber fossil archive using a left vertical margin spine instead of a header.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-24",
+      "prompt": "Run visual QA and edge-case hardening on our marketing site across 1440px desktop and 390px mobile.",
+      "expected_skills": ["enamel-polish"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-25",
+      "prompt": "Design a warm candlelit breathwork app with zero streaks or motivational clutter.",
+      "expected_skills": ["enamel", "enamel-native", "enamel-copy"],
+      "style": "implicit"
+    },
+    {
+      "id": "trig-26",
+      "prompt": "Turn our post-apocalyptic game lore site into a dusty Corten-steel wind-citadel world—no neon cyberpunk.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-27",
+      "prompt": "Make this fintech treasury workbench feel trustworthy, daylight-bright, and dead simple to scan.",
+      "expected_skills": ["enamel", "enamel-web"],
+      "style": "implicit"
+    },
+    {
+      "id": "trig-28",
+      "prompt": "Write a 5-line creative brief for a Japanese ceramic artist's studio monograph.",
+      "expected_skills": ["enamel"],
+      "style": "explicit"
+    },
+    {
+      "id": "trig-29",
+      "prompt": "Our Flutter app has pure #000000 dark mode and loud gradient app bars—clean it up.",
+      "expected_skills": ["enamel-native", "enamel-polish"],
+      "style": "implicit"
+    },
+    {
+      "id": "trig-30",
+      "prompt": "Make these draggable cards feel weighted with spring physics and clear drag indicators.",
+      "expected_skills": ["enamel", "enamel-web", "enamel-polish"],
+      "style": "conversational"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "id": "neg-01",
+      "prompt": "Write a PostgreSQL migration to add a composite index on orders(user_id, created_at).",
+      "reason": "Database schema work with no UI or design component"
+    },
+    {
+      "id": "neg-02",
+      "prompt": "Debug why our Kubernetes pod is entering CrashLoopBackOff due to OOMKilled.",
+      "reason": "Infrastructure and container debugging"
+    },
+    {
+      "id": "neg-03",
+      "prompt": "Implement JWT refresh token rotation in our Go backend auth service.",
+      "reason": "Backend security implementation"
+    },
+    {
+      "id": "neg-04",
+      "prompt": "Fix the merge conflict during git rebase onto main.",
+      "reason": "Git version control operation"
+    },
+    {
+      "id": "neg-05",
+      "prompt": "Optimize this Python pandas script that aggregates 4 million CSV rows.",
+      "reason": "Data engineering and backend performance"
+    },
+    {
+      "id": "neg-06",
+      "prompt": "Configure Terraform modules for an AWS S3 bucket with KMS encryption.",
+      "reason": "Cloud IaC provisioning"
+    },
+    {
+      "id": "neg-07",
+      "prompt": "Write unit tests for our Stripe webhook signature verification endpoint.",
+      "reason": "Backend payment webhook logic"
+    },
+    {
+      "id": "neg-08",
+      "prompt": "Explain the difference between TCP and UDP congestion control.",
+      "reason": "General computer networking question"
+    },
+    {
+      "id": "neg-09",
+      "prompt": "Set up a GitHub Actions workflow to build and publish a Rust crate to crates.io.",
+      "reason": "CI/CD release automation for a Rust library"
+    },
+    {
+      "id": "neg-10",
+      "prompt": "Parse this nested JSON payload in TypeScript and validate it with Zod.",
+      "reason": "Pure data validation logic"
+    },
+    {
+      "id": "neg-11",
+      "prompt": "Write a bash script to rotate nginx access logs older than 14 days.",
+      "reason": "Linux system administration"
+    },
+    {
+      "id": "neg-12",
+      "prompt": "Help me solve this GraphQL N+1 query problem using DataLoader.",
+      "reason": "Backend API performance optimization"
+    },
+    {
+      "id": "neg-13",
+      "prompt": "Investigate a memory leak in our Android PDFBox bitmap decoder.",
+      "reason": "Native runtime bug fix, not visual design"
+    },
+    {
+      "id": "neg-14",
+      "prompt": "Convert this ffmpeg command to transcode H.265 video to 1080p MP4.",
+      "reason": "CLI media transcoding"
+    },
+    {
+      "id": "neg-15",
+      "prompt": "Draft a Firestore security rule preventing users from modifying another user's document.",
+      "reason": "Database access control rules"
+    },
+    {
+      "id": "neg-16",
+      "prompt": "Fix the broken CSS Grid page-break bug in our A4 invoice PDF print stylesheet.",
+      "reason": "Borderline UI-adjacent: print pagination bugfix, not aesthetic design"
+    },
+    {
+      "id": "neg-17",
+      "prompt": "Debug a React hydration mismatch error inside useEffect when reading window.innerWidth.",
+      "reason": "Borderline UI-adjacent: React runtime lifecycle debugging"
+    },
+    {
+      "id": "neg-18",
+      "prompt": "Add dark mode toggle persistence to localStorage without changing any colors or CSS.",
+      "reason": "Borderline UI-adjacent: pure client state persistence with explicit no-styling constraint"
+    },
+    {
+      "id": "neg-19",
+      "prompt": "Update the OpenAPI 3.1 YAML spec for the /v2/invoices endpoint.",
+      "reason": "API contract documentation, not UI copy or visual design"
+    },
+    {
+      "id": "neg-20",
+      "prompt": "Fix TypeScript generic prop inference errors in ButtonProps.ts.",
+      "reason": "Borderline UI-adjacent: TypeScript type-system debugging only"
+    },
+    {
+      "id": "neg-21",
+      "prompt": "Configure Vite manualChunks code-splitting to reduce our JavaScript bundle size.",
+      "reason": "Frontend build-tool optimization, not visual design"
+    },
+    {
+      "id": "neg-22",
+      "prompt": "Fix a flaky Playwright test timeout when waiting for /api/orders to return 200.",
+      "reason": "E2E test flakiness debugging, not visual craft"
+    }
+  ]
+}

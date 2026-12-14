@@ -351,6 +351,14 @@
       .ridge-opening, .wind-deck, .ridge-notes { grid-template-columns: 1fr; }
       .ridge-title-block, .monastery-plate { grid-column: 1 / -1; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
