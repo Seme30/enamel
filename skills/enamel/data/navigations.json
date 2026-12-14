@@ -6,8 +6,8 @@
       "name": "Floating Porcelain Pebbles",
       "anchor": "Top-left brand pill + top-right glazed ceramic swatch pebbles",
       "material": "Frosted porcelain glass (`backdrop-filter: blur(12px)`) with 1px hairline and glazed organic beads",
-      "mobile_collapse": "Hide swatch label text below 860px; keep compact pills floating cleanly without stacking",
-      "aria_contract": "<nav aria-label>, aria-pressed on active swatch, >=44px touch expansion via ::before, clear :focus-visible ring",
+      "mobile_collapse": "Keep every link's text label below 860px, shortened if space is tight; a link shown as a bare bead or icon must carry an aria-label naming its destination. Keep pills floating without stacking",
+      "aria_contract": "<nav aria-label>, every link and swatch has visible text or an aria-label, aria-pressed on active swatch, >=44px touch expansion via ::before, clear :focus-visible ring",
       "best_for": ["Sunlit Atelier Table", "Z-Plane Editorial Collage"],
       "tags": ["studio", "portfolio", "creative", "brand", "bakery", "ceramics", "colorful", "cafe"]
     },
