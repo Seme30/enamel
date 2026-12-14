@@ -520,5 +520,30 @@ class TestIssue35UtilityCss(unittest.TestCase):
         for rule, line in cases.items():
             self.assertIn(rule, self.rule_ids(line + "\n"), rule)
 
+
+class TestIssue31CommentsIgnored(unittest.TestCase):
+    def rules(self, text: str, ext: str) -> list[str]:
+        return sorted({f.rule for f in audit.scan_text(text, "x" + ext, ext, "auto")})
+
+    def test_comment_text_never_triggers_rules(self) -> None:
+        cases = {
+            ".css": "/*\n effortlessly world-class\n transition: all; background: #000;\n*/\n.btn { transition: transform .2s; } /* not transition: all */\n",
+            ".tsx": "// effortlessly world-class\nconst a = 1; // transition: all\n/* bg-gradient-to-r from-purple-500 to-cyan-400\n   seamless synergy */\nexport const B = () => <p>{/* effortlessly world-class */}Bowls</p>;\n",
+            ".html": "<!--\n effortlessly world-class\n-->\n<p>Bowls</p>\n<style>/* transition: all */ p { color: #1a1a1a; }</style>\n",
+        }
+        for ext, text in cases.items():
+            self.assertEqual(self.rules(text, ext), [], ext)
+
+    def test_code_and_strings_around_comments_are_still_checked(self) -> None:
+        self.assertIn("transition-all", self.rules(".btn { transition: all .2s; } /* note */\n", ".css"))
+        self.assertIn("transition-all", self.rules('const s = "a//b"; const css = `transition: all 1s`;\n', ".tsx"))
+        self.assertIn("ai-buzzword-copy", self.rules('<a href="https://example.com">Effortlessly world-class</a>\n', ".tsx"))
+
+    def test_line_numbers_and_ignore_markers_survive(self) -> None:
+        findings = audit.scan_text("/* a\nb */\n.x { transition: all 1s; }\n", "x.css", ".css", "auto")
+        self.assertEqual([f.line for f in findings if f.rule == "transition-all"], [3])
+        ignored = ".x { transition: all 1s; } /* enamel-ignore */\n"
+        self.assertNotIn("transition-all", self.rules(ignored, ".css"))
+
 if __name__ == "__main__":
     unittest.main()

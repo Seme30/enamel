@@ -579,6 +579,60 @@ def scan_file(
     return scan_text(full_text, rel, ext, mode, path=path, brief_contract=brief_contract, scopes=scopes)
 
 
+LINE_COMMENT_EXTS = {".js", ".ts", ".jsx", ".tsx", ".scss", ".kt", ".swift", ".dart"}
+MARKUP_EXTS = {".html", ".htm", ".vue", ".svelte"}
+LINE_COMMENT_OPENERS = set(" \t;{}(),=")
+
+
+def strip_comments(text: str, ext: str) -> str:
+    markup = ext in MARKUP_EXTS
+    line_comments = ext in LINE_COMMENT_EXTS
+    strings = not markup
+    out = list(text)
+    i, n = 0, len(text)
+    quote = ""
+
+    def blank(start: int, end: int) -> None:
+        if "enamel-ignore" in text[start:end]:
+            return
+        for k in range(start, end):
+            if out[k] != "\n":
+                out[k] = " "
+
+    while i < n:
+        ch = text[i]
+        if quote:
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote or (ch == "\n" and quote != "`"):
+                quote = ""
+            i += 1
+            continue
+        if strings and ch in "\"'`":
+            quote = ch
+        elif markup and text.startswith("<!--", i):
+            end = text.find("-->", i + 4)
+            end = n if end < 0 else end + 3
+            blank(i, end)
+            i = end
+            continue
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = n if end < 0 else end + 2
+            blank(i, end)
+            i = end
+            continue
+        elif line_comments and text.startswith("//", i) and (i == 0 or text[i - 1] in LINE_COMMENT_OPENERS or text[i - 1] == "\n"):
+            end = text.find("\n", i)
+            end = n if end < 0 else end
+            blank(i, end)
+            i = end
+            continue
+        i += 1
+    return "".join(out)
+
+
 def scan_text(
     full_text: str,
     rel: str,
@@ -588,6 +642,7 @@ def scan_text(
     brief_contract: dict | None = None,
     scopes: set[str] | None = None,
 ) -> list[Finding]:
+    full_text = strip_comments(full_text, ext)
     lines = full_text.splitlines()
     findings: list[Finding] = []
 
