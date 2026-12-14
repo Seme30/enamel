@@ -20,7 +20,7 @@ metadata:
 
 An optional platform adapter for the core `enamel` design system. Use this lens **only** when the user asks to design or refactor a native mobile app (Jetpack Compose, SwiftUI, Flutter, or React Native). Do not inject mobile frameworks into web or general design tasks.
 
-> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), which is `../enamel` next to this skill. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root.
+> **Running the scripts:** run every command from the user's project root. `<enamel>` stands for the folder holding the core `enamel` skill's `SKILL.md` (for example `~/.claude/skills/enamel`), which is `../enamel` next to this skill. Substitute the real path; never `cd` into the skill folder, and always write `ENAMEL.md` to the project root. On Windows, use `py -3` wherever a command says `python3`.
 
 ## Required Sequence
 

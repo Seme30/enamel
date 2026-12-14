@@ -28,6 +28,19 @@ TYPOGRAPHY_PATH = DATA_DIR / "typography.json"
 SUBJECT_LIMIT = 240
 
 
+def read_text_any(path: Path) -> str:
+    raw = path.read_bytes()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16")
+    return raw.decode("utf-8-sig", errors="replace")
+
+
+def use_safe_console() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
 def clean_subject(prompt: str) -> str:
     text = re.sub(r"[#`<>|*_\[\]\\]", "", " ".join(prompt.split())).strip()
     return text if len(text) <= SUBJECT_LIMIT else text[:SUBJECT_LIMIT].rstrip() + "…"
@@ -596,7 +609,7 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
     if not path.is_file():
         print(f"Error: {path} not found.", file=sys.stderr)
         return 2
-    text = path.read_text(encoding="utf-8")
+    text = read_text_any(path)
     m = re.search(r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)\s+navigation=([a-z0-9-]+)\s+motion=([a-z0-9-]+)", text)
     if not m:
         print(f"Warning: {path} is missing an `enamel-meta:` header line.", file=sys.stderr)
@@ -679,6 +692,7 @@ def render_terminal(b: dict) -> str:
 
 
 def main() -> int:
+    use_safe_console()
     parser = argparse.ArgumentParser(description="Generate an Enamel 5-Line Creative Brief and persistent ENAMEL.md.")
     parser.add_argument("prompt", nargs="?", help="Plain-language project or design request")
     parser.add_argument("--palette", help="Override starter palette key")

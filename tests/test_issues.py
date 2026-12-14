@@ -598,5 +598,49 @@ class TestIssue30PromptIsData(unittest.TestCase):
         self.assertEqual(brief.clean_subject("የቤተሰብ ሕግ ቢሮ"), "የቤተሰብ ሕግ ቢሮ")
         self.assertLessEqual(len(brief.clean_subject("bowls " * 200)), brief.SUBJECT_LIMIT + 1)
 
+
+class TestIssue29Windows(unittest.TestCase):
+    def run_script(self, script: str, *args: str, cwd: Path, encoding: str = "utf-8") -> subprocess.CompletedProcess:
+        env = dict(os.environ, PYTHONIOENCODING=encoding)
+        return subprocess.run([sys.executable, str(ROOT / "skills/enamel" / script), *args], cwd=cwd, capture_output=True, env=env)
+
+    def test_cp1252_console_does_not_crash_on_amharic(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            (cwd / "am.html").write_text("<p>ፍጹም ምርጥ effortlessly world-class</p>\n", encoding="utf-8")
+            result = self.run_script("scripts/audit.py", "am.html", cwd=cwd, encoding="cp1252")
+            self.assertNotIn(b"UnicodeEncodeError", result.stderr)
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(self.run_script("scripts/brief.py", "የቤተሰብ ሕግ ቢሮ", cwd=cwd, encoding="cp1252").returncode, 0)
+
+    def test_utf16_brief_and_baseline_are_read(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            self.assertEqual(self.run_script("scripts/brief.py", "a pottery studio", "--utility-css", "--write", "ENAMEL.md", cwd=cwd).returncode, 0)
+            text = (cwd / "ENAMEL.md").read_text(encoding="utf-8")
+            (cwd / "ENAMEL.md").write_bytes(text.encode("utf-16"))
+            self.assertEqual(self.run_script("scripts/brief.py", "--check", "ENAMEL.md", cwd=cwd).returncode, 0)
+            (cwd / "a.css").write_text(".a { color: #1a1a1a; }\n", encoding="utf-8")
+            self.assertEqual(self.run_script("scripts/audit.py", "a.css", "--brief", "ENAMEL.md", cwd=cwd).returncode, 0)
+            self.assertTrue(audit.load_brief_contract(cwd / "ENAMEL.md")["utility_css"])
+            baseline = self.run_script("scripts/audit.py", "a.css", "--json", cwd=cwd).stdout.decode("utf-8")
+            (cwd / "before.json").write_bytes(baseline.encode("utf-16"))
+            self.assertEqual(self.run_script("scripts/audit.py", "a.css", "--baseline", "before.json", cwd=cwd).returncode, 0)
+
+    def test_reported_paths_use_forward_slashes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src" / "ui").mkdir(parents=True)
+            (root / "src/ui/a.css").write_text(".a { transition: all 1s; }\n", encoding="utf-8")
+            findings = audit.scan_file(root / "src/ui/a.css", root, "auto")
+            self.assertEqual({f.file for f in findings}, {"src/ui/a.css"})
+
+    def test_docs_have_no_posix_only_temp_paths_and_mention_py_launcher(self) -> None:
+        for doc in sorted((ROOT / "skills").rglob("*.md")):
+            text = doc.read_text(encoding="utf-8")
+            self.assertNotIn("/tmp/", text, doc.relative_to(ROOT))
+            if doc.name == "SKILL.md" and "`<enamel>` stands for" in text:
+                self.assertIn("py -3", text, doc.relative_to(ROOT))
+
 if __name__ == "__main__":
     unittest.main()
