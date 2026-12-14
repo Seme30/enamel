@@ -92,5 +92,5 @@ Weak typographic contrast (`32px` heading over `16px` body = `2:1`) forces desig
      line-height: 1.72;
    }
    ```
-6. **Use the *Italic Breath*:** Instead of adding a gray subtitle paragraph beneath a headline, pair a roman display title with a single italic phrase (`<em>Made for human eyes.</em>`) in muted ink or anchor pigment.
+6. **No italic tagline under the headline:** A roman headline followed by an italic phrase ("Family law, *handled gently.*") is one of the most recognizable generated hero styles. If the headline needs support, write one plain sentence of real information (hours, price, who it is for) at body size, or nothing.
 7. **Respect Contrast Everywhere:** Display text over photography MUST sit over an intentional atmospheric scrim or open sky/shadow zone achieving WCAG AA (`>= 4.5:1` body, `>= 3:1` large display).

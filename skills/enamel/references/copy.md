@@ -16,13 +16,17 @@ editorial prose (essays, stories, documentation) where the reader came to read.
 
 ### UI Copy Benchmarks
 
+Good copy comes from the subject: what it is, who it's for, what to do next.
+The examples below are for a neighborhood bakery; write yours from your own
+subject, never from this table.
+
 | UI Element | Guiding Budget | Human Craft | AI Slop |
 | --- | --- | --- | --- |
-| Focal headline | 2–6 words | `Made for human eyes.` | `Revolutionize Your Digital Experience With Next-Gen Craft` |
-| Whisper line (optional) | <= 9 words | `Warm porcelain light. Unconstrained space.` | `Effortlessly unlock seamless workflows with our intelligent, AI-powered platform.` |
-| Section / chapter cue | 1–4 words | `On the table.` | `// CORE CAPABILITIES — Built for Modern Teams` |
-| Interactive object label | 1–2 words | `Kiln`, `Glaze`, `Breath` | `Intelligent Adaptive Surface Technology` |
-| Control / action | 1–3 words | `Tidy`, `Begin`, `Add note` | `Start Your Seamless Journey Today ->` |
+| Focal headline | 2–6 words | `Sourdough baked daily on Elm Street` | `Revolutionize Your Digital Experience With Next-Gen Craft` |
+| Supporting line (optional) | <= 9 words | `Open 7–2, closed Mondays. Order by noon for pickup.` | `Effortlessly unlock seamless workflows with our intelligent, AI-powered platform.` |
+| Section / chapter cue | 1–4 words | `Opening hours` | `// CORE CAPABILITIES — Built for Modern Teams` |
+| Interactive object label | 1–2 words | `Rye`, `Seeded`, `Baguette` | `Intelligent Adaptive Surface Technology` |
+| Control / action | 1–3 words | `Order`, `See menu`, `Call us` | `Start Your Seamless Journey Today ->` |
 | Card subtitle | **0 words** by default | *(let the real image or value speak)* | `Manage and organize everything in one unified smart workspace.` |
 
 ---
@@ -37,6 +41,9 @@ editorial prose (essays, stories, documentation) where the reader came to read.
    real physical artifact, date, or honest measurement speaks louder.
 5. **Narrating obvious controls:** A button labeled `Save` or `Play` never
    needs a caption underneath explaining what saving or playing does.
+6. **Fragment slogans:** Strings of two- or three-word sentences
+   (`Quiet light. Honest space.`) sound crafted and say nothing. Write one
+   plain sentence that carries a fact instead.
 
 ---
 

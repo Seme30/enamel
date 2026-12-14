@@ -215,14 +215,12 @@ class TestIssue5ReferenceCopyExamples(unittest.TestCase):
                 rows.extend(re.findall(r"`([^`]+)`", cells[2]))
         return rows
 
-    @open_issue(5)
     def test_good_copy_examples_are_not_fragment_slogans(self) -> None:
         examples = self.human_craft_examples()
         self.assertTrue(examples)
         slogans = [e for e in examples if self.FRAGMENT_SLOGAN.match(e)]
         self.assertEqual(slogans, [])
 
-    @open_issue(5)
     def test_typography_reference_does_not_teach_italic_tagline_headlines(self) -> None:
         text = (REFS_DIR / "typography.md").read_text(encoding="utf-8")
         self.assertNotIn("Italic Breath", text)
