@@ -565,7 +565,8 @@ def render_enamel_md(
 Run from the project root. `<enamel>` is the folder of the installed `enamel` skill (on the machine that wrote this brief: `{enamel_dir_hint()}`).
 
 ```bash
-python3 <enamel>/scripts/audit.py . --mode auto --strict
+python3 <enamel>/scripts/brief.py --check ./ENAMEL.md
+python3 <enamel>/scripts/audit.py . --brief ./ENAMEL.md --strict
 ```
 """
 
@@ -645,12 +646,44 @@ Run from the project root. `<enamel>` is the folder of the installed `enamel` sk
 
 ```bash
 python3 <enamel>/scripts/brief.py --check ./ENAMEL.md
-python3 <enamel>/scripts/audit.py . --brief ./ENAMEL.md --mode auto --strict
+python3 <enamel>/scripts/audit.py . --brief ./ENAMEL.md --strict
 ```
 """
 
 
-def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: dict, optics: dict | None = None) -> int:
+BRIEF_CONTRAST_PAIRS = [
+    ("ink", "ground"),
+    ("ink", "paper"),
+    ("muted", "ground"),
+    ("muted", "paper"),
+    ("anchor", "ground"),
+    ("anchor", "paper"),
+    ("on-anchor", "anchor"),
+    ("on-accent", "accent"),
+]
+
+
+def brief_contrast_errors(text: str) -> list[str]:
+    from audit import contrast_ratio
+
+    tokens = {m.group(1): m.group(2).lower() for m in re.finditer(r"--enamel-([a-z-]+)\s*:\s*(#[0-9a-fA-F]{6})\b", text)}
+    errors = []
+    for fg, bg in BRIEF_CONTRAST_PAIRS:
+        if fg in tokens and bg in tokens:
+            ratio = contrast_ratio(tokens[fg], tokens[bg])
+            if ratio < 4.5:
+                errors.append(f"--enamel-{fg} {tokens[fg]} on --enamel-{bg} {tokens[bg]} is {ratio:.2f}:1; WCAG 2.2 AA text needs 4.5:1")
+    return errors
+
+
+def check_enamel_md(
+    path: Path,
+    palettes: dict,
+    typography: dict,
+    navigations: dict,
+    optics: dict | None = None,
+    routes: bool = True,
+) -> int:
     if optics is None:
         optics = load_registries()[1]
     if not path.is_file():
@@ -682,11 +715,13 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
     todos = len(re.findall(r"TODO\(enamel\)", text)) + len(LEGACY_TODO_RE.findall(text))
     if todos:
         errors.append(f"Open brief still has {todos} TODO field(s); fill them from the subject")
+    else:
+        errors.extend(brief_contrast_errors(text))
 
     # Verify any local HTML route files declared in `## Site Map & Shared Shell`
     site_map_match = re.search(r"## Site Map & Shared Shell\b(.*?)(?:\n## |\Z)", text, flags=re.S)
     verified_routes = 0
-    if site_map_match:
+    if site_map_match and routes:
         for row_target in re.findall(r"^\|\s*(?:[^|\\]|\\.)+\|\s*`([^`]+)`\s*\|", site_map_match.group(1), flags=re.M):
             clean = row_target.replace("\\|", "|").split("#", 1)[0].split("?", 1)[0].strip()
             if clean.lower().endswith((".html", ".htm")) and not re.match(r"^(?:https?:|/|#)", clean):
@@ -757,6 +792,7 @@ def main() -> int:
     parser.add_argument("--write", metavar="PATH", help="Write persistent ENAMEL.md memory file to PATH")
     parser.add_argument("--force", action="store_true", help="With --write, replace an existing file (the old one is kept as <file>.bak)")
     parser.add_argument("--check", metavar="PATH", help="Validate an existing ENAMEL.md file against registries")
+    parser.add_argument("--brief-only", action="store_true", help="With --check, skip the site-map file check (use before the pages exist)")
     parser.add_argument("--utility-css", action="store_true", help="Record that this project styles with utility classes (Tailwind); the auditor then skips the utility-wall rule")
     parser.add_argument("--json", action="store_true", help="Emit full recommendation as JSON")
     parser.add_argument("--list", action="store_true", help="List all palettes, typography pairings, and nav paradigms")
@@ -765,7 +801,7 @@ def main() -> int:
     palettes, optics, typography, navigations = load_registries()
 
     if args.check:
-        return check_enamel_md(Path(args.check), palettes, typography, navigations, optics)
+        return check_enamel_md(Path(args.check), palettes, typography, navigations, optics, routes=not args.brief_only)
 
     if args.list:
         print(f"Palettes ({len(palettes)} WCAG/OKLCH verified):")

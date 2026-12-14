@@ -29,9 +29,12 @@ nature, physical light, and unconstrained space.
 
 ## Five Pillars of Enamel Craft
 
-1. **Unconstrained Space:** Treat the viewport as a physical room, gallery
-   wall, or studio table—not a vertical stack of `max-w-7xl` boxes. Use Z-depth,
-   overlap, negative space (*ma*), floating objects, and organic drift.
+1. **Space That Fits the Subject:** Things people use to get something done
+   (firms, shops, clinics, dashboards, docs) get a plain top bar and clear
+   editorial sections or a quiet workbench. Subjects people come to explore
+   (exhibitions, portfolios, museums) may use Z-depth, overlap, floating
+   objects and organic drift. Either way, never the stock stack of identical
+   `max-w-7xl` bands.
 2. **Blissful Daylight Pigment & Sculptural Light:** Colorful does not mean
    neon AI slop. Use mineral and gouache pigments unified by real sunlight,
    layered warm shadows, and subtle porcelain specular luster—never electric
@@ -59,14 +62,15 @@ nature, physical light, and unconstrained space.
    bar plus 8 floating navigations, 4 material optics profiles) and lock every migrated route, shared
    navigation shell, and editorial footer—never stop at the homepage on a site migration.
    `--write` refuses to replace an existing `ENAMEL.md`; add `--force` only when the user asks for a fresh brief (the old one is kept as `ENAMEL.md.bak`).
-   If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then re-run `--check` until it passes. Never substitute a preset you were not given.
+   If it reports an **open brief** (no preset fits the subject), fill every `TODO(enamel)` marker in `ENAMEL.md` from the subject and its audience, then run `python3 <enamel>/scripts/brief.py --check ./ENAMEL.md --brief-only` until it passes (it also checks your colors meet 4.5:1). The full `--check` also requires every route file, so it passes once the pages exist. Never substitute a preset you were not given.
 3. **Build by Hand:** Compose unconstrained space, non-slop typography,
    sculptural light, and physical motion. Write handwritten CSS unless
    `ENAMEL.md` sets `utility_css=true` (the user asked for Tailwind, or the
    codebase already uses it); see [adapters/web-css.md](./adapters/web-css.md).
-4. **Audit Against Real AI Slop:**
+4. **Audit Against Real AI Slop** from the project root:
    ```bash
-   python3 <enamel>/scripts/audit.py <target-dir>
+   python3 <enamel>/scripts/brief.py --check ./ENAMEL.md
+   python3 <enamel>/scripts/audit.py . --brief ./ENAMEL.md --strict
    ```
 5. **Human Visual Check:** Inspect desktop and mobile rendered views, confirm
    nothing clips or feels boxed into a generic grid, and verify every element

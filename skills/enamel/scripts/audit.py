@@ -355,7 +355,7 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "slop-display-font",
         "warning",
         re.compile(
-            r"--(?:enamel-)?font-(?:display|heading|title)\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b|"
+            r"--(?:enamel-)?font-(?:display|heading|title)\s*:\s*['\"]?(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)['\"]?\s*(?:[,;}]|$)|"
             r"\bfont-\[['\"]?(?:Inter|Geist|Roboto|Poppins|Arial)['\"]?\]|"
             r"\b(?:display|heading|title)\s*:\s*\[\s*['\"](?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b",
             re.I,
@@ -610,7 +610,7 @@ BODY_SELECTOR_RE = re.compile(r"(?:^|[\s,])(?:body|p|\.(?:prose|article|body)[\w
 DISPLAY_FONT_VAR_RE = re.compile(r"--(?:enamel-)?(?:font-)?(?:display|heading|headline|title)(?:-font)?\s*:\s*([^;\n}]+)", re.I)
 CUSTOM_PROP_RE = re.compile(r"(--[\w-]+)\s*:\s*([^;\n}]+)")
 OVERUSED_DISPLAY_FACES = {"fraunces", "instrument serif", "playfair display", "space grotesk", "syne", "plus jakarta sans"}
-SLOP_FONT_FAMILY_RE = re.compile(r"font-family\s*:[^;\n]*\b(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)\b", re.I)
+SLOP_FONT_FAMILY_RE = re.compile(r"font-family\s*:\s*['\"]?(?:Inter|Geist|Roboto|Poppins|Open Sans|Arial)['\"]?\s*(?:[,;}]|$)", re.I | re.M)
 COMPONENT_MOTION_RE = re.compile(r"<motion\.|\banimate-(?:bounce|pulse|spin|ping)\b")
 CUBIC_BEZIER_RE = re.compile(
     r"cubic-bezier\(\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)\s*,\s*([+-]?[0-9.]+)\s*\)",

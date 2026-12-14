@@ -897,5 +897,58 @@ class TestShowcaseFollowsOwnGuidance(unittest.TestCase):
         self.assertIn("setLifted", table)
         self.assertIn('el.addEventListener("keydown"', table)
 
+
+class TestTrialFindings(_Registries):
+    def rules(self, text: str) -> set[str]:
+        return {f.rule for f in audit.scan_text(text, "x.css", ".css", "auto")}
+
+    def test_generic_fallback_font_is_not_a_slop_display_font(self) -> None:
+        self.assertNotIn("slop-display-font", self.rules(':root { --font-display: "Archivo", "Arial Narrow", sans-serif; }\n'))
+        self.assertNotIn("slop-display-font", self.rules('h1 {\n  font-family: "Archivo", Arial, sans-serif;\n}\n'))
+        self.assertIn("slop-display-font", self.rules(':root { --font-display: "Inter", sans-serif; }\n'))
+        self.assertIn("slop-display-font", self.rules("h1 { font-family: Inter, sans-serif; }\n"))
+
+    def write_brief(self, tmp: str, ink: str = "#1a1a1a") -> Path:
+        brief_path = Path(tmp) / "ENAMEL.md"
+        brief_path.write_text(
+            "> `enamel-meta: palette=custom typography=custom navigation=top-bar motion=custom`\n\n"
+            "## 5-Line Creative Brief\n\n```css\n"
+            f"--enamel-ground: #ffffff;\n--enamel-ink: {ink};\n```\n\n"
+            "## Site Map & Shared Shell\n\n| Page | File |\n| --- | --- |\n| Home | `index.html` |\n",
+            encoding="utf-8",
+        )
+        return brief_path
+
+    def check(self, path: Path, *extra: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(ROOT / "skills/enamel/scripts/brief.py"), "--check", str(path), *extra],
+            capture_output=True,
+            text=True,
+        )
+
+    def test_brief_only_check_passes_before_pages_exist(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_brief(tmp)
+            self.assertNotEqual(self.check(path).returncode, 0)
+            self.assertEqual(self.check(path, "--brief-only").returncode, 0)
+
+    def test_filled_brief_colors_must_meet_contrast(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.check(self.write_brief(tmp, ink="#bbbbbb"), "--brief-only")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("4.5:1", result.stderr)
+
+    def test_one_verify_command_and_subject_first_guidance(self) -> None:
+        web = (ROOT / "skills/enamel-web/SKILL.md").read_text(encoding="utf-8")
+        core = (ROOT / "skills/enamel/SKILL.md").read_text(encoding="utf-8")
+        generated = brief.render_enamel_md(self.recommend("a neighborhood dentist"))
+        for text in (web, core, generated):
+            self.assertIn("audit.py . --brief ./ENAMEL.md --strict", text)
+        for text in (web, core):
+            self.assertIn("--brief-only", text)
+        self.assertIn("Match the subject before anything else", web)
+        for case in ("No real photos yet", "Detail pages not in the nav", "Premium or luxury subjects", "Data-heavy apps"):
+            self.assertIn(case, web)
+
 if __name__ == "__main__":
     unittest.main()
