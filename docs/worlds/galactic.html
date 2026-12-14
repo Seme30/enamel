@@ -33,7 +33,7 @@
       font-family: var(--serif);
       line-height: 1.45;
       overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100svh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -81,9 +81,15 @@
       transition: transform 0.3s var(--ease), border-color 0.3s ease;
     }
 
-    .enamel-return:hover {
-      transform: translateY(-2px);
-      border-color: var(--brass);
+    @media (hover: hover) and (pointer: fine) {
+      .enamel-return:hover {
+        transform: translateY(-2px);
+        border-color: var(--brass);
+      }
+    }
+
+    .enamel-return:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .world-hop {
@@ -107,17 +113,20 @@
       color: var(--vellum-muted);
       padding: 5px 10px;
       border-radius: 999px;
-      transition: color 0.25s ease, background-color 0.25s ease;
+      transition: color 0.25s ease, background-color 0.25s ease, transform 0.15s var(--ease);
     }
 
-    .world-hop a:hover { color: var(--vellum); }
+    @media (hover: hover) and (pointer: fine) {
+      .world-hop a:hover { color: var(--vellum); }
+    }
+    .world-hop a:active { transform: scale(0.97); }
     .world-hop a.active { background: var(--brass); color: var(--night); font-weight: 500; }
 
     /* UNIQUE NAV PARADIGM: Floating Brass Orbital Compass Dial (bottom-right) */
     .orbital-compass {
       position: fixed;
       right: clamp(18px, 3vw, 36px);
-      bottom: clamp(18px, 3vw, 34px);
+      bottom: calc(clamp(18px, 3vw, 34px) + env(safe-area-inset-bottom, 0px));
       z-index: 75;
       width: 148px;
       height: 148px;
@@ -163,14 +172,19 @@
       color: var(--vellum-muted);
       padding: 3px 6px;
       border-radius: 999px;
-      transition: color 0.25s ease, background-color 0.25s ease;
+      transition: color 0.25s ease, background-color 0.25s ease, transform 0.15s var(--ease);
     }
 
-    .compass-link:hover { color: var(--night); background: var(--brass); }
+    @media (hover: hover) and (pointer: fine) {
+      .compass-link:hover { color: var(--night); background: var(--brass); }
+    }
+    .compass-link:focus-visible { color: var(--night); background: var(--brass); }
     .compass-n { top: 12px; left: 50%; transform: translateX(-50%); }
     .compass-e { right: 8px; top: 50%; transform: translateY(-50%); }
     .compass-s { bottom: 12px; left: 50%; transform: translateX(-50%); }
     .compass-w { left: 8px; top: 50%; transform: translateY(-50%); }
+    .compass-n:active, .compass-s:active { transform: translateX(-50%) scale(0.97); }
+    .compass-e:active, .compass-w:active { transform: translateY(-50%) scale(0.97); }
 
     main { position: relative; z-index: 2; }
 
@@ -317,12 +331,24 @@
       transition: transform 0.4s var(--ease), border-color 0.3s ease;
     }
 
-    .celestial-node:hover,
+    @media (hover: hover) and (pointer: fine) {
+      .celestial-node:hover {
+        transform: scale(1.18);
+        border-color: var(--brass);
+        outline: 2px solid var(--brass);
+        outline-offset: 5px;
+      }
+    }
+
     .celestial-node[aria-pressed="true"] {
       transform: scale(1.18);
       border-color: var(--brass);
       outline: 2px solid var(--brass);
       outline-offset: 5px;
+    }
+
+    .celestial-node:active {
+      transform: scale(0.97);
     }
 
     .node-lyra    { width: 58px; height: 58px; top: 18%; left: 26%; background: radial-gradient(circle at 30% 25%, #f5efe0, #9db2c8); color: #101624; }
@@ -433,7 +459,21 @@
       .log-date { text-align: left; }
       .catalog { padding: 48px 24px 160px; }
       .world-hop { display: none; }
-      .orbital-compass { width: 118px; height: 118px; right: 14px; bottom: 14px; }
+      .orbital-compass { width: 118px; height: 118px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    .celestial-node:focus-visible,
+    .world-hop a.active:focus-visible {
+      outline: 2px solid var(--vellum);
+      outline-offset: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -441,6 +481,21 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --hairline: rgba(243, 235, 216, 0.52);
+        --brass-line: rgba(223, 176, 76, 0.85);
+      }
+
+      .enamel-return,
+      .world-hop,
+      .orbital-compass {
+        backdrop-filter: none;
+        background: var(--slate);
+        border-color: var(--brass);
       }
     }
   </style>

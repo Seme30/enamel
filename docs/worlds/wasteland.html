@@ -35,7 +35,7 @@
       font-family: var(--body);
       line-height: 1.55;
       overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100svh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -93,7 +93,11 @@
       transition: transform 0.3s var(--ease);
     }
 
-    .louver-home:hover { transform: translateY(-2px); }
+    @media (hover: hover) and (pointer: fine) {
+      .louver-home:hover { transform: translateY(-2px); }
+    }
+
+    .louver-home:active { transform: translateY(1px) scale(0.97); }
 
     .louver {
       display: inline-flex;
@@ -120,13 +124,28 @@
       font-weight: 500;
     }
 
-    .louver:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .louver:hover {
+        color: var(--bone);
+        transform: translateX(12px) skewY(var(--louver-tilt));
+        box-shadow:
+          inset 0 1px 0 rgba(221, 160, 66, 0.38),
+          inset 4px 0 0 var(--ochre),
+          0 16px 28px -10px rgba(0, 0, 0, 0.78);
+      }
+    }
+
+    .louver:focus-visible {
       color: var(--bone);
       transform: translateX(12px) skewY(var(--louver-tilt));
       box-shadow:
         inset 0 1px 0 rgba(221, 160, 66, 0.38),
         inset 4px 0 0 var(--ochre),
         0 16px 28px -10px rgba(0, 0, 0, 0.78);
+    }
+
+    .louver:active {
+      transform: translateX(8px) skewY(var(--louver-tilt)) scale(0.97);
     }
 
     /* Quiet top-right world switcher */
@@ -152,10 +171,13 @@
       color: var(--ash);
       padding: 5px 10px;
       border-radius: 999px;
-      transition: color 0.25s ease, background-color 0.25s ease;
+      transition: color 0.25s ease, background-color 0.25s ease, transform 0.15s var(--ease);
     }
 
-    .world-hop a:hover { color: var(--bone); }
+    @media (hover: hover) and (pointer: fine) {
+      .world-hop a:hover { color: var(--bone); }
+    }
+    .world-hop a:active { transform: scale(0.97); }
     .world-hop a.active { background: var(--corten); color: var(--corten-ink); }
 
     main { position: relative; z-index: 2; }
@@ -375,7 +397,11 @@
       transition: transform 0.25s var(--ease), background-color 0.25s ease, color 0.25s ease;
     }
 
-    .regime-btn:hover { transform: translateY(-2px); color: var(--bone); }
+    @media (hover: hover) and (pointer: fine) {
+      .regime-btn:hover { transform: translateY(-2px); color: var(--bone); }
+    }
+
+    .regime-btn:active { transform: translateY(1px) scale(0.97); }
 
     .regime-btn[aria-pressed="true"] {
       background: var(--ochre);
@@ -492,8 +518,51 @@
       .world-hop { display: none; }
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--ochre);
+      outline-offset: 3px;
+    }
+
+    .wind-dial:focus-visible {
+      outline: 2px solid var(--ochre);
+      outline-offset: 5px;
+    }
+
+    .regime-btn[aria-pressed="true"]:focus-visible {
+      outline: 2px solid var(--bone);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
       #dustCanvas { display: none; }
+    }
+
+    @media (prefers-contrast: more) {
+      .louver-home,
+      .world-hop,
+      .louver,
+      .citadel-telemetry,
+      .stratum {
+        backdrop-filter: none;
+        background: var(--iron);
+        border: 1px solid var(--ochre);
+      }
+
+      .telemetry-grid {
+        border-top-color: rgba(241, 229, 211, 0.5);
+      }
+
+      .dust-veil {
+        opacity: 0.35;
+      }
     }
   </style>
 </head>

@@ -32,7 +32,8 @@
       font-family: var(--body);
       line-height: 1.5;
       overflow-x: hidden;
-      padding-bottom: 120px;
+      min-height: 100svh;
+      padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Filtered morning sunlight through foliage */
@@ -50,7 +51,7 @@
     .botanical-dock {
       position: fixed;
       left: 50%;
-      bottom: clamp(18px, 3vw, 30px);
+      bottom: calc(clamp(18px, 3vw, 30px) + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
       z-index: 80;
       display: inline-flex;
@@ -78,6 +79,11 @@
       font-family: var(--display);
       font-weight: 700;
       font-size: 0.92rem;
+      transition: transform 0.15s var(--ease);
+    }
+
+    .dock-home:active {
+      transform: scale(0.97);
     }
 
     .dock-link {
@@ -87,12 +93,18 @@
       font-weight: 600;
       padding: 8px 14px;
       border-radius: 999px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s var(--ease);
     }
 
-    .dock-link:hover {
-      background: var(--leaf);
-      color: #ffffff;
+    @media (hover: hover) and (pointer: fine) {
+      .dock-link:hover {
+        background: var(--leaf);
+        color: #ffffff;
+      }
+    }
+
+    .dock-link:active {
+      transform: scale(0.97);
     }
 
     .dock-divider {
@@ -124,8 +136,13 @@
       color: var(--moss-muted);
       padding: 5px 11px;
       border-radius: 999px;
+      transition: color 0.2s ease, transform 0.15s var(--ease);
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .world-hop a:hover { color: var(--cedar); }
+    }
+    .world-hop a:active { transform: scale(0.97); }
     .world-hop a.active { background: var(--leaf); color: #ffffff; }
 
     main { position: relative; z-index: 2; }
@@ -205,13 +222,21 @@
       transition: transform 0.35s var(--ease), background-color 0.3s ease, color 0.3s ease;
     }
 
-    .terrace-tab:hover { transform: translateX(8px); }
+    @media (hover: hover) and (pointer: fine) {
+      .terrace-tab:hover { transform: translateX(8px); }
+    }
+
+    .terrace-tab:active { transform: scale(0.97); }
 
     .terrace-tab[aria-pressed="true"] {
       background: var(--leaf);
       color: #ffffff;
       border-color: transparent;
       transform: translateX(12px);
+    }
+
+    .terrace-tab[aria-pressed="true"]:active {
+      transform: translateX(12px) scale(0.97);
     }
 
     .terrace-name {
@@ -334,11 +359,45 @@
       .botanical-dock { max-width: 94vw; overflow-x: auto; }
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--leaf);
+      outline-offset: 3px;
+    }
+
+    .terrace-tab[aria-pressed="true"]:focus-visible,
+    .world-hop a.active:focus-visible {
+      outline: 2px solid var(--cedar);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --hairline: rgba(20, 36, 25, 0.52);
+      }
+
+      .botanical-dock,
+      .world-hop {
+        backdrop-filter: none;
+        background: var(--cream);
+        border-color: var(--cedar);
+      }
+
+      .terrace-tab,
+      .terrace-plate,
+      .living-pill,
+      .garden-stone {
+        border-color: var(--cedar);
       }
     }
   </style>

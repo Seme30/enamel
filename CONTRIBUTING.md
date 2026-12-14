@@ -16,7 +16,9 @@ Run the full Enamel verification suite from the repository root:
 ```bash
 python3 -m unittest discover -s tests -v
 python3 skills/enamel/scripts/audit.py --check-palettes
-python3 skills/enamel/scripts/audit.py docs/ --mode web --strict
+python3 skills/enamel/scripts/audit.py docs/index.html --mode web --strict
+python3 skills/enamel/scripts/audit.py docs/worlds/ --mode web --strict
+python3 skills/enamel/scripts/audit.py docs/benchmark/after.html --baseline docs/benchmark/before-audit.json --mode web --strict
 python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
 python3 skills/enamel/adapters/compile_tokens.py --palette sunlit --targets css design-md compose swiftui flutter rn --out /tmp/enamel_ci_check
 python3 skills/enamel/adapters/export_harness.py --targets all --out /tmp/enamel_ci_harness

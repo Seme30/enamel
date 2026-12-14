@@ -33,7 +33,7 @@
       font-family: var(--sans);
       line-height: 1.5;
       overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100svh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -67,6 +67,18 @@
       font-family: var(--mono);
       font-size: 0.7rem;
       letter-spacing: 0.05em;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .enamel-return:hover {
+        transform: translateY(-2px);
+        border-color: var(--lamp);
+      }
+    }
+
+    .enamel-return:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .world-hop {
@@ -90,8 +102,13 @@
       color: var(--silt);
       padding: 5px 9px;
       border-radius: 999px;
+      transition: color 0.2s ease, transform 0.15s var(--ease);
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .world-hop a:hover { color: var(--chalk); }
+    }
+    .world-hop a:active { transform: scale(0.97); }
     .world-hop a.active { background: var(--lamp); color: var(--abyss); font-weight: 500; }
 
     /* UNIQUE NAV PARADIGM: Right-Edge Hydrostatic Depth-Pressure Scrubber */
@@ -156,11 +173,22 @@
       transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
     }
 
-    .depth-stop:hover,
+    @media (hover: hover) and (pointer: fine) {
+      .depth-stop:hover {
+        background: var(--lamp);
+        color: var(--abyss);
+        transform: scale(1.08);
+      }
+    }
+
     .depth-stop[aria-current="true"] {
       background: var(--lamp);
       color: var(--abyss);
       transform: scale(1.08);
+    }
+
+    .depth-stop:active {
+      transform: scale(0.97);
     }
 
     .atm-badge {
@@ -402,11 +430,45 @@
       main { margin-right: 52px; }
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--lamp);
+      outline-offset: 3px;
+    }
+
+    .depth-stop[aria-current="true"]:focus-visible,
+    .world-hop a.active:focus-visible {
+      outline: 2px solid var(--chalk);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --hairline: rgba(236, 234, 224, 0.52);
+        --brass-line: rgba(219, 168, 82, 0.85);
+      }
+
+      .enamel-return,
+      .world-hop,
+      .depth-wire {
+        backdrop-filter: none;
+        background: var(--hull);
+        border-color: var(--lamp);
+      }
+
+      .sonar-caption {
+        background: var(--abyss);
+        border-color: var(--lamp);
       }
     }
   </style>
@@ -538,10 +600,29 @@
         { name: "Brine Seep Basin", sub: "Dense Halite", temp: "2.1°C", desc: "Heavy saline pool resting cleanly along the trough floor with mirror-flat acoustic density." }
       ];
 
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let lastPing = { x: 0.54, y: 0.48 };
+
+      function drawStaticSonar() {
+        ctx.clearRect(0, 0, w, h);
+        drawContours();
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(219, 168, 82, 0.72)";
+        ctx.lineWidth = 1.6;
+        ctx.arc(lastPing.x * w, lastPing.y * h, 42, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(219, 168, 82, 0.9)";
+        ctx.arc(lastPing.x * w, lastPing.y * h, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       function resize() {
         const rect = plate.getBoundingClientRect();
         w = canvas.width = Math.max(300, Math.round(rect.width));
         h = canvas.height = Math.max(200, Math.round(rect.height));
+        if (reduceMotion) drawStaticSonar();
       }
       resize();
       window.addEventListener("resize", resize);
@@ -550,7 +631,12 @@
         const rect = plate.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width;
         const ny = (e.clientY - rect.top) / rect.height;
-        pings.push({ x: nx, y: ny, r: 6, maxR: Math.max(w, h) * 0.55, alpha: 0.95 });
+        lastPing = { x: nx, y: ny };
+        if (reduceMotion) {
+          drawStaticSonar();
+        } else {
+          pings.push({ x: nx, y: ny, r: 6, maxR: Math.max(w, h) * 0.55, alpha: 0.95 });
+        }
 
         const depth = Math.round(2800 + ny * 3600);
         const atm = Math.round(depth / 10) + 1;
@@ -604,7 +690,11 @@
         }
         requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+      if (reduceMotion) {
+        drawStaticSonar();
+      } else {
+        requestAnimationFrame(tick);
+      }
     })();
   </script>
 </body>

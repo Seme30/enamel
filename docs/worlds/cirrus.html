@@ -34,7 +34,7 @@
       font-family: var(--sans);
       line-height: 1.5;
       overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100svh;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -76,6 +76,18 @@
       text-decoration: none;
       font-family: var(--mono);
       font-size: 0.7rem;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .enamel-return:hover {
+        transform: translateY(-2px);
+        border-color: var(--cerulean);
+      }
+    }
+
+    .enamel-return:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .world-hop {
@@ -99,8 +111,13 @@
       color: var(--ridge);
       padding: 5px 9px;
       border-radius: 999px;
+      transition: color 0.2s ease, transform 0.15s var(--ease);
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .world-hop a:hover { color: var(--slate); }
+    }
+    .world-hop a:active { transform: scale(0.97); }
     .world-hop a.active { background: var(--cerulean); color: var(--cloud); }
 
     /* UNIQUE NAV PARADIGM: Top-Center Suspended Catenary Wind-Pennant Tether */
@@ -152,8 +169,18 @@
     .pennant:nth-child(3) { background: var(--saffron); color: var(--slate); margin-top: 15px; }
     .pennant:nth-child(4) { background: var(--cerulean); color: var(--cloud); margin-top: 8px; }
 
-    .pennant:hover {
+    @media (hover: hover) and (pointer: fine) {
+      .pennant:hover {
+        transform: rotate(0deg) translateY(3px) scale(1.06);
+      }
+    }
+
+    .pennant:focus-visible {
       transform: rotate(0deg) translateY(3px) scale(1.06);
+    }
+
+    .pennant:active {
+      transform: rotate(0deg) translateY(2px) scale(0.97);
     }
 
     main { position: relative; z-index: 2; }
@@ -352,11 +379,48 @@
       .ridge-title-block, .monastery-plate { grid-column: 1 / -1; }
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--cinnabar);
+      outline-offset: 3px;
+    }
+
+    .pennant:nth-child(1):focus-visible {
+      outline: 2px solid var(--slate);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --hairline: rgba(23, 34, 46, 0.52);
+      }
+
+      .enamel-return,
+      .world-hop {
+        backdrop-filter: none;
+        background: var(--cloud);
+        border-color: var(--slate);
+      }
+
+      .barometer-card,
+      .alt-card,
+      .pennant:nth-child(2) {
+        border-color: var(--slate);
+      }
+
+      .cloud-veil-a,
+      .cloud-veil-b {
+        opacity: 0.35;
       }
     }
   </style>

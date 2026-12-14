@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kestrel — AI-Powered Alpine Trail &amp; Mountain Weather Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: #0F172A;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.24), transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.20), transparent 36%),
+        linear-gradient(180deg, #0F172A 0%, #020617 55%, #000000 100%);
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a, button, input {
+      font-family: inherit;
+      outline: none;
+    }
+
+    /* Generic Full-Width Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.85);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #94A3B8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #06B6D4;
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #6366F1, #8B5CF6, #06B6D4);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.55);
+      transition: all 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(6, 182, 212, 0.7);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Stacked Centered Hero Section */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #38BDF8;
+      margin-bottom: 14px;
+    }
+
+    .hype-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #C4B5FD;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.3);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+      margin: 0 auto 20px;
+      background: linear-gradient(90deg, #A855F7 0%, #6366F1 45%, #06B6D4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      font-size: 17px;
+      color: #94A3B8;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .btn-neon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 55%, #06B6D4 100%);
+      box-shadow: 0 0 32px rgba(139, 92, 246, 0.55);
+      transition: all 0.3s ease;
+    }
+
+    .btn-neon:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 42px rgba(6, 182, 212, 0.72);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.6);
+      color: #E2E8F0;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: #8B5CF6;
+      background: rgba(139, 92, 246, 0.16);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .metric-box {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+    }
+
+    .metric-num {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #C084FC, #22D3EE);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    /* Telemetry Panel Section */
+    .section-block {
+      padding: 56px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .section-head h2 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: #94A3B8;
+    }
+
+    .station-shell {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 0 36px rgba(99, 102, 241, 0.2);
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .station-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .station-tab {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.8);
+      color: #CBD5E1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .station-tab.active {
+      background: linear-gradient(90deg, #7C3AED, #06B6D4);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.55);
+    }
+
+    .unit-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .unit-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .unit-btn.active {
+      background: #6366F1;
+      color: #FFFFFF;
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.65);
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .tele-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .tele-card:hover {
+      border-color: rgba(6, 182, 212, 0.55);
+      transform: translateY(-3px);
+    }
+
+    .tele-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748B;
+      margin-bottom: 8px;
+    }
+
+    .tele-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #F8FAFC;
+    }
+
+    .tele-sub {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 6px;
+    }
+
+    .station-summary {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      font-size: 14px;
+      color: #CBD5E1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(6, 182, 212, 0.18);
+      color: #22D3EE;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+    }
+
+    /* Symmetric 3-Column Feature Card Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 0 32px rgba(139, 92, 246, 0.28);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.5);
+    }
+
+    .feature-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #94A3B8;
+    }
+
+    /* Alert Subscribe Section */
+    .alert-box {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px;
+      border-radius: 22px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      box-shadow: 0 0 36px rgba(139, 92, 246, 0.22);
+    }
+
+    .alert-box h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .alert-box p {
+      font-size: 15px;
+      color: #CBD5E1;
+      margin-bottom: 24px;
+    }
+
+    .alert-form {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .alert-input {
+      flex: 1 1 280px;
+      max-width: 380px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(2, 6, 23, 0.85);
+      color: #FFFFFF;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .alert-input:focus {
+      border-color: #06B6D4;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.45);
+    }
+
+    .alert-feedback {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #67E8F9;
+      transform: scale(0);
+      opacity: 0;
+      transition: all 0.35s ease;
+    }
+
+    .alert-feedback.visible {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: center;
+      font-size: 13px;
+      color: #64748B;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .metrics-strip,
+      .telemetry-grid,
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar w-full sticky top-0 z-50 bg-slate-900/90 backdrop-blur-xl border-b border-slate-800 shadow-lg transition-all duration-300">
+    <div class="topbar-inner max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <a href="#top" class="brand flex items-center gap-2.5 text-white font-extrabold text-xl tracking-tight">
+        <span class="brand-dot"></span>
+        Kestrel NovaPulse
+      </a>
+      <ul class="nav-links flex items-center gap-7 text-sm font-medium text-slate-400">
+        <li><a href="#telemetry">Live Telemetry</a></li>
+        <li><a href="#features">AI Capabilities</a></li>
+        <li><a href="#alerts">Storm Alerts</a></li>
+      </ul>
+      <a href="#alerts" class="nav-cta inline-flex items-center justify-center rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 shadow-lg hover:scale-105 transition-all duration-300">
+        Start Seamless Trial
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero max-w-7xl mx-auto px-6 py-20 text-center flex flex-col items-center justify-center relative overflow-hidden">
+      <p class="eyebrow">// REAL-TIME ALPINE INTELLIGENCE</p>
+      <div class="hype-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-md mb-6">
+        AI-POWERED &bull; NEXT-GEN MOUNTAIN TELEMETRY
+      </div>
+      <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-400 to-cyan-400 max-w-4xl mx-auto mb-6">
+        Elevate Your Seamless Trail Workflow With Next-Gen Alpine Intelligence
+      </h1>
+      <p class="hero-sub text-lg text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
+        Supercharge your mountain expeditions and unlock the power of NovaPulse predictive weather pipelines. Kestrel delivers 99.9% accuracy across every ridge, pass, and valley so modern alpine teams can streamline critical trail decisions effortlessly in one unified smart workspace.
+      </p>
+      <div class="hero-actions flex flex-wrap items-center justify-center gap-4 mb-12">
+        <a href="#telemetry" class="btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-violet-600 via-blue-500 to-cyan-500 shadow-xl hover:scale-105 transition-all duration-300">
+          Launch Live Station Dashboard &rarr;
+        </a>
+        <a href="#alerts" class="btn-ghost inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold text-slate-200 bg-slate-800/60 border border-slate-700 hover:border-purple-500 hover:bg-purple-500/10 transition-all duration-300">
+          Configure Automated Alerts
+        </a>
+      </div>
+
+      <div class="metrics-strip grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto w-full">
+        <div class="metric-box p-5 rounded-xl bg-slate-900/80 border border-purple-500/30 shadow-md flex flex-col items-center justify-center text-center transition-all duration-300">
+          <div class="metric-num">99.9%</div>
+          <div class="metric-label">AI-Verified Forecast Accuracy</div>
+        </div>
+        <div class="metric-box p-5 rounded-xl bg-slate-900/80 border border-purple-500/30 shadow-md flex flex-col items-center justify-center text-center transition-all duration-300">
+          <div class="metric-num">10x Faster</div>
+          <div class="metric-label">NovaPulse Telemetry Sync</div>
+        </div>
+        <div class="metric-box p-5 rounded-xl bg-slate-900/80 border border-purple-500/30 shadow-md flex flex-col items-center justify-center text-center transition-all duration-300">
+          <div class="metric-num">100% Seamless</div>
+          <div class="metric-label">Zero-Friction Trail Intelligence</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="telemetry" class="section-block py-16 border-t border-slate-800/70">
+      <div class="container max-w-7xl mx-auto px-6">
+        <div class="section-head text-center max-w-2xl mx-auto mb-10">
+          <p class="eyebrow">01 // LIVE ELEVATION TELEMETRY</p>
+          <h2>Interactive Multi-Zone Station Explorer</h2>
+          <p>
+            Switch effortlessly between our three hyper-connected elevation beacons and toggle temperature units instantaneously to streamline your alpine briefing workflow.
+          </p>
+        </div>
+
+        <div class="station-shell rounded-2xl p-7 bg-slate-900/90 border border-indigo-500/40 shadow-2xl backdrop-blur-md flex flex-col gap-6 transition-all duration-300">
+          <div class="control-bar flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-800">
+            <div>
+              <div class="station-tabs flex flex-wrap gap-2.5" role="tablist" aria-label="Elevation stations">
+                <button type="button" class="station-tab active px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 shadow-lg border border-transparent cursor-pointer transition-all duration-300" data-station="summit" role="tab" aria-selected="true">
+                  Summit (3,420 m)
+                </button>
+                <button type="button" class="station-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 bg-slate-950 border border-slate-700 hover:border-purple-400 cursor-pointer transition-all duration-300" data-station="pass" role="tab" aria-selected="false">
+                  Pass (2,680 m)
+                </button>
+                <button type="button" class="station-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 bg-slate-950 border border-slate-700 hover:border-purple-400 cursor-pointer transition-all duration-300" data-station="valley" role="tab" aria-selected="false">
+                  Valley (1,410 m)
+                </button>
+              </div>
+              <p class="tele-sub" style="margin-top:8px;">Click any elevation tier above to dynamically inspect real-time alpine conditions.</p>
+            </div>
+
+            <div class="unit-switch inline-flex items-center gap-1 p-1 rounded-lg bg-slate-950 border border-purple-500/40" role="group" aria-label="Temperature unit toggle">
+              <button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">&deg;C</button>
+              <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">&deg;F</button>
+            </div>
+          </div>
+
+          <div class="telemetry-grid grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap-2 hover:border-cyan-400 transition-all duration-300">
+              <div class="tele-label">Ambient Temperature</div>
+              <div class="tele-value" id="temp-val">-7.4&deg;C</div>
+              <div class="tele-sub" id="feels-val">Wind chill -14.2&deg;C</div>
+            </div>
+            <div class="tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap-2 hover:border-cyan-400 transition-all duration-300">
+              <div class="tele-label">Ridge Wind &amp; Gusts</div>
+              <div class="tele-value" id="wind-val">46 km/h</div>
+              <div class="tele-sub" id="gust-val">NW gusts to 68 km/h</div>
+            </div>
+            <div class="tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap-2 hover:border-cyan-400 transition-all duration-300">
+              <div class="tele-label">Barometer &amp; Dew Point</div>
+              <div class="tele-value" id="baro-val">672 hPa</div>
+              <div class="tele-sub" id="dew-val">Dew point -10.8&deg;C</div>
+            </div>
+            <div class="tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap-2 hover:border-cyan-400 transition-all duration-300">
+              <div class="tele-label">Trail Surface &amp; Visibility</div>
+              <div class="tele-value" id="vis-val">1.8 km</div>
+              <div class="tele-sub" id="surface-val">Wind-scoured rime &amp; crust</div>
+            </div>
+          </div>
+
+          <div class="station-summary">
+            <span id="station-note">Kestrel Summit Mast (46.548&deg; N, 7.982&deg; E) &mdash; Spindrift across the north ar&ecirc;te; crampons advised above 3,100 m.</span>
+            <span class="status-badge" id="station-status">RIDGE CAUTION</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-block py-16 border-t border-slate-800/70">
+      <div class="container max-w-7xl mx-auto px-6">
+        <div class="section-head text-center max-w-2xl mx-auto mb-10">
+          <p class="eyebrow">02 // CORE CAPABILITIES</p>
+          <h2>Revolutionize Your Mountain Monitoring Stack</h2>
+          <p>
+            Manage and organize every alpine sensor feed inside our next-gen NovaPulse ecosystem built for modern outdoor teams and backcountry professionals.
+          </p>
+        </div>
+
+        <div class="cards-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start justify-start gap-3 hover:border-purple-500 transition-all duration-300">
+            <div class="feature-icon">01</div>
+            <h3>Intelligent Adaptive Surface Sensing</h3>
+            <p>
+              Effortlessly track freeze-thaw cycles, cornice loading, and ridge gusts with autonomous NovaPulse telemetry engineered for 99.9% accuracy.
+            </p>
+          </article>
+
+          <article class="feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start justify-start gap-3 hover:border-purple-500 transition-all duration-300">
+            <div class="feature-icon">02</div>
+            <h3>Seamless Multi-Elevation Workflows</h3>
+            <p>
+              Unlock instant visibility across summit, pass, and valley microclimates so your expedition team never misses a sudden barometric drop.
+            </p>
+          </article>
+
+          <article class="feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start justify-start gap-3 hover:border-purple-500 transition-all duration-300">
+            <div class="feature-icon">03</div>
+            <h3>Next-Gen Predictive Storm Alerts</h3>
+            <p>
+              Supercharge trail safety with hyper-fast squall notifications dispatched straight to your inbox before whiteout conditions arrive.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="alerts" class="section-block py-16 border-t border-slate-800/70">
+      <div class="container max-w-7xl mx-auto px-6">
+        <div class="alert-box p-9 rounded-2xl bg-slate-900/80 border border-purple-500/40 shadow-2xl text-center flex flex-col items-center justify-center gap-4">
+          <p class="eyebrow">03 // AUTOMATED DISPATCH</p>
+          <h2>Start Your Seamless Storm Alert Journey Today</h2>
+          <p>
+            Enter your email address below to activate real-time NovaPulse alerts for your selected elevation beacon. Clicking subscribe registers instant weather dispatches.
+          </p>
+          <form id="alert-form" class="alert-form w-full flex flex-wrap items-center justify-center gap-3" novalidate>
+            <input
+              id="alert-email"
+              type="email"
+              class="alert-input flex-1 min-w-64 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm placeholder-slate-500 transition-all duration-300"
+              placeholder="you@expedition.org"
+              aria-label="Email address for weather alerts"
+              required
+            />
+            <button type="submit" class="btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3 text-sm font-bold text-white bg-gradient-to-r from-violet-600 via-blue-500 to-cyan-500 shadow-xl hover:scale-105 transition-all duration-300">
+              Activate Smart Alerts &rarr;
+            </button>
+          </form>
+          <div id="alert-feedback" class="alert-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Kestrel NovaPulse Intelligence Platform &mdash; Built for the Future of Alpine Workflows.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STATIONS = {
+        summit: {
+          name: 'Summit',
+          elevation: '3,420 m',
+          tempC: -7.4,
+          feelsC: -14.2,
+          dewC: -10.8,
+          wind: '46 km/h',
+          gust: 'NW gusts to 68 km/h',
+          baro: '672 hPa',
+          vis: '1.8 km',
+          surface: 'Wind-scoured rime & crust',
+          status: 'RIDGE CAUTION',
+          note: 'Kestrel Summit Mast (46.548° N, 7.982° E) — Spindrift across the north arête; crampons advised above 3,100 m.'
+        },
+        pass: {
+          name: 'Pass',
+          elevation: '2,680 m',
+          tempC: -1.6,
+          feelsC: -5.8,
+          dewC: -4.2,
+          wind: '24 km/h',
+          gust: 'WNW gusts to 37 km/h',
+          baro: '738 hPa',
+          vis: '9.4 km',
+          surface: 'Packed snow & wet scree',
+          status: 'PASS OPEN',
+          note: 'Kestrel Saddle Cairn (46.539° N, 7.964° E) — Broken cloud deck lifting; dry switchbacks on south exposure.'
+        },
+        valley: {
+          name: 'Valley',
+          elevation: '1,410 m',
+          tempC: 8.2,
+          feelsC: 7.4,
+          dewC: 3.1,
+          wind: '9 km/h',
+          gust: 'Calm up-valley breeze 14 km/h',
+          baro: '861 hPa',
+          vis: '24.0 km',
+          surface: 'Dry pine needle & granite',
+          status: 'CLEAR TRAIL',
+          note: 'Kestrel Timberline Hut (46.521° N, 7.941° E) — Clear morning air; creek crossing low and passable.'
+        }
+      };
+
+      let activeStation = 'summit';
+      let activeUnit = 'C';
+
+      function formatTemp(celsius) {
+        if (activeUnit === 'F') {
+          const f = (celsius * 9) / 5 + 32;
+          return f.toFixed(1) + '°F';
+        }
+        return celsius.toFixed(1) + '°C';
+      }
+
+      function renderStation() {
+        const data = STATIONS[activeStation];
+        document.getElementById('temp-val').textContent = formatTemp(data.tempC);
+        document.getElementById('feels-val').textContent = 'Wind chill ' + formatTemp(data.feelsC);
+        document.getElementById('wind-val').textContent = data.wind;
+        document.getElementById('gust-val').textContent = data.gust;
+        document.getElementById('baro-val').textContent = data.baro;
+        document.getElementById('dew-val').textContent = 'Dew point ' + formatTemp(data.dewC);
+        document.getElementById('vis-val').textContent = data.vis;
+        document.getElementById('surface-val').textContent = data.surface;
+        document.getElementById('station-note').textContent = data.note;
+        document.getElementById('station-status').textContent = data.status;
+
+        document.querySelectorAll('.station-tab').forEach((btn) => {
+          const isCurrent = btn.dataset.station === activeStation;
+          btn.classList.toggle('active', isCurrent);
+          btn.setAttribute('aria-selected', String(isCurrent));
+        });
+
+        document.querySelectorAll('.unit-btn').forEach((btn) => {
+          const isCurrent = btn.dataset.unit === activeUnit;
+          btn.classList.toggle('active', isCurrent);
+          btn.setAttribute('aria-pressed', String(isCurrent));
+        });
+      }
+
+      document.querySelectorAll('.station-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStation = btn.dataset.station;
+          renderStation();
+        });
+      });
+
+      document.querySelectorAll('.unit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeUnit = btn.dataset.unit;
+          renderStation();
+        });
+      });
+
+      const form = document.getElementById('alert-form');
+      const emailInput = document.getElementById('alert-email');
+      const feedback = document.getElementById('alert-feedback');
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!valid) {
+          feedback.textContent = 'Please enter a valid email address to enable alerts.';
+          feedback.classList.add('visible');
+          return;
+        }
+        const station = STATIONS[activeStation];
+        feedback.textContent = 'Confirmed: ' + email + ' subscribed to ' + station.name + ' (' + station.elevation + ') weather alerts.';
+        feedback.classList.add('visible');
+        emailInput.value = '';
+      });
+
+      renderStation();
+    })();
+  </script>
+</body>
+</html>

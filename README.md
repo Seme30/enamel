@@ -113,6 +113,44 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
 
 ---
 
+## Independent Subagent Redesign Benchmark (Before vs. After)
+
+To verify that Enamel works cold for an independent coding agent—not just hand-authored demos—we gave a **fresh subagent with zero conversation context** a realistic dark-neon AI-slop SaaS page ([`docs/benchmark/before.html`](docs/benchmark/before.html)) and instructed it to follow only `SKILL.md`, `enamel-polish`, and `brief.py` to produce [`docs/benchmark/after.html`](docs/benchmark/after.html) while preserving all 3 interactive controls (`Summit / Pass / Valley` station switcher, `°C / °F` live unit toggle, and alert registration form).
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/benchmark/before.html">
+        <img src="docs/screenshots/benchmark-before.jpg" alt="Before — Vanilla-LLM dark neon AI-slop baseline scoring 0/100" width="100%" />
+      </a>
+      <br />
+      <strong>Before (Vanilla LLM Baseline)</strong> — Craft Score <strong>0/100 (AI Slop)</strong><br />
+      97 findings (36 errors, 61 warnings), purple-cyan gradient text, laser glows, <code>Inter</code>, <code>// EYEBROW</code> tags, 10 Tailwind utility walls, 332 words of hype copy.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/benchmark/after.html">
+        <img src="docs/screenshots/benchmark-after.jpg" alt="After — Independent subagent Enamel redesign scoring 100/100" width="100%" />
+      </a>
+      <br />
+      <strong>After (Blind Enamel Subagent Redesign)</strong> — Craft Score <strong>100/100 (Museum Craft)</strong><br />
+      0 findings, persistent <a href="docs/benchmark/ENAMEL.md"><code>ENAMEL.md</code></a> (<code>cirrus</code> + <code>alpine-pennant</code> + catenary wind pennants), 135 crisp words, 3/3 controls verified live.
+    </td>
+  </tr>
+</table>
+
+| Metric (Reproducible in [`docs/benchmark/metrics.json`](docs/benchmark/metrics.json)) | Before | After | Delta |
+| --- | ---: | ---: | ---: |
+| **Enamel Craft Score (`audit.py --baseline`)** | `0 / 100` *(AI Slop)* | **`100 / 100`** *(Museum Craft)* | **`+100 pts`** |
+| **Audit Findings (Errors / Warnings)** | `36` errors · `61` warnings | **`0` errors · `0` warnings** | **`-97 findings`** |
+| **Distinct Slop Rule Categories Eliminated** | `14` active rule violations | **`0`** | **`14 / 14 fixed`** |
+| **Visible Copy Word Count** | `332` words | **`135` words** | **`-59.3%`** |
+| **Tailwind Utility-Wall Elements (`>= 10` classes)** | `10` | **`0`** | **`-100%`** |
+| **Interactive Controls Preserved & Browser-Verified** | `3 / 3` | **`3 / 3`** | **0 regressions** |
+| **Accessibility & Motion (`:focus-visible` / `reduced-motion` / hover-gating)** | `0 / 3` | **`3 / 3`** | **Full parity** |
+| **Mobile (`390×844`) & Desktop (`1440×900`) Horizontal Overflow** | — | **`0 px`** | **Clean** |
+
+---
+
 ## Core Design Principles
 
 1. **Interpret User Intent & Persist Memory (`ENAMEL.md`)** ([`interpret.md`](skills/enamel/references/interpret.md) · [`brief.py`](skills/enamel/scripts/brief.py)) — Translate any plain request into a verified 5-line Creative Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) and save it as persistent `ENAMEL.md` project memory so future sessions never drift.
@@ -192,12 +230,12 @@ All checks run automatically in [`.github/workflows/enamel-audit.yml`](.github/w
 
 | Verification Check | Command | Result |
 | --- | --- | --- |
-| Unit Tests, Regression & Trigger Eval Sanity | `python3 -m unittest discover -s tests -v` | **All passing** |
+| Unit Tests, Regression & Trigger Eval Sanity | `python3 -m unittest discover -s tests -v` | **21/21 passing** |
 | 12 Starter Palettes (Light + Dark WCAG 2.1 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings · 100/100** |
-| Main Showcase + All 6 Live Worlds | `python3 skills/enamel/scripts/audit.py docs/ --mode web --strict` | **0 findings · 100/100** |
+| Main Showcase + All 6 Live Worlds + Benchmark `after.html` | `audit.py docs/index.html`, `docs/worlds/`, `docs/benchmark/after.html --strict` | **0 findings · 100/100** |
 | Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings · 100/100** |
 | Brief Engine & Multi-Platform Compiler (12 palettes × 6 targets) | `brief.py --write/--check` + `compile_tokens.py` + `audit.py --strict` | **0 findings · 100/100** |
-| Visual Browser QA (`1440×900` desktop) | Live render of `index.html`, `#atelier` drag indicators, and all 6 worlds | **0 broken images / 0 overlaps** |
+| Visual Browser QA (`1440×900` desktop + `390×844` mobile) | Live render of `index.html`, `#atelier`, all 6 worlds, and `benchmark/after.html` | **0 broken images · 0px overflow** |
 
 ---
 
@@ -234,8 +272,13 @@ enamel/
 │   │   ├── wasteland.html                   # Rust (cantilevered Corten louvers)
 │   │   ├── fathom.html                      # Fathom (right hydrostatic wire)
 │   │   └── cirrus.html                      # Cirrus (catenary wind pennants)
+│   ├── benchmark/                           # Reproducible blind subagent redesign benchmark
+│   │   ├── before.html                      # Vanilla-LLM AI-slop baseline (0/100)
+│   │   ├── after.html                       # Blind Enamel subagent redesign (100/100)
+│   │   ├── ENAMEL.md                        # Generated persistent project brief
+│   │   └── metrics.json                     # Verified before/after empirical metrics
 │   ├── assets/                              # Sunlit porcelain, human & world studio imagery
-│   └── screenshots/                         # Verified 1440x900 visual QA captures
+│   └── screenshots/                         # Verified 1440x900 visual QA & benchmark captures
 ├── skills/
 │   ├── enamel/
 │   │   ├── SKILL.md                         # Universal core design skill

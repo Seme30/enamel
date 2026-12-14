@@ -378,6 +378,13 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
             continue
         if "enamel-ignore" in line:
             continue
+        # Skip pure single-line comments (/* ... */, // ..., <!-- ... -->) so explanatory notes never false-positive
+        if (
+            (stripped.startswith("/*") and stripped.endswith("*/"))
+            or stripped.startswith("//")
+            or (stripped.startswith("<!--") and stripped.endswith("-->"))
+        ):
+            continue
 
         for rule_id, sev, pattern, message, fix in COPY_RULES:
             if pattern.search(line):

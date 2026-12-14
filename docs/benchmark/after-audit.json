@@ -1,0 +1,18 @@
+{
+  "target": "/Users/m1/Desktop/Arkias/Ethio-AI-OCR/enamel/docs/benchmark/after.html",
+  "score": 100,
+  "grade": "Museum Craft",
+  "errors": 0,
+  "warnings": 0,
+  "files_scanned": 1,
+  "clean_files": 1,
+  "file_scores": {},
+  "findings": [],
+  "delta": {
+    "before_score": 0,
+    "before_grade": "AI Slop",
+    "score_diff": 100,
+    "errors_diff": -36,
+    "warnings_diff": -61
+  }
+}

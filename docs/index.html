@@ -144,7 +144,7 @@
       font-family: var(--font-body);
       line-height: 1.5;
       overflow-x: hidden;
-      min-height: 100vh;
+      min-height: 100svh;
       transition: background-color 0.65s var(--ease-glaze), color 0.55s var(--ease-glaze);
       -webkit-font-smoothing: antialiased;
     }
@@ -225,11 +225,30 @@
       transition: transform 0.35s var(--ease-glaze), box-shadow 0.35s var(--ease-glaze);
     }
 
-    .floating-mark:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.8),
-        0 16px 32px -12px var(--umber-deep);
+    @media (hover: hover) and (pointer: fine) {
+      .floating-mark:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.8),
+          0 16px 32px -12px var(--umber-deep);
+      }
+
+      .floating-mark:hover .brand-tooth {
+        transform: rotate(-8deg) scale(1.1);
+      }
+
+      .floating-mark:hover .brand-tooth .tooth-glint {
+        transform: rotate(28deg) scale(1.24);
+      }
+
+      .floating-mark:hover .brand-tooth .tooth-sheen {
+        transform: translateX(30px);
+        opacity: 0.78;
+      }
+    }
+
+    .floating-mark:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .brand-tooth {
@@ -241,7 +260,7 @@
       transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .floating-mark:hover .brand-tooth {
+    .floating-mark:focus-visible .brand-tooth {
       transform: rotate(-8deg) scale(1.1);
     }
 
@@ -250,7 +269,7 @@
       transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .floating-mark:hover .brand-tooth .tooth-glint {
+    .floating-mark:focus-visible .brand-tooth .tooth-glint {
       transform: rotate(28deg) scale(1.24);
     }
 
@@ -260,7 +279,7 @@
       transition: transform 0.65s var(--ease-glaze), opacity 0.25s ease;
     }
 
-    .floating-mark:hover .brand-tooth .tooth-sheen {
+    .floating-mark:focus-visible .brand-tooth .tooth-sheen {
       transform: translateX(30px);
       opacity: 0.78;
     }
@@ -304,14 +323,26 @@
         0 4px 10px -4px var(--umber-deep);
     }
 
-    .swatch-pebble:hover {
-      transform: translateY(-2px) scale(1.1);
+    .swatch-pebble::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .swatch-pebble:hover {
+        transform: translateY(-2px) scale(1.1);
+      }
     }
 
     .swatch-pebble[aria-pressed="true"] {
       transform: scale(1.16);
       outline: 2px solid var(--ink);
       outline-offset: 2px;
+    }
+
+    .swatch-pebble:active {
+      transform: scale(0.97);
     }
 
     .swatch-sunlit { background: linear-gradient(135deg, #f4b942 46%, #1d4ed8 54%); }
@@ -396,8 +427,10 @@
       transition: transform 0.7s var(--ease-glaze), border-color 0.55s ease;
     }
 
-    .hands-print:hover {
-      transform: rotate(-0.6deg) translateY(clamp(6px, 3vh, 36px)) scale(1.015);
+    @media (hover: hover) and (pointer: fine) {
+      .hands-print:hover {
+        transform: rotate(-0.6deg) translateY(clamp(6px, 3vh, 36px)) scale(1.015);
+      }
     }
 
     .hands-print img {
@@ -428,8 +461,10 @@
       transition: transform 0.65s var(--ease-glaze), border-color 0.55s ease;
     }
 
-    .smile-print:hover {
-      transform: rotate(0.8deg) translateY(-6px) scale(1.02);
+    @media (hover: hover) and (pointer: fine) {
+      .smile-print:hover {
+        transform: rotate(0.8deg) translateY(-6px) scale(1.02);
+      }
     }
 
     .smile-print img {
@@ -471,8 +506,14 @@
       transition: transform 0.35s var(--ease-glaze), background-color 0.45s ease;
     }
 
-    .install-pill:hover {
-      transform: translateY(-3px);
+    @media (hover: hover) and (pointer: fine) {
+      .install-pill:hover {
+        transform: translateY(-3px);
+      }
+    }
+
+    .install-pill:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .install-pill .copy-tag {
@@ -499,8 +540,14 @@
       transition: transform 0.35s var(--ease-glaze);
     }
 
-    .studio-cue:hover {
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      .studio-cue:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .studio-cue:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     /* Small floating glazed marigold accent stone drifting in upper negative space */
@@ -585,8 +632,14 @@
       transition: transform 0.25s var(--ease-glaze), background-color 0.3s ease;
     }
 
-    .ceramic-btn:hover {
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      .ceramic-btn:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .ceramic-btn:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     /* The open, unconstrained spatial tabletop */
@@ -636,9 +689,15 @@
     }
 
     /* Tactile visual drag affordances on the Studio Table */
-    .artifact:hover:not(.is-dragging) {
-      outline: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
-      outline-offset: 6px;
+    @media (hover: hover) and (pointer: fine) {
+      .artifact:hover:not(.is-dragging) {
+        outline: 2px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+        outline-offset: 6px;
+      }
+
+      .artifact:hover .drag-dots {
+        opacity: 1;
+      }
     }
 
     .drag-dots {
@@ -653,10 +712,6 @@
       margin-bottom: 6px;
       pointer-events: none;
       transition: opacity 0.25s ease;
-    }
-
-    .artifact:hover .drag-dots {
-      opacity: 1;
     }
 
     .tiles-drag-badge {
@@ -889,8 +944,14 @@
       transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-glaze);
     }
 
-    .prompt-chip:hover {
-      transform: translateY(-1px);
+    @media (hover: hover) and (pointer: fine) {
+      .prompt-chip:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    .prompt-chip:active {
+      transform: scale(0.97);
     }
 
     .prompt-chip[aria-pressed="true"] {
@@ -980,8 +1041,18 @@
       transition: transform 0.7s var(--ease-glaze);
     }
 
-    .world-portal:hover img {
+    @media (hover: hover) and (pointer: fine) {
+      .world-portal:hover img {
+        transform: scale(1.04);
+      }
+    }
+
+    .world-portal:focus-visible img {
       transform: scale(1.04);
+    }
+
+    .world-portal:active {
+      transform: scale(0.985);
     }
 
     .portal-media {
@@ -1034,7 +1105,7 @@
     }
 
     .portal-galactic .portal-media img { aspect-ratio: 16 / 10; }
-    .portal-galactic:hover { transform: rotate(-0.4deg) translateY(-8px); }
+    .portal-galactic:focus-visible { transform: rotate(-0.4deg) translateY(-8px); }
 
     /* 2. Silt — Soulless Desert Horizon Slab (offset downward) */
     .portal-desert {
@@ -1050,7 +1121,7 @@
     }
 
     .portal-desert .portal-media img { aspect-ratio: 16 / 9; }
-    .portal-desert:hover { transform: rotate(0.3deg) translateY(-8px); }
+    .portal-desert:focus-visible { transform: rotate(0.3deg) translateY(-8px); }
 
     /* 3. Canopy — Lush Greenery Terraced Arch */
     .portal-greenery {
@@ -1066,7 +1137,7 @@
     }
 
     .portal-greenery .portal-media img { aspect-ratio: 16 / 10; }
-    .portal-greenery:hover { transform: rotate(0deg) translateY(-8px); }
+    .portal-greenery:focus-visible { transform: rotate(0deg) translateY(-8px); }
 
     /* 4. Rust — Red Basin Corten Wind-Citadel */
     .portal-wasteland {
@@ -1083,7 +1154,7 @@
 
     .portal-wasteland .portal-media img { aspect-ratio: 16 / 10; }
     .portal-wasteland .nav-tag { background: #b54522; color: #faf3e8; border-color: transparent; opacity: 1; }
-    .portal-wasteland:hover { transform: rotate(-0.4deg) translateY(-8px); }
+    .portal-wasteland:focus-visible { transform: rotate(-0.4deg) translateY(-8px); }
 
     /* 5. Fathom — Hadal Bathysphere Porthole */
     .portal-fathom {
@@ -1100,7 +1171,7 @@
 
     .portal-fathom .portal-media img { aspect-ratio: 16 / 10; }
     .portal-fathom .nav-tag { border-color: rgba(219, 168, 82, 0.56); color: #dba852; opacity: 1; }
-    .portal-fathom:hover { transform: rotate(0deg) translateY(-8px); }
+    .portal-fathom:focus-visible { transform: rotate(0deg) translateY(-8px); }
 
     /* 6. Cirrus — High-Altitude Cloud Monastery */
     .portal-cirrus {
@@ -1117,7 +1188,16 @@
 
     .portal-cirrus .portal-media img { aspect-ratio: 16 / 10; }
     .portal-cirrus .nav-tag { background: #b33e28; color: #f8fafc; border-color: transparent; opacity: 1; }
-    .portal-cirrus:hover { transform: rotate(0.3deg) translateY(-8px); }
+    .portal-cirrus:focus-visible { transform: rotate(0.3deg) translateY(-8px); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .portal-galactic:hover { transform: rotate(-0.4deg) translateY(-8px); }
+      .portal-desert:hover { transform: rotate(0.3deg) translateY(-8px); }
+      .portal-greenery:hover { transform: rotate(0deg) translateY(-8px); }
+      .portal-wasteland:hover { transform: rotate(-0.4deg) translateY(-8px); }
+      .portal-fathom:hover { transform: rotate(0deg) translateY(-8px); }
+      .portal-cirrus:hover { transform: rotate(0.3deg) translateY(-8px); }
+    }
 
     /* =====================================================================
        PART IV: QUIET COLOPHON + FLOATING TOKENS & AUDIT DRAWER
@@ -1156,15 +1236,17 @@
       transition: border-color 0.25s ease;
     }
 
-    .colophon-links a:hover {
-      border-color: var(--primary);
+    @media (hover: hover) and (pointer: fine) {
+      .colophon-links a:hover {
+        border-color: var(--primary);
+      }
     }
 
     /* Quiet bottom-right floating pebble for optional tokens & audit drawer */
     .drawer-trigger {
       position: fixed;
       right: clamp(18px, 3vw, 36px);
-      bottom: clamp(18px, 3vw, 32px);
+      bottom: calc(clamp(18px, 3vw, 32px) + env(safe-area-inset-bottom, 0px));
       z-index: 65;
       padding: 12px 20px;
       border-radius: 999px;
@@ -1179,8 +1261,14 @@
       transition: transform 0.3s var(--ease-glaze);
     }
 
-    .drawer-trigger:hover {
-      transform: translateY(-2px);
+    @media (hover: hover) and (pointer: fine) {
+      .drawer-trigger:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .drawer-trigger:active {
+      transform: translateY(1px) scale(0.97);
     }
 
     .drawer-backdrop {
@@ -1203,7 +1291,7 @@
       position: fixed;
       top: 16px;
       right: 16px;
-      bottom: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       width: min(92vw, 440px);
       z-index: 90;
       background: var(--surface);
@@ -1212,6 +1300,7 @@
       border: 1px solid var(--hairline);
       padding: 26px 26px 28px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       transform: translateX(112%);
       transition: transform 0.45s var(--ease-glaze);
       box-shadow: 0 32px 72px -18px var(--umber-deep);
@@ -1237,6 +1326,7 @@
     }
 
     .drawer-close {
+      position: relative;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -1245,6 +1335,17 @@
       color: var(--ink);
       font-size: 1.1rem;
       cursor: pointer;
+      transition: transform 0.15s var(--ease-glaze);
+    }
+
+    .drawer-close::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+    }
+
+    .drawer-close:active {
+      transform: scale(0.97);
     }
 
     .code-panel {
@@ -1271,7 +1372,7 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 28px;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%) translateY(20px);
       z-index: 100;
       padding: 10px 18px;
@@ -1384,11 +1485,59 @@
       }
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    .swatch-pebble:focus-visible,
+    .install-pill:focus-visible,
+    .prompt-chip[aria-pressed="true"]:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root,
+      [data-palette] {
+        --hairline: color-mix(in srgb, var(--ink) 55%, transparent);
+      }
+
+      .floating-mark,
+      .palette-pebbles,
+      .drag-beacon,
+      .atelier-table,
+      .tiles-drag-badge {
+        backdrop-filter: none;
+        background: var(--surface);
+        border-color: var(--ink);
+      }
+
+      .drawer-backdrop {
+        backdrop-filter: none;
+        background: rgba(20, 16, 12, 0.72);
+      }
+
+      .tokens-drawer,
+      .brief-sheet,
+      .tiles-print,
+      .ceramic-btn,
+      .studio-cue,
+      .drawer-trigger,
+      .drawer-close,
+      .code-panel {
+        border-color: var(--ink);
       }
     }
   </style>
@@ -1691,10 +1840,10 @@
   </footer>
 
   <!-- Quiet corner trigger for optional developer tokens & audit drawer -->
-  <button class="drawer-trigger" id="openDrawer" type="button">Tokens &amp; Audit</button>
+  <button class="drawer-trigger" id="openDrawer" type="button" aria-haspopup="dialog" aria-controls="tokensDrawer" aria-expanded="false">Tokens &amp; Audit</button>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="tokens-drawer" id="tokensDrawer" aria-hidden="true" aria-label="CSS tokens and CLI audit">
+  <aside class="tokens-drawer" id="tokensDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="CSS tokens and CLI audit">
     <div class="drawer-head">
       <h2>Tokens &amp; Audit</h2>
       <button class="drawer-close" id="closeDrawer" type="button" aria-label="Close">×</button>
@@ -1983,18 +2132,46 @@ python3 skills/enamel/scripts/audit.py --check-palettes</pre>
       const closeDrawer = document.getElementById("closeDrawer");
       const drawer = document.getElementById("tokensDrawer");
       const backdrop = document.getElementById("drawerBackdrop");
+      let drawerOpen = false;
+      drawer.inert = true;
 
       function toggleDrawer(show) {
+        if (show === drawerOpen) return;
+        drawerOpen = show;
         drawer.classList.toggle("open", show);
         backdrop.classList.toggle("open", show);
         drawer.setAttribute("aria-hidden", show ? "false" : "true");
+        drawer.inert = !show;
+        openDrawer.setAttribute("aria-expanded", show ? "true" : "false");
+        if (show) {
+          closeDrawer.focus();
+        } else {
+          openDrawer.focus();
+        }
       }
 
       openDrawer.addEventListener("click", () => toggleDrawer(true));
       closeDrawer.addEventListener("click", () => toggleDrawer(false));
       backdrop.addEventListener("click", () => toggleDrawer(false));
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") toggleDrawer(false);
+        if (!drawerOpen) return;
+        if (e.key === "Escape") {
+          toggleDrawer(false);
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       });
 
       document.getElementById("copyCssBtn").addEventListener("click", () => {

@@ -117,11 +117,22 @@ class TestAuditEngine(unittest.TestCase):
 
     def test_scaleX_zero_and_local_focus_visible_are_not_false_positives(self) -> None:
         css = """
+        /* Never use transition: all or scale(0) reveals */
+        // Explanatory note: avoid #00F0FF neon
         .underline { transform: scaleX(0); }
         button:focus { outline: none; }
         button:focus-visible { outline: 2px solid #1e4282; outline-offset: 3px; }
         """
         self.assertEqual(self._scan_snippet(css, "safe.css"), [])
+
+    def test_live_subagent_benchmark_regression(self) -> None:
+        bench_dir = ROOT / "docs" / "benchmark"
+        before_findings = audit.scan_file(bench_dir / "before.html", bench_dir, "web")
+        after_findings = audit.scan_file(bench_dir / "after.html", bench_dir, "web")
+        self.assertGreaterEqual(len({f.rule for f in before_findings}), 10)
+        self.assertEqual(after_findings, [], f"Benchmark after.html must stay 100/100: {after_findings}")
+        palettes, _, typography, navigations = brief.load_registries()
+        self.assertEqual(brief.check_enamel_md(bench_dir / "ENAMEL.md", palettes, typography, navigations), 0)
 
     def test_tailwind_slop_and_tsx_motion_rules(self) -> None:
         tsx = """

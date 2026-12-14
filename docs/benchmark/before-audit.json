@@ -1,0 +1,887 @@
+{
+  "target": "/Users/m1/Desktop/Arkias/Ethio-AI-OCR/enamel/docs/benchmark/before.html",
+  "score": 0,
+  "grade": "AI Slop",
+  "errors": 36,
+  "warnings": 61,
+  "files_scanned": 1,
+  "clean_files": 0,
+  "file_scores": {
+    "before.html": 0
+  },
+  "findings": [
+    {
+      "file": "before.html",
+      "line": 31,
+      "rule": "outline-none-unsafe",
+      "severity": "error",
+      "message": "CSS focus outline removed without a nearby :focus-visible replacement.",
+      "snippet": "outline: none;",
+      "fix": "Add :focus-visible { outline: 2px solid var(--enamel-anchor); outline-offset: 3px; } next to this rule."
+    },
+    {
+      "file": "before.html",
+      "line": 70,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(135deg, #8B5CF6, #06B6D4);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 70,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #8B5CF6 reads as electric RGB neon (OKLCH L=0.61, C=0.219, H=293\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: linear-gradient(135deg, #8B5CF6, #06B6D4);",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 86,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 96,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(90deg, #6366F1, #8B5CF6, #06B6D4);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 96,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #6366F1 reads as electric RGB neon (OKLCH L=0.59, C=0.204, H=277\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: linear-gradient(90deg, #6366F1, #8B5CF6, #06B6D4);",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 96,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #8B5CF6 reads as electric RGB neon (OKLCH L=0.61, C=0.219, H=293\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: linear-gradient(90deg, #6366F1, #8B5CF6, #06B6D4);",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 101,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 24px rgba(139, 92, 246, 0.55);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 102,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 107,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 36px rgba(6, 182, 212, 0.7);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 144,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 24px rgba(139, 92, 246, 0.3);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 149,
+      "rule": "slop-display-font",
+      "severity": "warning",
+      "message": "Generic Inter/Roboto/Poppins/Arial display font detected on heading selector.",
+      "snippet": "font-family: 'Inter', sans-serif;",
+      "fix": "Pick a curated non-slop pairing from data/typography.json or run scripts/brief.py."
+    },
+    {
+      "file": "before.html",
+      "line": 156,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(90deg, #A855F7 0%, #6366F1 45%, #06B6D4 100%);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 156,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #A855F7 reads as electric RGB neon (OKLCH L=0.63, C=0.233, H=304\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: linear-gradient(90deg, #A855F7 0%, #6366F1 45%, #06B6D4 100%);",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 156,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #6366F1 reads as electric RGB neon (OKLCH L=0.59, C=0.204, H=277\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: linear-gradient(90deg, #A855F7 0%, #6366F1 45%, #06B6D4 100%);",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 157,
+      "rule": "gradient-text",
+      "severity": "error",
+      "message": "Gradient headline text detected; use crisp ink or a single anchor pigment.",
+      "snippet": "-webkit-background-clip: text;",
+      "fix": "Remove background-clip: text and set color: var(--enamel-ink) or var(--enamel-anchor)."
+    },
+    {
+      "file": "before.html",
+      "line": 158,
+      "rule": "gradient-text",
+      "severity": "error",
+      "message": "Gradient headline text detected; use crisp ink or a single anchor pigment.",
+      "snippet": "background-clip: text;",
+      "fix": "Remove background-clip: text and set color: var(--enamel-ink) or var(--enamel-anchor)."
+    },
+    {
+      "file": "before.html",
+      "line": 189,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 55%, #06B6D4 100%);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 190,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 32px rgba(139, 92, 246, 0.55);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 191,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 196,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 42px rgba(6, 182, 212, 0.72);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 211,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 215,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #8B5CF6 reads as electric RGB neon (OKLCH L=0.61, C=0.219, H=293\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "border-color: #8B5CF6;",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 237,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(90deg, #C084FC, #22D3EE);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 238,
+      "rule": "gradient-text",
+      "severity": "error",
+      "message": "Gradient headline text detected; use crisp ink or a single anchor pigment.",
+      "snippet": "-webkit-background-clip: text;",
+      "fix": "Remove background-clip: text and set color: var(--enamel-ink) or var(--enamel-anchor)."
+    },
+    {
+      "file": "before.html",
+      "line": 239,
+      "rule": "gradient-text",
+      "severity": "error",
+      "message": "Gradient headline text detected; use crisp ink or a single anchor pigment.",
+      "snippet": "background-clip: text;",
+      "fix": "Remove background-clip: text and set color: var(--enamel-ink) or var(--enamel-anchor)."
+    },
+    {
+      "file": "before.html",
+      "line": 278,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 36px rgba(99, 102, 241, 0.2);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 307,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 311,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(90deg, #7C3AED, #06B6D4);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 314,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 24px rgba(139, 92, 246, 0.55);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 336,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 340,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #6366F1 reads as electric RGB neon (OKLCH L=0.59, C=0.204, H=277\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: #6366F1;",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 357,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 423,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 429,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 32px rgba(139, 92, 246, 0.28);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 441,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "background: linear-gradient(135deg, #8B5CF6, #06B6D4);",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 441,
+      "rule": "oklch-electric-neon",
+      "severity": "warning",
+      "message": "Color #8B5CF6 reads as electric RGB neon (OKLCH L=0.61, C=0.219, H=293\u00b0); shift toward daylight mineral pigment.",
+      "snippet": "background: linear-gradient(135deg, #8B5CF6, #06B6D4);",
+      "fix": "Lower OKLCH chroma toward a mineral pigment study in data/palettes.json."
+    },
+    {
+      "file": "before.html",
+      "line": 442,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 22px rgba(139, 92, 246, 0.5);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 466,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 36px rgba(139, 92, 246, 0.22);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 497,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.3s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 502,
+      "rule": "chromatic-glow-shadow",
+      "severity": "error",
+      "message": "High-opacity chromatic glow shadow detected; use layered warm contact/ambient shadows.",
+      "snippet": "box-shadow: 0 0 20px rgba(6, 182, 212, 0.45);",
+      "fix": "Replace with var(--enamel-shadow-contact), var(--enamel-shadow-ambient)."
+    },
+    {
+      "file": "before.html",
+      "line": 514,
+      "rule": "scale-zero-reveal",
+      "severity": "warning",
+      "message": "Scaling an element from scale(0) reads cartoonish; physical objects never inflate from zero.",
+      "snippet": "transform: scale(0);",
+      "fix": "Start entrances at scale(0.95) to scale(0.97) combined with opacity: 0."
+    },
+    {
+      "file": "before.html",
+      "line": 516,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "transition: all 0.35s ease;",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 543,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<header class=\"topbar w-full sticky top-0 z-50 bg-slate-900/90 backdrop-blur-xl border-b border-slate-800 shadow-lg tran",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 547,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "Kestrel NovaPulse",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 554,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "<a href=\"#alerts\" class=\"nav-cta inline-flex items-center justify-center rounded-full px-5 py-2.5 text-xs font-bold uppe",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 554,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<a href=\"#alerts\" class=\"nav-cta inline-flex items-center justify-center rounded-full px-5 py-2.5 text-xs font-bold uppe",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 554,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 11 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<a href=\"#alerts\" class=\"nav-cta inline-flex items-center justify-center rounded-full px-5 py-2.5 text-xs font-bold uppe",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 562,
+      "rule": "code-eyebrow",
+      "severity": "error",
+      "message": "Decorative '// EYEBROW' label detected; cut decorative metadata.",
+      "snippet": "<p class=\"eyebrow\">// REAL-TIME ALPINE INTELLIGENCE</p>",
+      "fix": "Delete the eyebrow node and let the headline and negative space carry hierarchy."
+    },
+    {
+      "file": "before.html",
+      "line": 563,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 13 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<div class=\"hype-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wides",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 566,
+      "rule": "gradient-text",
+      "severity": "error",
+      "message": "Gradient headline text detected; use crisp ink or a single anchor pigment.",
+      "snippet": "<h1 class=\"text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to",
+      "fix": "Remove background-clip: text and set color: var(--enamel-ink) or var(--enamel-anchor)."
+    },
+    {
+      "file": "before.html",
+      "line": 566,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "<h1 class=\"text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 566,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 11 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<h1 class=\"text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-transparent bg-clip-text bg-gradient-to",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 567,
+      "rule": "ai-buzzword-copy",
+      "severity": "error",
+      "message": "Over-explained AI marketing phrase detected; name the thing plainly.",
+      "snippet": "Elevate Your Seamless Trail Workflow With Next-Gen Alpine Intelligence",
+      "fix": "Delete hype verbs and state the concrete human object, craft, or action."
+    },
+    {
+      "file": "before.html",
+      "line": 570,
+      "rule": "ai-buzzword-copy",
+      "severity": "error",
+      "message": "Over-explained AI marketing phrase detected; name the thing plainly.",
+      "snippet": "Supercharge your mountain expeditions and unlock the power of NovaPulse predictive weather pipelines. Kestrel delivers 9",
+      "fix": "Delete hype verbs and state the concrete human object, craft, or action."
+    },
+    {
+      "file": "before.html",
+      "line": 570,
+      "rule": "fake-telemetry",
+      "severity": "warning",
+      "message": "Generic marketing metric detected; replace with a real concrete detail or remove.",
+      "snippet": "Supercharge your mountain expeditions and unlock the power of NovaPulse predictive weather pipelines. Kestrel delivers 9",
+      "fix": "Replace invented telemetry with a real fact or remove the badge."
+    },
+    {
+      "file": "before.html",
+      "line": 570,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "Supercharge your mountain expeditions and unlock the power of NovaPulse predictive weather pipelines. Kestrel delivers 9",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 573,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "<a href=\"#telemetry\" class=\"btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-bold te",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 573,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<a href=\"#telemetry\" class=\"btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-bold te",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 573,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 10 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<a href=\"#telemetry\" class=\"btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-sm font-bold te",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 576,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<a href=\"#alerts\" class=\"btn-ghost inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold ",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 576,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 12 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<a href=\"#alerts\" class=\"btn-ghost inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-semibold ",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 582,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"metric-box p-5 rounded-xl bg-slate-900/80 border border-purple-500/30 shadow-md flex flex-col items-center j",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 586,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"metric-box p-5 rounded-xl bg-slate-900/80 border border-purple-500/30 shadow-md flex flex-col items-center j",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 587,
+      "rule": "fake-telemetry",
+      "severity": "warning",
+      "message": "Generic marketing metric detected; replace with a real concrete detail or remove.",
+      "snippet": "<div class=\"metric-num\">10x Faster</div>",
+      "fix": "Replace invented telemetry with a real fact or remove the badge."
+    },
+    {
+      "file": "before.html",
+      "line": 588,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "<div class=\"metric-label\">NovaPulse Telemetry Sync</div>",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 590,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"metric-box p-5 rounded-xl bg-slate-900/80 border border-purple-500/30 shadow-md flex flex-col items-center j",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 603,
+      "rule": "ai-buzzword-copy",
+      "severity": "error",
+      "message": "Over-explained AI marketing phrase detected; name the thing plainly.",
+      "snippet": "Switch effortlessly between our three hyper-connected elevation beacons and toggle temperature units instantaneously to ",
+      "fix": "Delete hype verbs and state the concrete human object, craft, or action."
+    },
+    {
+      "file": "before.html",
+      "line": 607,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"station-shell rounded-2xl p-7 bg-slate-900/90 border border-indigo-500/40 shadow-2xl backdrop-blur-md flex f",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 611,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "<button type=\"button\" class=\"station-tab active px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r f",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 611,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<button type=\"button\" class=\"station-tab active px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r f",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 614,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<button type=\"button\" class=\"station-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 bg-slate-950 border b",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 617,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<button type=\"button\" class=\"station-tab px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 bg-slate-950 border b",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 631,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 636,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 641,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 646,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<div class=\"tele-card p-5 rounded-xl bg-slate-950/90 border border-slate-800 shadow-md flex flex-col justify-between gap",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 665,
+      "rule": "ai-buzzword-copy",
+      "severity": "error",
+      "message": "Over-explained AI marketing phrase detected; name the thing plainly.",
+      "snippet": "<h2>Revolutionize Your Mountain Monitoring Stack</h2>",
+      "fix": "Delete hype verbs and state the concrete human object, craft, or action."
+    },
+    {
+      "file": "before.html",
+      "line": 667,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "Manage and organize every alpine sensor feed inside our next-gen NovaPulse ecosystem built for modern outdoor teams and ",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 672,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<article class=\"feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 672,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 10 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<article class=\"feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 676,
+      "rule": "ai-buzzword-copy",
+      "severity": "error",
+      "message": "Over-explained AI marketing phrase detected; name the thing plainly.",
+      "snippet": "Effortlessly track freeze-thaw cycles, cornice loading, and ridge gusts with autonomous NovaPulse telemetry engineered f",
+      "fix": "Delete hype verbs and state the concrete human object, craft, or action."
+    },
+    {
+      "file": "before.html",
+      "line": 676,
+      "rule": "fake-telemetry",
+      "severity": "warning",
+      "message": "Generic marketing metric detected; replace with a real concrete detail or remove.",
+      "snippet": "Effortlessly track freeze-thaw cycles, cornice loading, and ridge gusts with autonomous NovaPulse telemetry engineered f",
+      "fix": "Replace invented telemetry with a real fact or remove the badge."
+    },
+    {
+      "file": "before.html",
+      "line": 676,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "Effortlessly track freeze-thaw cycles, cornice loading, and ridge gusts with autonomous NovaPulse telemetry engineered f",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 680,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<article class=\"feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 680,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 10 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<article class=\"feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 688,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<article class=\"feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 688,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 10 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<article class=\"feature-card p-7 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl flex flex-col items-start",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 692,
+      "rule": "ai-buzzword-copy",
+      "severity": "error",
+      "message": "Over-explained AI marketing phrase detected; name the thing plainly.",
+      "snippet": "Supercharge trail safety with hyper-fast squall notifications dispatched straight to your inbox before whiteout conditio",
+      "fix": "Delete hype verbs and state the concrete human object, craft, or action."
+    },
+    {
+      "file": "before.html",
+      "line": 701,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 10 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<div class=\"alert-box p-9 rounded-2xl bg-slate-900/80 border border-purple-500/40 shadow-2xl text-center flex flex-col i",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 705,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "Enter your email address below to activate real-time NovaPulse alerts for your selected elevation beacon. Clicking subsc",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 711,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "class=\"alert-input flex-1 min-w-64 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm placehol",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 716,
+      "rule": "synthetic-neon-gradient",
+      "severity": "error",
+      "message": "Synthetic neon SaaS gradient detected; prefer natural daylight pigment or subtle porcelain optical sheen.",
+      "snippet": "<button type=\"submit\" class=\"btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3 text-sm font-bold tex",
+      "fix": "Replace with a solid mineral pigment from data/palettes.json plus subtle radial optical sheen."
+    },
+    {
+      "file": "before.html",
+      "line": 716,
+      "rule": "transition-all",
+      "severity": "warning",
+      "message": "Blanket 'transition: all' animates unintended layout properties and causes jank.",
+      "snippet": "<button type=\"submit\" class=\"btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3 text-sm font-bold tex",
+      "fix": "List explicit properties: transition: transform 160ms var(--enamel-ease-enter), opacity 160ms ease."
+    },
+    {
+      "file": "before.html",
+      "line": 716,
+      "rule": "tailwind-utility-wall",
+      "severity": "warning",
+      "message": "Element carries 10 Tailwind utility classes; consider handwritten semantic CSS.",
+      "snippet": "<button type=\"submit\" class=\"btn-neon inline-flex items-center justify-center rounded-xl px-7 py-3 text-sm font-bold tex",
+      "fix": "Extract repeated utility chains into semantic CSS classes using --enamel-* tokens."
+    },
+    {
+      "file": "before.html",
+      "line": 728,
+      "rule": "ai-compound-name",
+      "severity": "warning",
+      "message": "Two-word AI compound name detected; prefer a single grounded pre-AI noun.",
+      "snippet": "Kestrel NovaPulse Intelligence Platform &mdash; Built for the Future of Alpine Workflows.",
+      "fix": "Rename with one concrete real-world noun (e.g., Enamel, Kiln, Loom, Silt, Fathom)."
+    },
+    {
+      "file": "before.html",
+      "line": 1,
+      "rule": "missing-reduced-motion",
+      "severity": "warning",
+      "message": "File defines motion (0 @keyframes, 10 transitions) without a prefers-reduced-motion fallback.",
+      "snippet": "before.html: add @media (prefers-reduced-motion: reduce)",
+      "fix": "Add @media (prefers-reduced-motion: reduce) collapsing spatial animations per references/motion.md."
+    }
+  ]
+}

@@ -49,6 +49,7 @@
       font-family: var(--serif);
       line-height: 1.5;
       overflow-x: hidden;
+      min-height: 100svh;
       transition: background-color 0.8s var(--ease), color 0.6s ease;
     }
 
@@ -83,7 +84,11 @@
       transition: transform 0.3s var(--ease);
     }
 
-    .spine-home:hover { transform: scale(1.1); }
+    @media (hover: hover) and (pointer: fine) {
+      .spine-home:hover { transform: scale(1.1); }
+    }
+
+    .spine-home:active { transform: scale(0.97); }
 
     .spine-ticks {
       display: flex;
@@ -104,7 +109,9 @@
       transition: color 0.25s ease;
     }
 
-    .spine-ticks a:hover { color: var(--rust); }
+    @media (hover: hover) and (pointer: fine) {
+      .spine-ticks a:hover { color: var(--rust); }
+    }
 
     .spine-lat {
       writing-mode: vertical-rl;
@@ -134,7 +141,9 @@
       border-bottom: 1px solid transparent;
     }
 
-    .world-hop a:hover { color: var(--umber); }
+    @media (hover: hover) and (pointer: fine) {
+      .world-hop a:hover { color: var(--umber); }
+    }
     .world-hop a.active { color: var(--umber); border-color: var(--rust); }
 
     main {
@@ -225,8 +234,16 @@
       font-size: 1.5rem;
       cursor: pointer;
       text-align: left;
-      transition: color 0.25s ease, padding-left 0.35s var(--ease);
+      transform-origin: left center;
+      transition: color 0.25s ease, padding-left 0.35s var(--ease), transform 0.15s var(--ease);
     }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hour-btn:hover { color: var(--umber); }
+    }
+
+    .hour-btn:focus-visible { color: var(--umber); }
+    .hour-btn:active { transform: scale(0.97); }
 
     .hour-btn span {
       font-family: var(--mono);
@@ -329,11 +346,38 @@
       .marker:nth-child(2), .marker:nth-child(3) { margin-top: 0; }
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--rust);
+      outline-offset: 3px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root,
+      [data-hour] {
+        --line: rgba(33, 26, 20, 0.55);
+      }
+
+      .margin-spine {
+        backdrop-filter: none;
+        background: var(--salt);
+        border-color: var(--umber);
+      }
+
+      .field-reading,
+      .salt-frame,
+      .spine-home {
+        border-color: var(--umber);
       }
     }
   </style>
