@@ -664,5 +664,67 @@ class TestIssue33SkipDirsAndSpeed(unittest.TestCase):
         hit = '<div className="bg-gradient-to-r from-purple-500 to-cyan-400">x</div>\n'
         self.assertIn("synthetic-neon-gradient", {f.rule for f in audit.scan_text(hit, "x.tsx", ".tsx", "auto")})
 
+
+class TestIssue34RoutesCheckAndJson(unittest.TestCase):
+    def run_script(self, script: str, *args: str, cwd: Path) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(ROOT / "skills/enamel/scripts" / script), *args], cwd=cwd, capture_output=True, text=True)
+
+    def test_route_labels_and_urls_survive_commas_colons_pipes_and_duplicates(self) -> None:
+        cases = {
+            "Home:index.html, About:about.html": [("Home", "index.html"), ("About", "about.html")],
+            "About, Us:about.html": [("About, Us", "about.html")],
+            "Docs:https://x.com/a,b": [("Docs", "https://x.com/a,b")],
+            "Shop: Bowls & Cups:shop.html": [("Shop: Bowls & Cups", "shop.html")],
+            "Dev:http://localhost:3000/docs": [("Dev", "http://localhost:3000/docs")],
+            "Home:index.html, Home:index.html": [("Home", "index.html")],
+            "A\\,B:ab.html": [("A,B", "ab.html")],
+            "index.html, about.html": [("index.html", "index.html"), ("about.html", "about.html")],
+        }
+        for raw, expected in cases.items():
+            self.assertEqual(brief.parse_routes(raw), expected, raw)
+
+    def test_pipe_in_a_label_keeps_the_table_and_route_check_intact(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            self.run_script("brief.py", "a pottery studio", "--routes", "Contact|Form:contact.html, Shop: Bowls:shop.html", "--write", "ENAMEL.md", cwd=cwd)
+            result = self.run_script("brief.py", "--check", "ENAMEL.md", cwd=cwd)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("contact.html", result.stderr)
+            self.assertIn("shop.html", result.stderr)
+            (cwd / "contact.html").write_text("<p>x</p>", encoding="utf-8")
+            (cwd / "shop.html").write_text("<p>x</p>", encoding="utf-8")
+            self.assertIn("routes=2 verified", self.run_script("brief.py", "--check", "ENAMEL.md", cwd=cwd).stdout)
+
+    def test_check_rejects_thin_or_invalid_briefs_with_clear_messages(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            self.run_script("brief.py", "a pottery studio", "--write", "ENAMEL.md", cwd=cwd)
+            full = (cwd / "ENAMEL.md").read_text(encoding="utf-8")
+            meta = next(l for l in full.splitlines() if "enamel-meta:" in l)
+            cases = {
+                "thin.md": (meta + "\n", "5-Line Creative Brief"),
+                "motion.md": (re.sub(r"motion=[a-z-]+", "motion=anything-goes", full), "Unknown motion"),
+                "missing.md": (re.sub(r" navigation=[a-z-]+", "", full), "missing navigation="),
+            }
+            for name, (text, message) in cases.items():
+                (cwd / name).write_text(text, encoding="utf-8")
+                result = self.run_script("brief.py", "--check", name, cwd=cwd)
+                self.assertEqual(result.returncode, 1, name)
+                self.assertIn(message, result.stderr, name)
+            reordered = full.replace(meta, meta.replace("enamel-meta: palette=", "enamel-meta: PALETTE=").replace(" motion=", " MOTION="))
+            (cwd / "reordered.md").write_text(reordered, encoding="utf-8")
+            self.assertEqual(self.run_script("brief.py", "--check", "reordered.md", cwd=cwd).returncode, 0)
+
+    def test_json_mode_always_prints_json(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cwd = Path(tmp)
+            (cwd / "empty").mkdir()
+            for target in ("empty", "missing"):
+                result = self.run_script("audit.py", target, "--json", cwd=cwd)
+                self.assertEqual(result.returncode, 2)
+                payload = json.loads(result.stdout)
+                self.assertEqual(payload["findings"], [])
+                self.assertIn("error", payload)
+
 if __name__ == "__main__":
     unittest.main()

@@ -22,6 +22,13 @@ ALL_TARGETS = ("css", "design-md", "compose", "swiftui", "flutter", "rn")
 DEFAULT_TARGETS = ["css", "design-md"]
 
 
+def parse_meta(text: str) -> dict[str, str] | None:
+    line = re.search(r"enamel-meta:([^\n]*)", text, re.I)
+    if not line:
+        return None
+    return {k.lower(): v.lower() for k, v in re.findall(r"(\w+)=([^\s`]+)", line.group(1))}
+
+
 def read_text_any(path: Path) -> str:
     raw = path.read_bytes()
     if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
@@ -42,19 +49,11 @@ def load_data() -> tuple[dict, dict, dict]:
 
 
 def parse_enamel_brief(path: Path) -> dict[str, str]:
-    text = read_text_any(path)
-    m = re.search(
-        r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)\s+navigation=([a-z0-9-]+)\s+motion=([a-z0-9-]+)",
-        text,
-    )
-    if not m:
+    meta = parse_meta(read_text_any(path)) or {}
+    keys = ("palette", "typography", "navigation", "motion")
+    if not all(k in meta for k in keys):
         raise ValueError(f"{path} does not contain a valid `enamel-meta:` header line.")
-    return {
-        "palette": m.group(1),
-        "typography": m.group(2),
-        "navigation": m.group(3),
-        "motion": m.group(4),
-    }
+    return {k: meta[k] for k in keys}
 
 
 def hex_to_0x(color: str) -> str:
