@@ -48,6 +48,25 @@ SKIP_DIRS = {
     "__pycache__",
     ".venv",
     "venv",
+    ".nuxt",
+    ".svelte-kit",
+    ".output",
+    ".astro",
+    ".turbo",
+    ".vercel",
+    ".netlify",
+    ".cache",
+    ".parcel-cache",
+    ".angular",
+    ".docusaurus",
+    ".expo",
+    ".yarn",
+    "out",
+    "coverage",
+    "storybook-static",
+    "bower_components",
+    "vendor",
+    "target",
 }
 
 DEFAULT_PALETTES = Path(__file__).resolve().parent.parent / "data" / "palettes.json"
@@ -202,7 +221,7 @@ WEB_RULES: list[tuple[str, str, re.Pattern[str], str, str]] = [
         "synthetic-neon-gradient",
         "error",
         re.compile(
-            r"\bbg-(?:gradient|linear)-to-[trbl]{1,2}\b[^\"'`\n]*\b(?:from|via|to)-(?:indigo|purple|violet|fuchsia|cyan|pink)-\d{2,3}\b|"
+            r"\bbg-(?:gradient|linear)-to-[trbl]{1,2}\b[^\"'`\n]{0,240}?\b(?:from|via|to)-(?:indigo|purple|violet|fuchsia|cyan|pink)-\d{2,3}\b|"
             r"linear-gradient\([^)\n]*(?:#(?:6366f1|8b5cf6|a855f7|06b6d4|22d3ee|ec4899|00f0ff|ff00ff))",
             re.I,
         ),
