@@ -1,0 +1,30 @@
+name: Audit rule proposal or false positive
+description: Suggest a new audit.py rule, or report a rule firing on clean code
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - New rule
+        - False positive
+        - False negative (slop not caught)
+    validations:
+      required: true
+  - type: textarea
+    id: slop
+    attributes:
+      label: Code that should be flagged
+      render: css
+  - type: textarea
+    id: clean
+    attributes:
+      label: Code that should stay quiet
+      render: css
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this matters
+    validations:
+      required: true

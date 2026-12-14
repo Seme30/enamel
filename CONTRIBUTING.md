@@ -11,22 +11,25 @@ Enamel is built around four simple standards: **human-first daylight pigment**, 
 
 ## Required Verification Before Opening a PR
 
-Run the full Enamel verification suite from the repository root:
+Run the same script CI runs, from the repository root:
 
 ```bash
-python3 -m unittest discover -s tests -v
-python3 skills/enamel/scripts/audit.py --check-palettes
-python3 skills/enamel/scripts/audit.py docs/index.html --mode web --strict
-python3 skills/enamel/scripts/audit.py docs/worlds/ --mode web --strict
-python3 skills/enamel/scripts/audit.py docs/benchmark/after.html --baseline docs/benchmark/before-audit.json --mode web --strict
-python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
-python3 skills/enamel/adapters/compile_tokens.py --palette sunlit --targets css design-md compose swiftui flutter rn --out /tmp/enamel_ci_check
-python3 skills/enamel/adapters/export_harness.py --targets all --out /tmp/enamel_ci_harness
-python3 skills/enamel/scripts/audit.py /tmp/enamel_ci_check --strict
-rm -rf /tmp/enamel_ci_check /tmp/enamel_ci_harness
+bash scripts/verify.sh
 ```
 
-Every check must report **0 findings** with zero external Python packages required.
+To check a specific interpreter (CI runs Python 3.10, 3.11, 3.12 and 3.13):
+
+```bash
+PYTHON=python3.10 bash scripts/verify.sh
+```
+
+Every check must pass with zero external Python packages. Add new verification steps to `scripts/verify.sh`, not to the workflow file, so local runs and CI never drift apart.
+
+## Pull Request Flow
+
+- `main` is protected: changes land only through pull requests, and the `verify` check (all Python versions) must pass.
+- Open an issue first for anything beyond a small fix, using one of the issue forms.
+- Fill in the PR template checklist and link the issue with `Fixes #<n>`.
 
 ## Craft Guidelines
 

@@ -5,46 +5,37 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  test:
+    name: test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full Enamel verification
+        run: bash scripts/verify.sh
+        env:
+          PYTHON: python
+
   verify:
+    if: always()
+    needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Run zero-dependency unit tests & trigger eval checks
-        run: python3 -m unittest discover -s tests -v
-
-      - name: Verify all 12 starter palettes (WCAG 2.1 AA + OKLCH)
-        run: python3 skills/enamel/scripts/audit.py --check-palettes
-
-      - name: Audit main showcase, all 6 worlds, benchmark & 5-page live study (strict web mode)
-        run: |
-          python3 skills/enamel/scripts/audit.py docs/index.html --mode web --strict
-          python3 skills/enamel/scripts/audit.py docs/worlds/ --mode web --strict
-          python3 skills/enamel/scripts/audit.py docs/benchmark/after.html --baseline docs/benchmark/before-audit.json --mode web --strict
-          python3 skills/enamel/scripts/brief.py --check docs/studies/smart-email-nexus/ENAMEL.md
-          python3 skills/enamel/scripts/audit.py docs/studies/smart-email-nexus/ --mode web --strict
-
-      - name: Audit optional native adapter examples (strict native mode)
-        run: python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
-
-      - name: Smoke-test brief.py, harness exporter & multi-platform token compiler
-        run: |
-          python3 skills/enamel/scripts/brief.py "Himalayan alpine cloud tea house" --write /tmp/enamel_ci_brief.md
-          python3 skills/enamel/scripts/brief.py --check /tmp/enamel_ci_brief.md
-          python3 skills/enamel/adapters/export_harness.py --targets all --from-brief /tmp/enamel_ci_brief.md --out /tmp/enamel_ci_harness
-          python3 skills/enamel/adapters/compile_tokens.py --from-brief /tmp/enamel_ci_brief.md --targets css design-md compose swiftui flutter rn --out /tmp/enamel_ci_from_brief
-          python3 skills/enamel/scripts/audit.py /tmp/enamel_ci_from_brief --strict
-          for palette in sunlit kiln garden coast dusk astrolabe silt canopy rust fathom cirrus amber; do
-            python3 skills/enamel/adapters/compile_tokens.py \
-              --palette "$palette" \
-              --targets css design-md compose swiftui flutter rn \
-              --out "/tmp/enamel_ci_$palette"
-            python3 skills/enamel/scripts/audit.py "/tmp/enamel_ci_$palette" --strict
-          done
+      - name: Require every Python version to pass
+        run: test "${{ needs.test.result }}" = "success"
