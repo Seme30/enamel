@@ -7,6 +7,8 @@
 
 ## 5-Line Creative Brief
 
+- **House look:** kept as recorded for this migration study, which predates the house-look rules; a new brief for this subject would get a tool palette and a sans display face.
+
 - **Subject:** calm editorial email correspondence desk and letter writing studio on warm paper
 - **Posture:** Expressive · Tactile-Craft
 - **Physical Metaphor:** Fired terracotta and warm stone-milled flour in afternoon sun

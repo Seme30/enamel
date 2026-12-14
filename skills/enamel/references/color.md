@@ -12,6 +12,8 @@ sunlit porcelain enamel, gouache on cotton paper, warm skin, and raw clay.
 
 ## The 60 / 25 / 12 / 3 Blissful Proportion Law
 
+This law is for pages people look at and read. Dashboards, consoles and other data screens follow [Data Screens](#data-screens) below instead.
+
 You can use rich, uplifting color without visual chaos when proportions follow
 painters and ceramicists (Matisse, Hockney, Noguchi, Gio Ponti, Dieter Rams):
 
@@ -82,3 +84,17 @@ sheen, and warm cast shadows.
 ## Starter Pigment Studies (14 Verified Worlds — Not a Rigid Cage)
 
 See [../data/palettes.json](../data/palettes.json) for **18 WCAG 2.2 AA + OKLCH verified pigment studies** (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**, **Astrolabe**, **Silt**, **Canopy**, **Rust**, **Fathom**, **Cirrus**, **Amber**, **Placard**, **Baize**, **Chalk**, **Fjord**, **Ledger**, **Signal**) plus their declarative `material_optics` lighting signatures. Treat them as starting studies—or mix a bespoke palette for your subject and verify contrast and daylight chroma with `scripts/audit.py`.
+
+---
+
+## Data Screens
+
+Dashboards, operations consoles, admin tools and reports need color to carry meaning, not mood.
+
+- **Neutral ground and ink:** a calm light or dark neutral ground, full-contrast ink, and one muted ink for labels. No pigment washes behind data.
+- **One brand anchor** for navigation, the current page and primary actions. Nothing else uses it.
+- **Status colors are reserved:** one each for good, warning, critical and info, each meeting 3:1 against the ground as a mark and 4.5:1 when it is text. Never use a status color for decoration, and never rely on color alone: pair it with a word or an icon shape (`Delayed`, `AOG`, `▲ 4%`).
+- **Chart marks:** one mid-tone neutral for ordinary series, the anchor for the series in focus, and status colors only for thresholds and alerts. Every mark meets 3:1 against the ground (WCAG 2.2 SC 1.4.11). Label lines directly instead of using a color legend, and use at most 4–5 distinguishable hues in one chart.
+- **Tables:** zebra stripes or hairlines in a neutral a few percent off the ground, tabular numerals, and status shown as a short word in a tinted chip rather than a whole colored row.
+- Add any extra neutral or status tokens to `ENAMEL.md` so the drift check knows them.
+

@@ -197,6 +197,15 @@ SECTION_NUMBER_RE = re.compile(r">\s*0([1-9])\s*(?:[./\u2014\u2013-]+\s*)?</\w+>
 LINK_RE = re.compile(r"<a\b[^>]*>(.*?)</a>", re.S | re.I)
 
 
+def selector_before(lines: list[str], idx: int) -> str:
+    for back in range(idx - 1, max(0, idx - 15), -1):
+        if "{" in lines[back - 1]:
+            return lines[back - 1]
+        if "}" in lines[back - 1]:
+            return ""
+    return ""
+
+
 def is_cream(hex_color: str) -> bool:
     rgb = parse_hex(hex_color)
     if rgb is None:
@@ -579,7 +588,11 @@ CLASS_ATTR_RE = re.compile(r"""\bclass(?:Name)?\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\
 WEB_RULE_EXEMPTIONS = {
     "harsh-void-black": re.compile(r"<(?:video|iframe|canvas|img|picture)\b", re.I),
     "scale-zero-reveal": re.compile(r"\b(?:peer|group)-(?:checked|aria-checked|data-\[state=checked\]):scale-|\bdata-\[state=(?:checked|on|open)\]:scale-|\baria-checked:scale-"),
-    "side-tab-border": re.compile(r"<blockquote\b|\bblockquote\b[^{]*\{", re.I),
+    "side-tab-border": re.compile(
+        r"<blockquote\b|\bblockquote\b[^{]*\{|role=[\"']alert|"
+        r"[.#\[-](?:[\w-]*-)?(?:alert|error|warning|danger|callout|notice|admonition|toast)(?:[\w-]*)?\b[^{;]*(?:\{|$)",
+        re.I,
+    ),
 }
 CLASS_CALL_RE = re.compile(r"\b(?:cn|clsx|cx|twMerge|classNames|classnames)\(((?:[^()]|\([^()]*\))*)\)")
 STRING_LITERAL_RE = re.compile(r""""([^"]*)"|'([^']*)'|`([^`]*)`""")
@@ -629,6 +642,9 @@ GENERIC_FONTS = {
 }
 
 
+HOUSE_LOOK_RE = re.compile(r"^\s*- \*\*House look:\*\*\s*\S", re.M)
+
+
 def load_brief_contract(brief_path: Path) -> dict:
     """Parse allowed hex colors and font families from an ENAMEL.md persistent brief."""
     text = read_text_any(brief_path)
@@ -675,6 +691,7 @@ def load_brief_contract(brief_path: Path) -> dict:
         "fonts": fonts,
         "declared": set(colors),
         "declared_fonts": set(fonts),
+        "house_look": meta.get("palette") == "custom" or bool(HOUSE_LOOK_RE.search(text)),
         "path": str(brief_path),
         "utility_css": brief_utility_css(text),
     }
@@ -941,7 +958,9 @@ def scan_text(
                 in_body_block = False
 
             for rule_id, sev, pattern, message, fix in WEB_RULES:
-                if pattern.search(line) and not (rule_id in WEB_RULE_EXEMPTIONS and WEB_RULE_EXEMPTIONS[rule_id].search(line)):
+                if pattern.search(line) and not (
+                    rule_id in WEB_RULE_EXEMPTIONS and WEB_RULE_EXEMPTIONS[rule_id].search(line + "\n" + selector_before(lines, idx))
+                ):
                     findings.append(Finding(rel, idx, rule_id, sev, message, stripped[:120], fix))
 
             # Bounce / elastic overshoot easing detector (cubic-bezier y outside [-0.15, 1.15] or animate-bounce)
@@ -1167,7 +1186,8 @@ def scan_text(
     if run_web:
         stack = house_default_stack(full_text, lines)
         declared = brief_contract.get("declared", set()) if brief_contract else set()
-        if stack and not (stack[1] in declared and stack[2] in declared):
+        chosen = bool(brief_contract and brief_contract.get("house_look"))
+        if stack and not (chosen and stack[1] in declared and stack[2] in declared):
             findings.append(
                 Finding(
                     rel,
@@ -1176,7 +1196,7 @@ def scan_text(
                     "warning",
                     f"Cream ground {stack[1]}, a serif display face and an ochre/terracotta accent {stack[2]} together are the most-cited 2026 AI look.",
                     f"{rel}: cream + serif + ochre",
-                    "Keep the combination only if ENAMEL.md chose it for this subject; otherwise change the ground, the display face or the accent.",
+                    "Change the ground, the display face or the accent. If the subject really calls for this look, say why in ENAMEL.md on a '- **House look:**' line.",
                 )
             )
         noise = NOISE_OVERLAY_RE.search(full_text)
@@ -1459,6 +1479,7 @@ def scan_html_structure_and_prose(full_text: str, lines: list[str], rel: str) ->
 
     # Em-dash density check on visible prose (strip style/script/svg/tags)
     visible = re.sub(r"<(style|script|svg)[^>]*>.*?</\1>", " ", full_text, flags=re.S | re.I)
+    visible = re.sub(r"<(t[dh]|dd|li|span)\b[^>]*>\s*(?:—|&mdash;|&#8212;)\s*</\1>", " ", visible, flags=re.I)
     visible = html_mod.unescape(re.sub(r"<[^>]+>", " ", visible))
     words = visible.split()
     em_dashes = visible.count("—")
