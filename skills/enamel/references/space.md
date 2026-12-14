@@ -10,7 +10,7 @@ lens** where **Z-depth, overlap, proximity, scale contrast, negative space
 
 ---
 
-## Six Spatial Architectures (Choose per Project — Never Repeat One Default)
+## Seven Spatial Architectures (Choose per Project — Never Repeat One Default)
 
 ### 1. The Sunlit Atelier Table (Floating Tactile Canvas)
 - **How it feels:** An open studio worktable where sculptural pieces, prints,
@@ -63,6 +63,16 @@ lens** where **Z-depth, overlap, proximity, scale contrast, negative space
 - **How it works:** Continuous tinted atmosphere (no hard section dividers) with
   staggered vertical offsets and optional horizontal scroll-snap galleries.
 - **Use for:** Craft sequences, exhibitions, chronological stories.
+
+### 7. Quiet Workbench (Content-First Utility Surface)
+- **How it feels:** Calm, uncluttered daylight desk where 85%+ of the viewport
+  belongs to the user's real records, notes, canvas, or instruments—zero
+  marketing hero, zero decorative chrome.
+- **How it works:** Flat warm ground with crisp `1px` hairlines (`--enamel-hairline`),
+  a slim floating/pinned index rail or bottom thumb-zone primary action, generous
+  padding, and tabular numerals (`tabular-nums`) for real data.
+- **Use for:** Native apps, field journals, writing editors, financial ledgers,
+  dashboards, daily utility tools.
 
 ---
 

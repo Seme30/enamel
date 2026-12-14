@@ -70,9 +70,13 @@ sheen, and warm cast shadows.
 
 ---
 
-## Starter Pigment Studies (Not a Rigid Cage)
+## Role Guardrail: `--enamel-anchor` vs. `--enamel-accent`
 
-See [../data/palettes.json](../data/palettes.json) for five WCAG-verified
-starter studies (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**). Treat
-them as starting palettes—or mix a bespoke palette for your subject and verify
-contrast and daylight chroma with `scripts/audit.py`.
+- Use **`--enamel-anchor`** for primary buttons, links, active states, and readable colored text on `--enamel-ground` or `--enamel-paper` (always verified `>= 4.5:1`).
+- Use **`--enamel-accent`** as a **tactile fill, dot, switch, or surface** paired with `--enamel-on-accent` text—never as small body text directly on light `--enamel-ground` (warm marigold/ochre accents shine as solid glazed fills, not thin text strokes).
+
+---
+
+## Starter Pigment Studies (12 Verified Worlds — Not a Rigid Cage)
+
+See [../data/palettes.json](../data/palettes.json) for **12 WCAG 2.1 AA + OKLCH verified pigment studies** (**Sunlit**, **Kiln**, **Garden**, **Coast**, **Dusk**, **Astrolabe**, **Silt**, **Canopy**, **Rust**, **Fathom**, **Cirrus**, **Amber**) plus their declarative `material_optics` lighting signatures. Treat them as starting studies—or mix a bespoke palette for your subject and verify contrast and daylight chroma with `scripts/audit.py`.

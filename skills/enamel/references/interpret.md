@@ -7,15 +7,21 @@ and typographic decisions.
 
 ---
 
-## The 5-Line Creative Brief
+## The 5-Line Creative Brief & Persistent `ENAMEL.md`
 
-Draft this brief before touching code:
+Draft this brief before touching code—or generate and persist it as `ENAMEL.md`
+at the project root so future sessions remember the exact palette, typography,
+floating navigation, and motion physics without drifting:
+
+```bash
+python3 skills/enamel/scripts/brief.py "a neighborhood sourdough bakery" --write ./ENAMEL.md
+```
 
 ```text
 Posture:   <Expressive <-> Instrumental> · <Sculptural/Tactile <-> Crisp/Quiet>
 Metaphor:  <one physical object, human ritual, or natural surface>
-Space:     <spatial architecture from space.md — never default stacked boxes>
-Light:     <light temperature + pigment study or bespoke OKLCH palette>
+Space:     <spatial architecture from space.md + floating nav from data/navigations.json>
+Light:     <light temperature + pigment study from data/palettes.json + type from data/typography.json>
 Copy Cut:  <what filler, eyebrows, and redundant labels we refuse to render>
 ```
 

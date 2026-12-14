@@ -1,0 +1,506 @@
+#!/usr/bin/env python3
+"""Enamel Design Intelligence & Persistent ENAMEL.md Brief Generator (zero dependencies).
+
+Translates a plain-language user request into a verified 5-Line Creative Brief,
+matching across WCAG/OKLCH palettes, curated non-slop typography pairings,
+floating navigation paradigms, material optics, and unconstrained spatial architectures.
+
+Examples:
+    python3 skills/enamel/scripts/brief.py "a neighborhood sourdough bakery and flour mill"
+    python3 skills/enamel/scripts/brief.py "deep ocean bathysphere sonar telemetry" --write ./ENAMEL.md
+    python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md
+    python3 skills/enamel/scripts/brief.py --list
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+PALETTES_PATH = DATA_DIR / "palettes.json"
+TYPOGRAPHY_PATH = DATA_DIR / "typography.json"
+NAVIGATIONS_PATH = DATA_DIR / "navigations.json"
+
+# Narrow, domain-specific synonym clusters (never include unrelated palette keys).
+SYNONYMS: dict[str, list[str]] = {
+    "space": ["galactic", "stars", "cosmos", "planet", "astronomy", "observatory", "moon", "orbit", "telescope"],
+    "desert": ["arid", "sand", "dune", "dunes", "alkali", "salt", "barren", "monolith", "soulless"],
+    "greenery": ["green", "forest", "leaf", "leaves", "solarpunk", "botanical", "garden", "ecology", "waterfall"],
+    "wasteland": ["apocalyptic", "post-apocalyptic", "madmax", "corten", "ruin", "ruins", "scrap", "citadel", "canyon"],
+    "ocean": ["sea", "underwater", "trench", "bathysphere", "submarine", "sonar", "marine", "abyss", "hydrothermal"],
+    "mountain": ["alpine", "cloud", "clouds", "himalayan", "monastery", "summit", "altitude", "ridge", "mist", "glacier"],
+    "bakery": ["bread", "sourdough", "flour", "cafe", "coffee", "cappuccino", "roaster", "chocolate", "pastry", "pottery", "clay", "ceramic"],
+    "museum": ["archive", "fossil", "library", "history", "catalog", "exhibition", "specimen", "book"],
+    "utility": ["dashboard", "fintech", "banking", "treasury", "finance", "saas", "notes", "editor", "tracker", "ledger", "productivity"],
+    "nocturnal": ["sleep", "breathwork", "meditation", "audio", "podcast", "music", "vinyl", "midnight", "evening", "jazz", "candle"],
+    "studio": ["portfolio", "design", "agency", "creative", "showcase", "colorful", "joyful", "blissful", "porcelain"],
+}
+
+UTILITY_WORDS = {
+    "app", "dashboard", "fintech", "banking", "treasury", "finance", "saas",
+    "notes", "editor", "tracker", "ledger", "productivity", "journal", "admin",
+    "utility", "workbench", "crm", "inbox", "calendar",
+}
+
+DARK_CUE_WORDS = {"dark", "night", "midnight", "nocturnal", "moody", "evening", "abyss", "subterranean"}
+LIGHT_CUE_WORDS = {"light", "daylight", "bright", "sunlit", "morning", "airy", "sunny"}
+
+
+def load_registries() -> tuple[dict, dict, dict, dict]:
+    pal_doc = json.loads(PALETTES_PATH.read_text(encoding="utf-8"))
+    palettes = pal_doc["palettes"]
+    optics = pal_doc["material_optics"]
+    typography = json.loads(TYPOGRAPHY_PATH.read_text(encoding="utf-8"))["pairings"]
+    navigations = json.loads(NAVIGATIONS_PATH.read_text(encoding="utf-8"))["navigations"]
+    return palettes, optics, typography, navigations
+
+
+def extract_words(text: str) -> set[str]:
+    """Whole-word tokens only (splits hyphenated compounds into both full and parts)."""
+    raw = re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)?", text.lower())
+    words: set[str] = set()
+    for tok in raw:
+        words.add(tok)
+        if "-" in tok:
+            words.update(tok.split("-"))
+    return words
+
+
+def expand_synonyms(exact_words: set[str]) -> dict[str, set[str]]:
+    """Return synonym groups triggered by exact whole-word prompt matches."""
+    triggered: dict[str, set[str]] = {}
+    for canonical, syns in SYNONYMS.items():
+        group = {canonical, *syns}
+        if exact_words & group:
+            triggered[canonical] = group - exact_words
+    return triggered
+
+
+def score_entry(
+    exact_words: set[str],
+    syn_groups: dict[str, set[str]],
+    key: str,
+    entry: dict,
+) -> tuple[float, list[str]]:
+    score = 0.0
+    matched: list[str] = []
+
+    key_parts = set(key.split("-"))
+    name_words = extract_words(entry.get("name", ""))
+    tags = {t.lower() for t in entry.get("tags", [])}
+    mood_words = extract_words(entry.get("mood", ""))
+
+    # 1. Exact literal key match (ONLY against literal prompt words, never substrings or synonyms)
+    if key in exact_words or (len(key_parts) > 1 and key_parts.issubset(exact_words)):
+        score += 8.0
+        matched.append(key)
+
+    # 2. Exact whole-word matches on name, tags, and mood
+    name_hits = exact_words & name_words
+    if name_hits:
+        score += 3.0 * len(name_hits)
+        matched.extend(sorted(name_hits))
+
+    tag_hits = exact_words & tags
+    if tag_hits:
+        score += 3.2 * len(tag_hits)
+        matched.extend(sorted(tag_hits))
+
+    mood_hits = exact_words & mood_words
+    if mood_hits:
+        score += 1.4 * len(mood_hits)
+        matched.extend(sorted(mood_hits))
+
+    # 3. Attenuated, capped synonym contribution (at most 1.6 per triggered group)
+    for group_words in syn_groups.values():
+        syn_tag_hits = group_words & tags
+        syn_mood_hits = group_words & mood_words
+        group_score = min(1.6, 0.75 * len(syn_tag_hits) + 0.35 * len(syn_mood_hits))
+        if group_score > 0:
+            score += group_score
+
+    # 4. Whole-word scheme tie-breaker (only when user explicitly mentions dark/light)
+    if exact_words & DARK_CUE_WORDS and entry.get("scheme") == "dark":
+        score += 1.8
+    if exact_words & LIGHT_CUE_WORDS and entry.get("scheme") == "light":
+        score += 1.8
+
+    # Deduplicate matched cues preserving order
+    unique_matched = list(dict.fromkeys(matched))
+    return round(score, 2), unique_matched
+
+
+def detect_posture(exact_words: set[str], pairing: dict) -> tuple[str, bool]:
+    utility_hits = exact_words & UTILITY_WORDS
+    is_expressive_override = bool(exact_words & {"showcase", "monograph", "exhibition", "gallery", "editorial", "cinema", "world"})
+    if utility_hits and not is_expressive_override:
+        return "Instrumental · Crisp/Quiet", True
+    return pairing.get("posture", "Expressive · Sculptural"), False
+
+
+def recommend_brief(
+    prompt: str,
+    palettes: dict,
+    optics: dict,
+    typography: dict,
+    navigations: dict,
+    palette_override: str | None = None,
+    typography_override: str | None = None,
+    nav_override: str | None = None,
+) -> dict:
+    exact_words = extract_words(prompt)
+    syn_groups = expand_synonyms(exact_words)
+
+    pal_scored = []
+    for k, v in palettes.items():
+        s, cues = score_entry(exact_words, syn_groups, k, v)
+        # Keep deterministic fallback preference on sunlit for true zero-signal prompts
+        tie_pref = 0 if k == "sunlit" else 1
+        pal_scored.append((k, s, cues, tie_pref))
+    pal_scored.sort(key=lambda item: (-item[1], item[3], item[0]))
+
+    top_key, top_score, top_cues, _ = pal_scored[0]
+    if palette_override:
+        if palette_override not in palettes:
+            raise ValueError(f"Unknown palette '{palette_override}'. Available: {', '.join(palettes)}")
+        pal_key = palette_override
+        confidence = "override"
+        matched_cues = [palette_override]
+    else:
+        pal_key = top_key if top_score >= 1.8 else "sunlit"
+        matched_cues = top_cues
+        if top_score >= 5.0:
+            confidence = "high"
+        elif top_score >= 1.8:
+            confidence = "medium"
+        else:
+            confidence = "bespoke"
+    pal = palettes[pal_key]
+
+    runners_up = [
+        {"palette": k, "score": s, "cues": cues}
+        for k, s, cues, _ in pal_scored
+        if k != pal_key and s > 0
+    ][:2]
+
+    if typography_override:
+        if typography_override not in typography:
+            raise ValueError(f"Unknown typography '{typography_override}'. Available: {', '.join(typography)}")
+        typo_key = typography_override
+    else:
+        rec_typo = pal.get("recommended_typography")
+        typo_scored = []
+        for k, v in typography.items():
+            s, _ = score_entry(exact_words, syn_groups, k, v)
+            if k == rec_typo:
+                s += 3.5
+            typo_scored.append((k, s))
+        typo_scored.sort(key=lambda item: (-item[1], item[0]))
+        typo_key = typo_scored[0][0]
+    typo = typography[typo_key]
+
+    posture, is_utility_workspace = detect_posture(exact_words, typo)
+
+    if nav_override:
+        if nav_override not in navigations:
+            raise ValueError(f"Unknown navigation '{nav_override}'. Available: {', '.join(navigations)}")
+        nav_key = nav_override
+    else:
+        rec_nav = "quiet-rail" if is_utility_workspace else pal.get("recommended_nav")
+        nav_scored = []
+        for k, v in navigations.items():
+            s, _ = score_entry(exact_words, syn_groups, k, v)
+            if k == rec_nav:
+                s += 3.8
+            nav_scored.append((k, s))
+        nav_scored.sort(key=lambda item: (-item[1], item[0]))
+        nav_key = nav_scored[0][0]
+    nav = navigations[nav_key]
+
+    space = "Quiet Workbench" if is_utility_workspace else pal.get("recommended_space", "Z-Plane Editorial Collage")
+    motion_key = pal.get("recommended_motion", "porcelain")
+    motion = optics[motion_key]
+
+    bespoke_hint = None
+    if confidence == "bespoke":
+        bespoke_hint = (
+            "No preset dominated this unique subject—treat Sunlit only as a structural reference "
+            "and mix a custom 60/25/12/3 mineral palette from your physical metaphor, then verify "
+            "with `python3 skills/enamel/scripts/audit.py . --strict`."
+        )
+
+    return {
+        "prompt": prompt,
+        "confidence": confidence,
+        "score": top_score,
+        "matched_cues": matched_cues,
+        "runners_up": runners_up,
+        "bespoke_hint": bespoke_hint,
+        "posture": posture,
+        "metaphor": pal.get("metaphor", pal["light"]),
+        "space": space,
+        "palette_key": pal_key,
+        "palette": pal,
+        "typography_key": typo_key,
+        "typography": typo,
+        "navigation_key": nav_key,
+        "navigation": nav,
+        "motion_key": motion_key,
+        "motion": motion,
+        "copy_cut": "Start silent; 2-6 word headline, 0 '// EYEBROW' tags, 0 hype buzzwords, single real-world noun naming.",
+    }
+
+
+def render_css_block(p: dict, t: dict, m: dict) -> str:
+    d = p["dark"]
+    pigment_lines = "\n".join(f"  --enamel-{k}: {v};" for k, v in p["pigments"].items())
+    scheme_decl = "light dark" if p["scheme"] == "light" else "dark"
+
+    lines = [
+        ":root {",
+        f"  color-scheme: {scheme_decl};",
+        f"  --enamel-ground: {p['ground']};",
+        f"  --enamel-paper: {p['paper']};",
+        f"  --enamel-ink: {p['ink']};",
+        f"  --enamel-muted: {p['muted']};",
+        f"  --enamel-hairline: {p['hairline']};",
+        f"  --enamel-anchor: {p['anchor']};",
+        f"  --enamel-on-anchor: {p['onAnchor']};",
+        f"  --enamel-accent: {p['accent']};",
+        f"  --enamel-on-accent: {p['onAccent']};",
+        pigment_lines,
+        "",
+        f"  --enamel-font-display: {t['display']};",
+        f"  --enamel-font-body: {t['body']};",
+        f"  --enamel-font-mono: {t['mono']};",
+        f"  --enamel-display-tracking: {t['display_tracking']};",
+        f"  --enamel-display-leading: {t['display_leading']};",
+        f"  --enamel-body-size: {t['body_size']};",
+        f"  --enamel-body-leading: {t['body_line_height']};",
+        "",
+        f"  --enamel-ease-enter: {m['ease_enter']};",
+        f"  --enamel-ease-exit: {m['ease_exit']};",
+        f"  --enamel-dur-control: {m['dur_control']};",
+        f"  --enamel-dur-spatial: {m['dur_spatial']};",
+        f"  --enamel-dur-atmosphere: {m['dur_atmosphere']};",
+        f"  --enamel-sheen: {m['sheen']};",
+        f"  --enamel-shadow-contact: {m['shadow_contact']};",
+        f"  --enamel-shadow-ambient: {m['shadow_ambient']};",
+        f"  --enamel-grain-opacity: {m['grain_opacity']};",
+        "}",
+    ]
+
+    if p["scheme"] == "light":
+        lines += [
+            "",
+            "@media (prefers-color-scheme: dark) {",
+            "  :root {",
+            "    color-scheme: dark;",
+            f"    --enamel-ground: {d['ground']};",
+            f"    --enamel-paper: {d['paper']};",
+            f"    --enamel-ink: {d['ink']};",
+            f"    --enamel-muted: {d['muted']};",
+            f"    --enamel-hairline: {d['hairline']};",
+            f"    --enamel-anchor: {d['anchor']};",
+            f"    --enamel-on-anchor: {d['onAnchor']};",
+            f"    --enamel-accent: {d['accent']};",
+            f"    --enamel-on-accent: {d['onAccent']};",
+            "  }",
+            "}",
+        ]
+    return "\n".join(lines)
+
+
+def render_enamel_md(b: dict) -> str:
+    p = b["palette"]
+    t = b["typography"]
+    n = b["navigation"]
+    m = b["motion"]
+    css_block = render_css_block(p, t, m)
+    bespoke_note = f"\n> **Bespoke Guidance:** {b['bespoke_hint']}\n" if b["bespoke_hint"] else ""
+
+    return f"""# ENAMEL.md — Project Design Memory
+
+> Persistent design contract generated by `skills/enamel/scripts/brief.py`.
+> Read this file before modifying UI so every session stays true to the brief without drifting into AI slop.
+>
+> `enamel-meta: palette={b['palette_key']} typography={b['typography_key']} navigation={b['navigation_key']} motion={b['motion_key']}`
+{bespoke_note}
+## 5-Line Creative Brief
+
+- **Subject:** {b['prompt']}
+- **Posture:** {b['posture']}
+- **Physical Metaphor:** {b['metaphor']}
+- **Spatial Architecture:** {b['space']} (see `references/space.md` — never fall back to stacked rectangular card grids)
+- **Light & Pigment:** `{b['palette_key']}` — {p['light']}
+- **Copy Cut:** {b['copy_cut']}
+
+---
+
+## Unified Tokens (`{p['name']}` · `{t['name']}` · `{m['material']}`)
+
+> **Role Guardrail:** Use `--enamel-anchor` for buttons, links, and readable colored text on `--enamel-ground`. Use `--enamel-accent` strictly as a solid surface/switch fill paired with `--enamel-on-accent` text.
+
+```css
+{css_block}
+```
+
+---
+
+## Typography (`{t['name']}` · `{b['typography_key']}`)
+
+- **Display:** `{t['display']}` (weight `{t['display_weight']}`, tracking `{t['display_tracking']}`, leading `{t['display_leading']}`, `font-optical-sizing: auto`)
+- **Body:** `{t['body']}` (`{t['body_size']}`, line-height `{t['body_line_height']}`, measure `<= 62ch`)
+- **Mono / Coordinates:** `{t['mono']}` (`font-variant-numeric: tabular-nums`)
+- **Optical Note:** {t['optical_note']}
+- **Dark-Mode Note:** {t['dark_weight_note']}
+- **Google Fonts:** `{t['google_fonts']}`
+
+---
+
+## Floating Navigation (`{n['name']}` · `{b['navigation_key']}`)
+
+- **Anchor:** {n['anchor']}
+- **Material:** {n['material']}
+- **Mobile Collapse (< 860px):** {n['mobile_collapse']}
+- **ARIA & Keyboard:** {n['aria_contract']}
+
+---
+
+## Material Motion & Optics (`{m['material']}`)
+
+- **Curves:** enter `{m['ease_enter']}` · exit `{m['ease_exit']}`
+- **Durations:** controls `{m['dur_control']}` · spatial `{m['dur_spatial']}` · atmosphere `{m['dur_atmosphere']}`
+- **Feel:** {m['feel']}
+- **Guardrails:** Never use `transition: all`, never scale in from `scale(0)`, gate hover transforms with `@media (hover: hover) and (pointer: fine)`, keep `>= 44x44px` tap targets, provide `:focus-visible` rings, and honor `@media (prefers-reduced-motion: reduce)` + `@media (prefers-contrast: more)`.
+
+---
+
+## Verification Gate
+
+```bash
+python3 skills/enamel/scripts/audit.py . --mode auto --strict
+```
+"""
+
+
+def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: dict) -> int:
+    if not path.is_file():
+        print(f"Error: {path} not found.", file=sys.stderr)
+        return 2
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)\s+navigation=([a-z0-9-]+)\s+motion=([a-z0-9-]+)", text)
+    if not m:
+        print(f"Warning: {path} is missing an `enamel-meta:` header line.", file=sys.stderr)
+        return 1
+    pal_k, typ_k, nav_k, mot_k = m.groups()
+    errors: list[str] = []
+    if pal_k not in palettes:
+        errors.append(f"Unknown palette '{pal_k}'")
+    if typ_k not in typography:
+        errors.append(f"Unknown typography '{typ_k}'")
+    if nav_k not in navigations:
+        errors.append(f"Unknown navigation '{nav_k}'")
+    if errors:
+        for err in errors:
+            print(f"ENAMEL.md error: {err}", file=sys.stderr)
+        return 1
+    print(f"ENAMEL.md valid: palette={pal_k} · typography={typ_k} · navigation={nav_k} · motion={mot_k}")
+    return 0
+
+
+def render_terminal(b: dict) -> str:
+    p = b["palette"]
+    t = b["typography"]
+    n = b["navigation"]
+    m = b["motion"]
+    cues = ", ".join(b["matched_cues"]) if b["matched_cues"] else "none (bespoke)"
+    lines = [
+        f"Enamel Creative Brief — \"{b['prompt']}\"",
+        f"Confidence: {b['confidence']} (score {b['score']} · cues: {cues})",
+        "-" * 68,
+        f"1. Posture:     {b['posture']}",
+        f"2. Metaphor:    {b['metaphor']}",
+        f"3. Space:       {b['space']}",
+        f"4. Light:       {p['name']} ({b['palette_key']}, {p['scheme']}) — ground {p['ground']} · ink {p['ink']} · anchor {p['anchor']} · accent {p['accent']}",
+        f"5. Copy Cut:    {b['copy_cut']}",
+        "",
+        f"Typography:     {t['name']} ({b['typography_key']}) — {t['display'].split(',')[0]} / {t['body'].split(',')[0]}",
+        f"Floating Nav:   {n['name']} ({b['navigation_key']}) — {n['anchor']}",
+        f"Material:       {m['material']} — {m['ease_enter']} ({m['dur_control']} / {m['dur_spatial']})",
+    ]
+    if b["runners_up"]:
+        alts = " | ".join(f"{r['palette']} ({r['score']})" for r in b["runners_up"])
+        lines.append(f"Runners-up:     {alts}")
+    if b["bespoke_hint"]:
+        lines.append(f"\nBespoke Hint:   {b['bespoke_hint']}")
+    lines.append("\nTip: pass --write ./ENAMEL.md to save persistent project design memory.")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Generate an Enamel 5-Line Creative Brief and persistent ENAMEL.md.")
+    parser.add_argument("prompt", nargs="?", help="Plain-language project or design request")
+    parser.add_argument("--palette", help="Override starter palette key")
+    parser.add_argument("--typography", help="Override typography pairing key")
+    parser.add_argument("--nav", help="Override floating navigation key")
+    parser.add_argument("--write", metavar="PATH", help="Write persistent ENAMEL.md memory file to PATH")
+    parser.add_argument("--check", metavar="PATH", help="Validate an existing ENAMEL.md file against registries")
+    parser.add_argument("--json", action="store_true", help="Emit full recommendation as JSON")
+    parser.add_argument("--list", action="store_true", help="List all palettes, typography pairings, and nav paradigms")
+    args = parser.parse_args()
+
+    palettes, optics, typography, navigations = load_registries()
+
+    if args.check:
+        return check_enamel_md(Path(args.check), palettes, typography, navigations)
+
+    if args.list:
+        print(f"Palettes ({len(palettes)} WCAG/OKLCH verified):")
+        for k, v in palettes.items():
+            print(f"  - {k:11s} ({v['scheme']:5s}) {v['ground']} / {v['anchor']} — {v['light']}")
+        print(f"\nTypography Pairings ({len(typography)} curated):")
+        for k, v in typography.items():
+            print(f"  - {k:23s} ({v['posture']}) — {v['display'].split(',')[0]} + {v['body'].split(',')[0]}")
+        print(f"\nFloating Navigation Paradigms ({len(navigations)}):")
+        for k, v in navigations.items():
+            print(f"  - {k:18s} — {v['anchor']}")
+        return 0
+
+    if not args.prompt:
+        parser.error("Provide a plain-language prompt, --check PATH, or --list.")
+
+    try:
+        brief = recommend_brief(
+            args.prompt,
+            palettes,
+            optics,
+            typography,
+            navigations,
+            palette_override=args.palette,
+            typography_override=args.typography,
+            nav_override=args.nav,
+        )
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.write:
+        out_path = Path(args.write)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(render_enamel_md(brief), encoding="utf-8")
+        print(f"Wrote persistent Enamel design memory to {out_path}")
+
+    if args.json:
+        print(json.dumps(brief, indent=2))
+    else:
+        print(render_terminal(brief))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -3,9 +3,9 @@ name: enamel
 description: >-
   Unconstrained, human-first design philosophy and anti-AI-slop craft.
   Use when designing, building, or redesigning websites, digital products,
-  color palettes, spatial layouts, visual craft, or UI copy so interfaces feel
-  joyful, sculptural, straightforward, and unmistakably made by a human rather
-  than generated from rigid templates.
+  color palettes, typography, material motion, spatial layouts, or UI copy so
+  interfaces feel joyful, sculptural, straightforward, and unmistakably made
+  by a human rather than generated from rigid templates.
 ---
 
 # Enamel
@@ -18,25 +18,6 @@ Enamel is **not** a fixed layout template. Never repeat the same stacked
 sections, rows, or columns across projects. Interpret each request from human
 nature, physical light, and unconstrained space.
 
-## Step 1: Interpret the Request in Design Terms
-
-Before writing code, read [references/interpret.md](./references/interpret.md)
-and write a concise **5-Line Creative Brief**:
-
-1. **Posture** — Two continuous axes (not a rigid binary):
-   *Expressive ↔ Instrumental* and *Sculptural/Tactile ↔ Crisp/Quiet*.
-2. **Physical Metaphor** — One tangible material, natural form, or human ritual
-   that gives the work its geometry, light, and motion.
-3. **Spatial Architecture** — Pick an unconstrained topology from
-   [references/space.md](./references/space.md) (Atelier Table, Z-Plane Collage,
-   Pinned Depth Stage, Specimen Wall, Orbital Field, Horizon Drift, or Quiet
-   Workbench). Never default to stacked rectangular rows and columns.
-4. **Light & Pigment** — Unify color under one real-world light temperature
-   ([references/color.md](./references/color.md) and optional starter studies in
-   [data/palettes.json](./data/palettes.json)).
-5. **Copy Cut** — Start silent, earn every word
-   ([references/copy.md](./references/copy.md)).
-
 ## Five Pillars of Enamel Craft
 
 1. **Unconstrained Space:** Treat the viewport as a physical room, gallery
@@ -46,9 +27,9 @@ and write a concise **5-Line Creative Brief**:
    neon AI slop. Use mineral and gouache pigments unified by real sunlight,
    layered warm shadows, and subtle porcelain specular luster—never electric
    purple-cyan text gradients or laser glow shadows.
-3. **Real Tactile Artifacts:** Prefer sunlit photography, sculptural 3D-lit
-   forms, living typography, and real user content over flat cartoon clipart or
-   icon-plus-paragraph feature cards.
+3. **Real Tactile Artifacts & Material Motion:** Prefer sunlit photography,
+   sculptural 3D-lit forms, expressive typography, and weighted material physics
+   over flat clipart, `transition: all`, or icon-plus-paragraph feature cards.
 4. **Mute-Button Copy:** Delete decorative `// EYEBROW` labels, ALL-CAPS hype
    pills, and helper subtitles under obvious controls. Keep honest prose only
    where the subject genuinely invites reading.
@@ -58,19 +39,33 @@ and write a concise **5-Line Creative Brief**:
 
 ## Workflow
 
-1. **Write the 5-Line Creative Brief** ([references/interpret.md](./references/interpret.md)).
-2. **Choose a spatial composition** that fits the subject—never recycle a
-   previous layout ([references/space.md](./references/space.md)).
-3. **Craft tactile light, pigment, and typography by hand**—skip Tailwind
-   utility walls on expressive web work.
-4. **Optional platform adapters:** Only when exporting tokens or targeting
-   specific mobile/web frameworks, load [adapters/web-css.md](./adapters/web-css.md)
-   or [adapters/native-mobile.md](./adapters/native-mobile.md), or run
-   `./adapters/compile_tokens.py`.
-5. **Audit against real AI slop** (never blocks sculptural lighting or genuine
-   editorial prose):
+1. **Check Persistent Memory (`ENAMEL.md`):** If `ENAMEL.md` exists at the
+   project root, load and honor it so color, type, navigation, and copy never
+   drift across sessions. Validate anytime with `./scripts/brief.py --check ./ENAMEL.md`.
+2. **Generate or Draft the 5-Line Creative Brief:** For new work, run
+   `python3 ./scripts/brief.py "<user request>" --write ./ENAMEL.md` to query
+   the offline registry (12 WCAG/OKLCH palettes, 10 font pairings, 8 floating
+   navigations, 4 material optics profiles) or mix a bespoke brief manually.
+3. **Build by Hand:** Compose unconstrained space, non-slop typography,
+   sculptural light, and physical motion—skip Tailwind utility walls on
+   expressive web work.
+4. **Audit Against Real AI Slop:**
    ```bash
    python3 ./scripts/audit.py <target-dir>
    ```
-6. **Human check** — inspect the rendered view, verify every element earns its
-   space, and ensure nothing feels boxed into a generic grid.
+5. **Human Visual Check:** Inspect desktop and mobile rendered views, confirm
+   nothing clips or feels boxed into a generic grid, and verify every element
+   earns its seat.
+
+## Load On Demand (Progressive Disclosure)
+
+| When You Need To… | Load / Run |
+| --- | --- |
+| Translate plain user words into a 5-Line Brief | [references/interpret.md](./references/interpret.md) · `./scripts/brief.py` |
+| Choose an unconstrained spatial architecture (7 topologies) | [references/space.md](./references/space.md) |
+| Pick a floating / non-topbar navigation paradigm (8 patterns) | [data/navigations.json](./data/navigations.json) |
+| Calibrate 60/25/12/3 mineral pigment & porcelain optical light | [references/color.md](./references/color.md) · [data/palettes.json](./data/palettes.json) |
+| Pair non-slop display/body/mono type & optical sizing | [references/typography.md](./references/typography.md) · [data/typography.json](./data/typography.json) |
+| Choreograph material motion, drag springs & accessibility | [references/motion.md](./references/motion.md) |
+| Cut AI copy bloat & choose pre-AI names | [references/copy.md](./references/copy.md) |
+| Export CSS, `ENAMEL.md`/`DESIGN.md`, or native mobile tokens | [adapters/web-css.md](./adapters/web-css.md) · [adapters/native-mobile.md](./adapters/native-mobile.md) · `./adapters/compile_tokens.py` |

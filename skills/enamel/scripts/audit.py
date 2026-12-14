@@ -351,6 +351,7 @@ def check_palettes(palettes_path: Path) -> list[Finding]:
             ("dark.ink on dark.ground", d["ink"], d["ground"], 4.5),
             ("dark.ink on dark.paper", d["ink"], d["paper"], 4.5),
             ("dark.muted on dark.ground", d["muted"], d["ground"], 4.5),
+            ("dark.muted on dark.paper", d["muted"], d["paper"], 4.5),
             ("dark.onAnchor on dark.anchor", d["onAnchor"], d["anchor"], 4.5),
             ("dark.onAccent on dark.accent", d["onAccent"], d["accent"], 4.5),
         ]

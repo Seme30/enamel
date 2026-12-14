@@ -1,0 +1,78 @@
+{
+  "version": "1.1.0",
+  "description": "Enamel floating and non-topbar navigation paradigms — replacing generic solid full-width header bars with spatial, material-honest wayfinding.",
+  "navigations": {
+    "floating-pebbles": {
+      "name": "Floating Porcelain Pebbles",
+      "anchor": "Top-left brand pill + top-right glazed ceramic swatch pebbles",
+      "material": "Frosted porcelain glass (`backdrop-filter: blur(12px)`) with 1px hairline and glazed organic beads",
+      "mobile_collapse": "Hide swatch label text below 860px; keep compact pills floating cleanly without stacking",
+      "aria_contract": "<nav aria-label>, aria-pressed on active swatch, >=44px touch expansion via ::before, clear :focus-visible ring",
+      "best_for": ["Sunlit Atelier Table", "Z-Plane Editorial Collage"],
+      "tags": ["studio", "portfolio", "creative", "brand", "bakery", "ceramics", "colorful", "cafe"]
+    },
+    "orbital-compass": {
+      "name": "Floating Orbital Compass Dial",
+      "anchor": "Bottom-right circular brass bezel with rotating degree ring and cardinal links",
+      "material": "Mineral night glass with dashed brass degree ticks that rotate live to active selection",
+      "mobile_collapse": "Scale dial down to 112px in bottom-right corner",
+      "aria_contract": "<nav aria-label>, keyboard Tab/Enter across cardinal links, live degree indicator aria-live=\"polite\"",
+      "best_for": ["Orbital / Constellation Field"],
+      "tags": ["space", "astronomy", "observatory", "music", "podcast", "audio", "nocturnal", "sleep", "sensory"]
+    },
+    "margin-spine": {
+      "name": "Vertical Left Margin Spine",
+      "anchor": "Full-height 62px vertical rail pinned to left viewport edge with rotated milepost ticks; zero horizontal top bar",
+      "material": "Translucent paper/alkali ground with 1px hairline rule and tabular latitude/page coordinates",
+      "mobile_collapse": "Unrotate cleanly into a slim 54px horizontal top bar below 860px",
+      "aria_contract": "<aside><nav aria-label>, aria-current=\"page\" on active chapter, readable horizontal focus order",
+      "best_for": ["Diagonal Ribbon & Horizon Drift", "Pannable Specimen Wall"],
+      "tags": ["desert", "minimal", "essay", "editorial", "archive", "museum", "book", "photography", "architecture"]
+    },
+    "botanical-dock": {
+      "name": "Floating Bottom-Center Glass Dock",
+      "anchor": "Centered pill dock suspended 24px above the bottom edge with brand mark + 3–4 section stops",
+      "material": "Sunlit limestone glass with soft warm umber drop shadow and anchor-tinted active pill",
+      "mobile_collapse": "Max-width 94vw with horizontal touch scroll if needed",
+      "aria_contract": "<nav aria-label>, aria-current=\"location\" on active section, >=44px tap height on all links",
+      "best_for": ["Z-Plane Editorial Collage", "Quiet Workbench"],
+      "tags": ["greenery", "garden", "botanical", "ecology", "wellness", "nature", "park", "solarpunk"]
+    },
+    "quiet-rail": {
+      "name": "Slim Hairline Utility Rail",
+      "anchor": "Compact left index rail (or bottom thumb bar on mobile) with 1px hairline separation and ⌘K quick jump",
+      "material": "Flat warm ground (`--enamel-ground`) with crisp 1px hairline and `--enamel-anchor` active indicator—zero heavy chrome",
+      "mobile_collapse": "Pin 3–4 primary actions to a clean bottom thumb-zone bar below 860px",
+      "aria_contract": "<nav aria-label>, aria-current=\"page\", keyboard shortcut hint, high-contrast :focus-visible outline",
+      "best_for": ["Quiet Workbench"],
+      "tags": ["utility", "app", "dashboard", "fintech", "banking", "treasury", "finance", "saas", "notes", "editor", "productivity", "weather"]
+    },
+    "corten-louvers": {
+      "name": "Cantilevered Corten Louver Stack",
+      "anchor": "Top-left vertical stack of 4 thin beveled iron slats that extend horizontally on hover and tilt with atmosphere",
+      "material": "Borderless cast-iron gradients with 3px oxidized Corten left edge and subtle 135° top-lip glint",
+      "mobile_collapse": "Collapse louvers into a single compact top-left home/menu pill below 900px",
+      "aria_contract": "<nav aria-label>, focus-visible triggers same horizontal reveal as hover for keyboard users",
+      "best_for": ["Z-Plane Editorial Collage", "Pannable Specimen Wall"],
+      "tags": ["industrial", "wasteland", "post-apocalyptic", "hardware", "metal", "cinema", "game", "bold"]
+    },
+    "depth-wire": {
+      "name": "Right-Edge Hydrostatic Sounding Wire",
+      "anchor": "Full-height 68px vertical brass wire anchored to the right viewport margin calibrated in depth/progress stops",
+      "material": "Deep translucent hull rail with live numeric gauge readout at the base",
+      "mobile_collapse": "Narrow to 52px on small screens while keeping touch-sized stop pills",
+      "aria_contract": "<aside><nav aria-label>, button stops with aria-current=\"true\" and keyboard focus rings",
+      "best_for": ["Pinned Spatial Journey"],
+      "tags": ["ocean", "deep", "underwater", "instrument", "devtools", "telemetry", "science", "engineering", "sonar"]
+    },
+    "catenary-pennants": {
+      "name": "Suspended Catenary Wind-Pennant Tether",
+      "anchor": "Top-center curved SVG gravity-draped rope arched across upper sky carrying 4 gently angled linen pennant links",
+      "material": "Delicate SVG catenary path + mineral-dyed linen tags that sway subtly with wind/scroll physics",
+      "mobile_collapse": "Hide tether below 960px and rely on clean inline anchor cues + top-left return pill",
+      "aria_contract": "Decorative SVG rope aria-hidden=\"true\"; pennant links straighten on :focus-visible with full contrast",
+      "best_for": ["Diagonal Ribbon & Horizon Drift", "Z-Plane Editorial Collage"],
+      "tags": ["mountain", "himalayan", "alpine", "cloud", "monastery", "air", "wind", "tea", "calm", "gallery"]
+    }
+  }
+}

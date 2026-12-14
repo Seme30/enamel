@@ -9,22 +9,24 @@ A focused web lens for the core `enamel` design system. Use it whenever a user a
 
 ## Required Sequence
 
-1. **Interpret the prompt first** using `../enamel/references/interpret.md`. Write the 5-line Design Brief (`Posture`, `Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) before writing HTML or CSS.
-2. **Choose a Spatial Architecture** from `../enamel/references/space.md` (Sunlit Atelier Table, Z-Plane Editorial Collage, Pinned Spatial Journey, Orbital Field, Specimen Wall, or Diagonal Ribbon). Never default to stacked horizontal stripes or identical 3-column card grids.
-3. **Color with pigment and daylight** using `../enamel/references/color.md` (60% warm daylight ground, 25% glaze pigment, 12% deep ink, 3% sunlit spark) and real porcelain specular optics instead of synthetic neon glows.
+1. **Check or create `ENAMEL.md` first:** If `ENAMEL.md` exists at the repo root, load it so visual decisions stay consistent. Otherwise run `python3 skills/enamel/scripts/brief.py "<request>" --write ./ENAMEL.md` (or follow `../enamel/references/interpret.md`).
+2. **Choose a Spatial Architecture & Floating Nav** from `../enamel/references/space.md` (7 topologies) and `../enamel/data/navigations.json` (8 floating/non-topbar paradigms). Never default to stacked horizontal stripes or identical 3-column card grids.
+3. **Color, Type & Material Motion:**
+   - Pigment & porcelain optics: `../enamel/references/color.md` + `../enamel/data/palettes.json` (12 WCAG/OKLCH verified studies).
+   - Expressive non-slop typography: `../enamel/references/typography.md` + `../enamel/data/typography.json` (10 pairings; never Inter/Roboto display defaults).
+   - Weighted physical motion & accessibility: `../enamel/references/motion.md` (zero `transition: all`, zero `scale(0)` reveals, pointer-capability hover gating, `:focus-visible`, `prefers-reduced-motion`).
 4. **Write handwritten CSS** following `../enamel/adapters/web-css.md`:
    - Zero utility-class walls (`class="..."` soup).
-   - Fluid viewport spacing (`clamp()`, `vw`, `dvh`) — never trap full-bleed canvases inside `max-w-7xl mx-auto` boxes.
-   - Asymmetric overlap, organic radii, and physical light (radial sheen + inset glaze rim + warm umber shadow).
-   - Every floating or spatial desktop composition degrades cleanly into an intentional tactile stack below `860px` and respects `prefers-reduced-motion`.
+   - Fluid viewport spacing (`clamp()`, `vw`, `svh`) — never trap full-bleed canvases inside `max-w-7xl mx-auto` boxes.
+   - Graceful responsive collapse below `860px`.
 5. **Cut copy to the bone** using `../enamel/references/copy.md`.
 6. **Verify** with:
    ```bash
-   python3 skills/enamel/scripts/audit.py <target> --mode web
+   python3 skills/enamel/scripts/audit.py <target> --mode web --strict
    ```
 
 ## Hard Prohibitions
 
 - No stacked horizontal marketing bands copied from boilerplate SaaS templates.
-- No decorative `// EYEBROW` tags, gradient headlines, neon box glows, or stock 3-column feature grids.
-- No recycled layout skeletons across unrelated projects — let the Design Brief invent the space.
+- No decorative `// EYEBROW` tags, gradient headlines, neon box glows, `transition: all`, or stock 3-column feature grids.
+- No recycled layout skeletons across unrelated projects — let `ENAMEL.md` invent the space.

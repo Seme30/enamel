@@ -1,23 +1,46 @@
 #!/usr/bin/env python3
 """Optional Enamel platform token & DESIGN.md compiler (zero dependencies).
 
-Defaults to generating CSS + DESIGN.md. Pass explicit --targets to also export
-native platform schemes (compose, swiftui, flutter, rn).
+Defaults to generating unified CSS (color + typography + material motion/optics)
+and DESIGN.md. Pass explicit --targets to export native platform schemes
+(compose, swiftui, flutter, rn), or --from-brief ./ENAMEL.md to sync directly
+from persistent project design memory.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
-DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "palettes.json"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+PALETTES_PATH = DATA_DIR / "palettes.json"
+TYPOGRAPHY_PATH = DATA_DIR / "typography.json"
 ALL_TARGETS = ("css", "design-md", "compose", "swiftui", "flutter", "rn")
 DEFAULT_TARGETS = ["css", "design-md"]
 
 
-def load_palettes() -> dict:
-    return json.loads(DATA_PATH.read_text(encoding="utf-8"))["palettes"]
+def load_data() -> tuple[dict, dict, dict]:
+    pal_doc = json.loads(PALETTES_PATH.read_text(encoding="utf-8"))
+    typo_doc = json.loads(TYPOGRAPHY_PATH.read_text(encoding="utf-8"))
+    return pal_doc["palettes"], pal_doc["material_optics"], typo_doc["pairings"]
+
+
+def parse_enamel_brief(path: Path) -> dict[str, str]:
+    text = path.read_text(encoding="utf-8")
+    m = re.search(
+        r"enamel-meta:\s*palette=([a-z0-9-]+)\s+typography=([a-z0-9-]+)\s+navigation=([a-z0-9-]+)\s+motion=([a-z0-9-]+)",
+        text,
+    )
+    if not m:
+        raise ValueError(f"{path} does not contain a valid `enamel-meta:` header line.")
+    return {
+        "palette": m.group(1),
+        "typography": m.group(2),
+        "navigation": m.group(3),
+        "motion": m.group(4),
+    }
 
 
 def hex_to_0x(color: str) -> str:
@@ -32,12 +55,13 @@ def pascal(name: str) -> str:
     return "".join(part.capitalize() for part in name.replace("_", "-").split("-"))
 
 
-def compile_css(key: str, p: dict) -> str:
+def compile_css(key: str, p: dict, typo_key: str, t: dict, m: dict) -> str:
     d = p["dark"]
+    scheme_decl = "light dark" if p["scheme"] == "light" else "dark"
     lines = [
-        f"/* Enamel Pigment Study: {p['name']} ({key}) */",
+        f"/* Enamel Unified Tokens — Palette: {p['name']} ({key}) · Type: {t['name']} ({typo_key}) · Material: {m['material']} */",
         ":root {",
-        f"  color-scheme: {p['scheme']};",
+        f"  color-scheme: {scheme_decl};",
         f"  --enamel-ground: {p['ground']};",
         f"  --enamel-paper: {p['paper']};",
         f"  --enamel-ink: {p['ink']};",
@@ -52,30 +76,60 @@ def compile_css(key: str, p: dict) -> str:
     ]
     for pname, phex in p["pigments"].items():
         lines.append(f"  --enamel-{pname}: {phex};")
+
     lines += [
-        "}",
         "",
-        "@media (prefers-color-scheme: dark) {",
-        "  :root {",
-        f"    --enamel-ground: {d['ground']};",
-        f"    --enamel-paper: {d['paper']};",
-        f"    --enamel-ink: {d['ink']};",
-        f"    --enamel-muted: {d['muted']};",
-        f"    --enamel-hairline: {d['hairline']};",
-        f"    --enamel-anchor: {d['anchor']};",
-        f"    --enamel-on-anchor: {d['onAnchor']};",
-        f"    --enamel-accent: {d['accent']};",
-        f"    --enamel-on-accent: {d['onAccent']};",
-        "  }",
-        "}",
+        "  /* Curated non-slop typography */",
+        f"  --enamel-font-display: {t['display']};",
+        f"  --enamel-font-body: {t['body']};",
+        f"  --enamel-font-mono: {t['mono']};",
+        f"  --enamel-display-weight: {t['display_weight']};",
+        f"  --enamel-display-tracking: {t['display_tracking']};",
+        f"  --enamel-display-leading: {t['display_leading']};",
+        f"  --enamel-body-size: {t['body_size']};",
+        f"  --enamel-body-leading: {t['body_line_height']};",
         "",
+        "  /* Material motion & optical light */",
+        f"  --enamel-ease-enter: {m['ease_enter']};",
+        f"  --enamel-ease-exit: {m['ease_exit']};",
+        f"  --enamel-dur-control: {m['dur_control']};",
+        f"  --enamel-dur-spatial: {m['dur_spatial']};",
+        f"  --enamel-dur-atmosphere: {m['dur_atmosphere']};",
+        f"  --enamel-sheen: {m['sheen']};",
+        f"  --enamel-shadow-contact: {m['shadow_contact']};",
+        f"  --enamel-shadow-ambient: {m['shadow_ambient']};",
+        f"  --enamel-grain-opacity: {m['grain_opacity']};",
+        "}",
     ]
+
+    if p["scheme"] == "light":
+        lines += [
+            "",
+            "@media (prefers-color-scheme: dark) {",
+            "  :root {",
+            "    color-scheme: dark;",
+            f"    --enamel-ground: {d['ground']};",
+            f"    --enamel-paper: {d['paper']};",
+            f"    --enamel-ink: {d['ink']};",
+            f"    --enamel-muted: {d['muted']};",
+            f"    --enamel-hairline: {d['hairline']};",
+            f"    --enamel-anchor: {d['anchor']};",
+            f"    --enamel-on-anchor: {d['onAnchor']};",
+            f"    --enamel-accent: {d['accent']};",
+            f"    --enamel-on-accent: {d['onAccent']};",
+            "  }",
+            "}",
+        ]
+    lines.append("")
     return "\n".join(lines)
 
 
 def compile_compose(key: str, p: dict) -> str:
     d = p["dark"]
     title = pascal(key)
+    is_dark_native = p["scheme"] == "dark"
+    primary_builder = "darkColorScheme" if is_dark_native else "lightColorScheme"
+    default_dark = "true" if is_dark_native else "isSystemInDarkTheme()"
     return f"""// Enamel Pigment Study: {p['name']} ({key}) — Jetpack Compose Material 3
 package com.example.theme
 
@@ -87,15 +141,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 object Enamel{title}Colors {{
-    val LightGround   = Color({hex_to_0x(p['ground'])})
-    val LightPaper    = Color({hex_to_0x(p['paper'])})
-    val LightInk      = Color({hex_to_0x(p['ink'])})
-    val LightMuted    = Color({hex_to_0x(p['muted'])})
-    val LightHairline = Color({hex_to_0x(p['hairline'])})
-    val LightAnchor   = Color({hex_to_0x(p['anchor'])})
-    val LightOnAnchor = Color({hex_to_0x(p['onAnchor'])})
-    val LightAccent   = Color({hex_to_0x(p['accent'])})
-    val LightOnAccent = Color({hex_to_0x(p['onAccent'])})
+    val Ground   = Color({hex_to_0x(p['ground'])})
+    val Paper    = Color({hex_to_0x(p['paper'])})
+    val Ink      = Color({hex_to_0x(p['ink'])})
+    val Muted    = Color({hex_to_0x(p['muted'])})
+    val Hairline = Color({hex_to_0x(p['hairline'])})
+    val Anchor   = Color({hex_to_0x(p['anchor'])})
+    val OnAnchor = Color({hex_to_0x(p['onAnchor'])})
+    val Accent   = Color({hex_to_0x(p['accent'])})
+    val OnAccent = Color({hex_to_0x(p['onAccent'])})
 
     val DarkGround    = Color({hex_to_0x(d['ground'])})
     val DarkPaper     = Color({hex_to_0x(d['paper'])})
@@ -108,17 +162,17 @@ object Enamel{title}Colors {{
     val DarkOnAccent  = Color({hex_to_0x(d['onAccent'])})
 }}
 
-private val EnamelLightScheme = lightColorScheme(
-    primary          = Enamel{title}Colors.LightAnchor,
-    onPrimary        = Enamel{title}Colors.LightOnAnchor,
-    secondary        = Enamel{title}Colors.LightAccent,
-    onSecondary      = Enamel{title}Colors.LightOnAccent,
-    background       = Enamel{title}Colors.LightGround,
-    onBackground     = Enamel{title}Colors.LightInk,
-    surface          = Enamel{title}Colors.LightPaper,
-    onSurface        = Enamel{title}Colors.LightInk,
-    onSurfaceVariant = Enamel{title}Colors.LightMuted,
-    outline          = Enamel{title}Colors.LightHairline,
+private val EnamelPrimaryScheme = {primary_builder}(
+    primary          = Enamel{title}Colors.Anchor,
+    onPrimary        = Enamel{title}Colors.OnAnchor,
+    secondary        = Enamel{title}Colors.Accent,
+    onSecondary      = Enamel{title}Colors.OnAccent,
+    background       = Enamel{title}Colors.Ground,
+    onBackground     = Enamel{title}Colors.Ink,
+    surface          = Enamel{title}Colors.Paper,
+    onSurface        = Enamel{title}Colors.Ink,
+    onSurfaceVariant = Enamel{title}Colors.Muted,
+    outline          = Enamel{title}Colors.Hairline,
 )
 
 private val EnamelDarkScheme = darkColorScheme(
@@ -136,11 +190,11 @@ private val EnamelDarkScheme = darkColorScheme(
 
 @Composable
 fun EnamelTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = {default_dark},
     content: @Composable () -> Unit,
 ) {{
     MaterialTheme(
-        colorScheme = if (darkTheme) EnamelDarkScheme else EnamelLightScheme,
+        colorScheme = if (darkTheme) EnamelDarkScheme else EnamelPrimaryScheme,
         content = content,
     )
 }}
@@ -186,12 +240,13 @@ enum EnamelTheme {{
 
 def compile_flutter(key: str, p: dict) -> str:
     d = p["dark"]
+    primary_brightness = "Brightness.dark" if p["scheme"] == "dark" else "Brightness.light"
     return f"""// Enamel Pigment Study: {p['name']} ({key}) — Flutter Material 3
 import 'package:flutter/material.dart';
 
 class EnamelTheme {{
-  static const ColorScheme lightScheme = ColorScheme(
-    brightness: Brightness.light,
+  static const ColorScheme primaryScheme = ColorScheme(
+    brightness: {primary_brightness},
     primary: Color({hex_to_0x(p['anchor'])}),
     onPrimary: Color({hex_to_0x(p['onAnchor'])}),
     secondary: Color({hex_to_0x(p['accent'])}),
@@ -218,9 +273,9 @@ class EnamelTheme {{
     onError: Color(0xFF601410),
   );
 
-  static ThemeData light() => ThemeData(
+  static ThemeData primary() => ThemeData(
         useMaterial3: true,
-        colorScheme: lightScheme,
+        colorScheme: primaryScheme,
         scaffoldBackgroundColor: const Color({hex_to_0x(p['ground'])}),
       );
 
@@ -234,96 +289,120 @@ class EnamelTheme {{
 
 
 def compile_rn(key: str, p: dict) -> str:
-    light = {k: p[k] for k in ("ground", "paper", "ink", "muted", "hairline", "anchor", "onAnchor", "accent", "onAccent")}
+    primary = {k: p[k] for k in ("ground", "paper", "ink", "muted", "hairline", "anchor", "onAnchor", "accent", "onAccent")}
     return f"""// Enamel Pigment Study: {p['name']} ({key}) — React Native Tokens
 export const enamelTheme = {{
   palette: '{key}',
-  light: {json.dumps(light, indent=4)},
+  scheme: '{p['scheme']}',
+  primary: {json.dumps(primary, indent=4)},
   dark: {json.dumps(p['dark'], indent=4)},
 }} as const;
 """
 
 
-def compile_design_md(key: str, p: dict) -> str:
+def compile_design_md(key: str, p: dict, typo_key: str, t: dict, m: dict) -> str:
     pigment_lines = "\n".join(f"- `{name}`: `{val}`" for name, val in p["pigments"].items())
-    return f"""# DESIGN.md — Enamel ({p['name']})
+    return f"""# DESIGN.md — Enamel ({p['name']} · {t['name']})
 
 > Light: {p['light']}
+> Material Optics: {m['material']}
 
 ## Surface & Ink
-- `ground`: `{p['ground']}`
+- `ground`: `{p['ground']}` (`scheme`: `{p['scheme']}`)
 - `paper`: `{p['paper']}`
 - `ink`: `{p['ink']}`
 - `muted`: `{p['muted']}`
 - `hairline`: `{p['hairline']}`
-- `anchor`: `{p['anchor']}` (`onAnchor`: `{p['onAnchor']}`)
-- `accent`: `{p['accent']}` (`onAccent`: `{p['onAccent']}`)
+- `anchor`: `{p['anchor']}` (`onAnchor`: `{p['onAnchor']}`) — primary actions & readable colored text
+- `accent`: `{p['accent']}` (`onAccent`: `{p['onAccent']}`) — tactile fill/switch only (pair with `onAccent`, never small text on light ground)
 
 ## Living Pigments
 {pigment_lines}
 
-## Craft Pillars
-1. **Unconstrained space:** Choose a spatial composition from the subject's metaphor—never default to stacked rectangular grids.
-2. **Physical light & mineral pigment:** Real porcelain luster and warm layered shadows are welcome; synthetic RGB neon gradients and laser glows are banned.
-3. **Real tactile artifacts:** Sunlit photography, sculptural forms, and real content beat icon-plus-paragraph cards.
-4. **Start silent, earn every word:** Cut decorative `// EYEBROW` labels, hype pills, and redundant UI helper text.
-5. **Pre-AI names:** Single concrete nouns over two-word `[Vibe]+[Tech]` compounds.
+## Typography (`{typo_key}`)
+- `display`: `{t['display']}` (weight `{t['display_weight']}`, tracking `{t['display_tracking']}`, leading `{t['display_leading']}`)
+- `body`: `{t['body']}` (`{t['body_size']}`, leading `{t['body_line_height']}`)
+- `mono`: `{t['mono']}` (`tabular-nums`)
+- Google Fonts: `{t['google_fonts']}`
+
+## Material Motion & Optics
+- Enter: `{m['ease_enter']}` (`{m['dur_control']}` controls · `{m['dur_spatial']}` spatial · `{m['dur_atmosphere']}` atmosphere)
+- Exit: `{m['ease_exit']}`
+- Feel: {m['feel']}
+
+## Core Guardrails
+- Choose an unconstrained spatial architecture from `references/space.md` (never default to stacked box grids).
+- Respect the 60 / 25 / 12 / 3 natural proportion law; use physical specular light, zero synthetic neon slop.
+- Never use `transition: all` or `scale(0)` reveals; always honor `prefers-reduced-motion` and `:focus-visible`.
+- Start silent, earn every word; name features with single grounded nouns.
 """
 
 
-TARGET_FILES = {
-    "css": "enamel.css",
-    "design-md": "DESIGN.md",
-    "compose": "EnamelTheme.kt",
-    "swiftui": "EnamelTheme.swift",
-    "flutter": "enamel_theme.dart",
-    "rn": "enamelTheme.ts",
-}
-
-
 def main() -> int:
-    palettes = load_palettes()
-    parser = argparse.ArgumentParser(description="Compile Enamel pigment studies into platform tokens and DESIGN.md.")
-    parser.add_argument("--list", action="store_true", help="List available pigment studies")
-    parser.add_argument("--palette", default="sunlit", choices=sorted(palettes.keys()), help="Pigment study key")
+    parser = argparse.ArgumentParser(description="Compile Enamel unified design tokens for web and optional native platforms.")
+    parser.add_argument("--palette", default=None, help="Palette key from data/palettes.json (default: sunlit)")
+    parser.add_argument("--typography", default=None, help="Typography key from data/typography.json (default: palette recommendation)")
+    parser.add_argument("--from-brief", metavar="PATH", help="Read palette & typography directly from an ENAMEL.md brief")
     parser.add_argument(
         "--targets",
         nargs="+",
+        choices=ALL_TARGETS,
         default=DEFAULT_TARGETS,
-        choices=list(ALL_TARGETS),
-        help="Target outputs (default: css design-md)",
+        help="Output targets (default: css design-md)",
     )
-    parser.add_argument("--out", default="-", help="Output directory (or '-' for stdout)")
+    parser.add_argument("--out", default="./theme", help="Output directory")
+    parser.add_argument("--list", action="store_true", help="List available palettes and typography pairings")
     args = parser.parse_args()
 
+    palettes, optics, typography = load_data()
     if args.list:
+        print(f"Palettes ({len(palettes)}):")
         for k, v in palettes.items():
-            print(f"{k:10s} {v['name']:10s} — {v['light']}")
+            print(f"  - {k:11s} ({v['scheme']:5s}): {v['light']}")
+        print(f"\nTypography ({len(typography)}):")
+        for k, v in typography.items():
+            print(f"  - {k:23s}: {v['name']} ({v['posture']})")
         return 0
 
-    palette = palettes[args.palette]
-    generators = {
-        "css": lambda: compile_css(args.palette, palette),
-        "design-md": lambda: compile_design_md(args.palette, palette),
-        "compose": lambda: compile_compose(args.palette, palette),
-        "swiftui": lambda: compile_swiftui(args.palette, palette),
-        "flutter": lambda: compile_flutter(args.palette, palette),
-        "rn": lambda: compile_rn(args.palette, palette),
-    }
+    pal_key = args.palette or "sunlit"
+    typo_key = args.typography
 
-    if args.out == "-":
-        for t in args.targets:
-            if len(args.targets) > 1:
-                print(f"/* === {TARGET_FILES[t]} === */")
-            print(generators[t]())
-        return 0
+    if args.from_brief:
+        meta = parse_enamel_brief(Path(args.from_brief))
+        if not args.palette:
+            pal_key = meta["palette"]
+        if not args.typography:
+            typo_key = meta["typography"]
+
+    if pal_key not in palettes:
+        raise SystemExit(f"Unknown palette '{pal_key}'. Available: {', '.join(palettes)}")
+
+    p = palettes[pal_key]
+    if not typo_key:
+        typo_key = p.get("recommended_typography", "porcelain-editorial")
+    if typo_key not in typography:
+        raise SystemExit(f"Unknown typography '{typo_key}'. Available: {', '.join(typography)}")
+
+    t = typography[typo_key]
+    m = optics[p.get("recommended_motion", "porcelain")]
 
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    for t in args.targets:
-        dest = out_dir / TARGET_FILES[t]
-        dest.write_text(generators[t](), encoding="utf-8")
-        print(f"Wrote {dest}")
+
+    outputs = {
+        "css": ("enamel.css", compile_css(pal_key, p, typo_key, t, m)),
+        "design-md": ("DESIGN.md", compile_design_md(pal_key, p, typo_key, t, m)),
+        "compose": ("EnamelTheme.kt", compile_compose(pal_key, p)),
+        "swiftui": ("EnamelTheme.swift", compile_swiftui(pal_key, p)),
+        "flutter": ("enamel_theme.dart", compile_flutter(pal_key, p)),
+        "rn": ("enamelTheme.ts", compile_rn(pal_key, p)),
+    }
+
+    for target in args.targets:
+        filename, content = outputs[target]
+        path = out_dir / filename
+        path.write_text(content, encoding="utf-8")
+        print(f"Wrote {path}")
     return 0
 
 
