@@ -315,13 +315,53 @@ def render_css_block(p: dict, t: dict, m: dict) -> str:
     return "\n".join(lines)
 
 
-def render_enamel_md(b: dict) -> str:
+def parse_routes(raw: str | None) -> list[tuple[str, str]]:
+    """Parse --routes 'Home:index.html, About:about.html' into (label, target) pairs."""
+    if not raw:
+        return []
+    routes: list[tuple[str, str]] = []
+    for chunk in raw.split(","):
+        item = chunk.strip()
+        if not item:
+            continue
+        if ":" in item:
+            label, target = item.split(":", 1)
+            routes.append((label.strip(), target.strip()))
+        else:
+            routes.append((item, item))
+    return routes
+
+
+def render_enamel_md(
+    b: dict,
+    routes: list[tuple[str, str]] | None = None,
+    source_url: str | None = None,
+) -> str:
     p = b["palette"]
     t = b["typography"]
     n = b["navigation"]
     m = b["motion"]
     css_block = render_css_block(p, t, m)
     bespoke_note = f"\n> **Bespoke Guidance:** {b['bespoke_hint']}\n" if b["bespoke_hint"] else ""
+    site_map_section = ""
+    if routes or source_url:
+        rows = "\n".join(f"| {label} | `{target}` | Shared nav + full editorial footer |" for label, target in (routes or []))
+        source_line = f"- **Migration Source:** `{source_url}`\n" if source_url else ""
+        table_block = (
+            "\n| Route / Page | File / Path | Shell Contract |\n"
+            "| --- | --- | --- |\n"
+            f"{rows}\n"
+            if rows
+            else ""
+        )
+        site_map_section = (
+            "\n---\n\n"
+            "## Site Map & Shared Shell\n\n"
+            f"{source_line}"
+            "- **Shared Shell:** Unified `shell.css` tokens, active `aria-current=\"page\"` navigation, accessible native `<dialog>` flows, and complete multi-column editorial footer.\n"
+            "- **Zero Silent Drops:** Every live route, modal, form, and footer destination must resolve cleanly (0 broken links, 0 dead `#anchors`, 0 stub footers).\n"
+            f"{table_block}"
+        )
 
     return f"""# ENAMEL.md — Project Design Memory
 
@@ -376,7 +416,7 @@ def render_enamel_md(b: dict) -> str:
 - **Curves:** enter `{m['ease_enter']}` · exit `{m['ease_exit']}`
 - **Durations:** controls `{m['dur_control']}` · spatial `{m['dur_spatial']}` · atmosphere `{m['dur_atmosphere']}`
 - **Feel:** {m['feel']}
-- **Guardrails:** Never use `transition: all`, never scale in from `scale(0)`, gate hover transforms with `@media (hover: hover) and (pointer: fine)`, keep `>= 44x44px` tap targets, provide `:focus-visible` rings, and honor `@media (prefers-reduced-motion: reduce)` + `@media (prefers-contrast: more)`.
+- **Guardrails:** Never use `transition: all`, never scale in from `scale(0)`, gate hover transforms with `@media (hover: hover) and (pointer: fine)`, keep `>= 44x44px` tap targets, provide `:focus-visible` rings, and honor `@media (prefers-reduced-motion: reduce)` + `@media (prefers-contrast: more)`.{site_map_section}
 
 ---
 
@@ -405,11 +445,24 @@ def check_enamel_md(path: Path, palettes: dict, typography: dict, navigations: d
         errors.append(f"Unknown typography '{typ_k}'")
     if nav_k not in navigations:
         errors.append(f"Unknown navigation '{nav_k}'")
+
+    # Verify any local HTML route files declared in `## Site Map & Shared Shell`
+    site_map_match = re.search(r"## Site Map & Shared Shell\b(.*?)(?:\n## |\Z)", text, flags=re.S)
+    verified_routes = 0
+    if site_map_match:
+        for row_target in re.findall(r"^\|\s*[^|]+\|\s*`([^`]+)`\s*\|", site_map_match.group(1), flags=re.M):
+            clean = row_target.split("#", 1)[0].split("?", 1)[0].strip()
+            if clean.lower().endswith((".html", ".htm")) and not re.match(r"^(?:https?:|/|#)", clean):
+                verified_routes += 1
+                if not (path.parent / clean).is_file():
+                    errors.append(f"Declared route file '{clean}' not found next to {path.name}")
+
     if errors:
         for err in errors:
             print(f"ENAMEL.md error: {err}", file=sys.stderr)
         return 1
-    print(f"ENAMEL.md valid: palette={pal_k} · typography={typ_k} · navigation={nav_k} · motion={mot_k}")
+    route_note = f" · routes={verified_routes} verified" if verified_routes else ""
+    print(f"ENAMEL.md valid: palette={pal_k} · typography={typ_k} · navigation={nav_k} · motion={mot_k}{route_note}")
     return 0
 
 
@@ -448,6 +501,8 @@ def main() -> int:
     parser.add_argument("--palette", help="Override starter palette key")
     parser.add_argument("--typography", help="Override typography pairing key")
     parser.add_argument("--nav", help="Override floating navigation key")
+    parser.add_argument("--routes", help="Comma-separated 'Label:path' site map for multi-page projects/migrations")
+    parser.add_argument("--source-url", help="Optional source URL when migrating an existing website")
     parser.add_argument("--write", metavar="PATH", help="Write persistent ENAMEL.md memory file to PATH")
     parser.add_argument("--check", metavar="PATH", help="Validate an existing ENAMEL.md file against registries")
     parser.add_argument("--json", action="store_true", help="Emit full recommendation as JSON")
@@ -489,10 +544,11 @@ def main() -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
+    routes = parse_routes(args.routes)
     if args.write:
         out_path = Path(args.write)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(render_enamel_md(brief), encoding="utf-8")
+        out_path.write_text(render_enamel_md(brief, routes=routes, source_url=args.source_url), encoding="utf-8")
         print(f"Wrote persistent Enamel design memory to {out_path}")
 
     if args.json:

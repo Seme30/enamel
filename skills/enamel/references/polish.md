@@ -40,6 +40,34 @@ Match the user's critique to the right steering pass—do not rewrite everything
 
 ---
 
+## Multi-Page Site Migration & Shell Parity
+
+When redesigning or migrating an existing website or web app (not a greenfield single-page experiment), **never stop at the homepage**. Treating a multi-page site as a single landing file with a stub footer is a failed migration.
+
+1. **Inventory Every Route, Nav Item, Flow & Footer Column First:**
+   - Before writing HTML/CSS, inspect the live site or codebase and list every:
+     - Header/navigation destination and primary CTA
+     - Secondary page/route (`/about`, `/pricing`, `/contact`, `/privacy`, `/terms`, `/login`, `/docs`, etc.)
+     - Interactive modal, drawer, or inline view swap (e.g., *Watch Demo*, *Contact Sales*, *Start Trial*)
+     - Footer column, legal link, and direct contact/social link
+   - Lock the inventory into `ENAMEL.md` using:
+     ```bash
+     python3 skills/enamel/scripts/brief.py "<product>" --routes "Home:index.html, About:about.html, Contact:contact.html, Privacy:privacy.html, Terms:terms.html" --write ./ENAMEL.md
+     ```
+2. **Zero Silent Drops — Parity Plus Dead-Link Repair:**
+   - Cutting AI-slop copy (`references/copy.md`) applies to **hype bloat and filler**, never to real navigation destinations, sub-pages, forms, or legal links.
+   - Every real destination from the source site must migrate to a working page, real section anchor, or accessible native `<dialog>`.
+   - If the source site had dead hash anchors (`href="#about"` with no `#about` element), broken 404 legal links (`/privacy`, `/terms`), or no-op primary buttons, **repair them** into real working pages or dialogs rather than carrying broken links forward or deleting them silently.
+3. **Shared Shell Architecture (Consistent Navigation + Full Editorial Footer):**
+   - Extract shared design tokens, navigation shell, modal styles, and footer styles into one shared stylesheet (e.g. `shell.css`) or layout component so every migrated page shares the exact same pigment, typography, and light temperature.
+   - Every page must mark its active destination (`aria-current="page"`), collapse cleanly below `860px`, and include a complete **Editorial Footer** preserving the site's real Product / Company / Legal / Contact columns (zero 1-line stub footers when the source site had structured site navigation).
+4. **Verify Cross-Page Links & Every Route Live:**
+   - Run `python3 skills/enamel/scripts/audit.py <dir> --mode web --strict` to verify **0 broken relative HTML links**, **0 dead `#anchor` links**, and **95+ Craft Score** across all pages.
+   - Run `python3 skills/enamel/scripts/brief.py --check ./ENAMEL.md` to confirm every route declared in `ENAMEL.md` exists on disk.
+   - Click through every migrated route, primary modal/form, and footer link in desktop (`1440×900`) and mobile (`390×844`) viewports.
+
+---
+
 ## Refactoring Existing Code Without Breaking Logic
 
 1. **Snapshot behavior & baseline score first:** Preserve all event handlers, state bindings, routes, and form semantics. Save a baseline audit:

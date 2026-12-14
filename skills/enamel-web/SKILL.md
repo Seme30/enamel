@@ -23,7 +23,7 @@ A focused web lens for the core `enamel` design system. Use it whenever a user a
 ## Required Sequence
 
 1. **Check or create `ENAMEL.md` first:** If `ENAMEL.md` exists at the repo root, load it so visual decisions stay consistent. Otherwise run `python3 ../enamel/scripts/brief.py "<request>" --write ./ENAMEL.md` (or follow `../enamel/references/interpret.md`).
-2. **Choose a Spatial Architecture & Floating Nav** from `../enamel/references/space.md` (7 topologies) and `../enamel/data/navigations.json` (8 floating/non-topbar paradigms). Never default to stacked horizontal stripes or identical 3-column card grids.
+2. **Choose a Spatial Architecture, Shared Navigation & Editorial Footer** from `../enamel/references/space.md` (7 topologies) and `../enamel/data/navigations.json` (8 floating/non-topbar paradigms). Never default to stacked horizontal stripes or identical 3-column card grids. For multi-page sites or migrations, keep one shared `shell.css` (navigation with `aria-current="page"` + complete multi-column editorial footer) and migrate every route listed in `ENAMEL.md` — never stop at the homepage.
 3. **Color, Type & Material Motion:**
    - Pigment & porcelain optics: `../enamel/references/color.md` + `../enamel/data/palettes.json` (12 WCAG/OKLCH verified studies).
    - Expressive non-slop typography: `../enamel/references/typography.md` + `../enamel/data/typography.json` (10 pairings; never Inter/Roboto display defaults).
@@ -42,4 +42,5 @@ A focused web lens for the core `enamel` design system. Use it whenever a user a
 
 - No stacked horizontal marketing bands copied from boilerplate SaaS templates.
 - No decorative `// EYEBROW` tags, gradient headlines, neon box glows, `transition: all`, or stock 3-column feature grids.
+- No single-page homepage-only stubs when migrating a multi-page site — every route, modal/form, navigation item, and footer destination must work with zero dead anchors or 404s.
 - No recycled layout skeletons across unrelated projects — let `ENAMEL.md` invent the space.

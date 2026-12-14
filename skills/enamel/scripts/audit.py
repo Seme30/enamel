@@ -523,6 +523,108 @@ def scan_file(path: Path, root: Path, mode: str) -> list[Finding]:
                 )
             )
 
+    if run_web and ext in {".html", ".htm"}:
+        findings.extend(scan_html_link_integrity(path, lines, rel))
+
+    return findings
+
+
+ANCHOR_TAG_HREF_RE = re.compile(r"""<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+HTML_ID_RE = re.compile(r"""\b(?:id|name)\s*=\s*(?:"([^"]+)"|'([^']+)')""", re.I)
+
+
+def extract_html_ids(text: str) -> set[str]:
+    ids: set[str] = set()
+    for m in HTML_ID_RE.finditer(text):
+        val = (m.group(1) or m.group(2) or "").strip()
+        if val and "{" not in val and "$" not in val:
+            ids.add(val)
+    return ids
+
+
+def scan_html_link_integrity(path: Path, lines: list[str], rel: str) -> list[Finding]:
+    """Check relative HTML links and fragment anchors so multi-page migrations never ship 404s or dead anchors."""
+    findings: list[Finding] = []
+    raw_text = "\n".join(lines)
+    is_full_doc = bool(re.search(r"<!doctype\s+html|<html\b", raw_text, re.I))
+    local_ids = extract_html_ids(raw_text)
+    target_id_cache: dict[Path, set[str]] = {}
+    in_script = False
+
+    for idx, line in enumerate(lines, start=1):
+        if re.search(r"<script\b", line, re.I):
+            in_script = True
+        if in_script:
+            if re.search(r"</script>", line, re.I):
+                in_script = False
+            continue
+        stripped = line.strip()
+        if "enamel-ignore" in line or (stripped.startswith("<!--") and stripped.endswith("-->")):
+            continue
+
+        for m in ANCHOR_TAG_HREF_RE.finditer(line):
+            href = (m.group(1) if m.group(1) is not None else m.group(2) or "").strip()
+            if not href or href == "#":
+                continue
+            if re.match(r"^(?:https?:|mailto:|tel:|javascript:|data:|blob:|//)", href, re.I):
+                continue
+            if "{{" in href or "${" in href or "{" in href:
+                continue
+
+            if href.startswith("#"):
+                frag = href[1:].strip()
+                if is_full_doc and frag and frag not in local_ids:
+                    findings.append(
+                        Finding(
+                            rel,
+                            idx,
+                            "dead-hash-anchor",
+                            "warning",
+                            f"Anchor link '#{frag}' points to a missing id in {rel}.",
+                            line.strip()[:120],
+                            f"Add id=\"{frag}\" to the target section or link to the dedicated migrated page.",
+                        )
+                    )
+                continue
+
+            file_part, frag = (href.split("#", 1) + [""])[:2]
+            file_part = file_part.split("?", 1)[0].strip()
+            if not file_part or file_part.startswith("/"):
+                continue
+            if not file_part.lower().endswith((".html", ".htm")):
+                continue
+
+            resolved = (path.parent / file_part).resolve()
+            if not resolved.is_file():
+                findings.append(
+                    Finding(
+                        rel,
+                        idx,
+                        "broken-local-link",
+                        "error",
+                        f"Relative HTML link '{href}' points to missing file '{file_part}'.",
+                        line.strip()[:120],
+                        f"Create '{file_part}' with the shared Enamel shell or fix the href target.",
+                    )
+                )
+            elif frag:
+                if resolved not in target_id_cache:
+                    try:
+                        target_id_cache[resolved] = extract_html_ids(resolved.read_text(encoding="utf-8", errors="ignore"))
+                    except OSError:
+                        target_id_cache[resolved] = set()
+                if frag not in target_id_cache[resolved]:
+                    findings.append(
+                        Finding(
+                            rel,
+                            idx,
+                            "dead-hash-anchor",
+                            "warning",
+                            f"Cross-page anchor '{href}' references missing id '#{frag}' in '{file_part}'.",
+                            line.strip()[:120],
+                            f"Add id=\"{frag}\" inside '{file_part}' or update the fragment.",
+                        )
+                    )
     return findings
 
 

@@ -51,10 +51,11 @@ nature, physical light, and unconstrained space.
 1. **Check Persistent Memory (`ENAMEL.md`):** If `ENAMEL.md` exists at the
    project root, load and honor it so color, type, navigation, and copy never
    drift across sessions. Validate anytime with `./scripts/brief.py --check ./ENAMEL.md`.
-2. **Generate or Draft the 5-Line Creative Brief:** For new work, run
-   `python3 ./scripts/brief.py "<user request>" --write ./ENAMEL.md` to query
+2. **Generate or Draft the 5-Line Creative Brief (+ Site Map):** For new work or site migrations, run
+   `python3 ./scripts/brief.py "<user request>" --routes "Home:index.html, ..." --write ./ENAMEL.md` to query
    the offline registry (12 WCAG/OKLCH palettes, 10 font pairings, 8 floating
-   navigations, 4 material optics profiles) or mix a bespoke brief manually.
+   navigations, 4 material optics profiles) and lock every migrated route, shared
+   navigation shell, and editorial footer—never stop at the homepage on a site migration.
 3. **Build by Hand:** Compose unconstrained space, non-slop typography,
    sculptural light, and physical motion—skip Tailwind utility walls on
    expressive web work.

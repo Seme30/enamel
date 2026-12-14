@@ -340,6 +340,49 @@ class TestBriefAndCompiler(unittest.TestCase):
             )
             self.assertNotEqual(p_err.returncode, 0)
 
+    def test_multipage_routes_brief_and_html_link_integrity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            site_dir = Path(tmp)
+            b = brief.recommend_brief(
+                "calm editorial email studio",
+                self.palettes,
+                self.optics,
+                self.typography,
+                self.navigations,
+                palette_override="kiln",
+            )
+            routes = brief.parse_routes("Home:index.html, About:about.html")
+            brief_path = site_dir / "ENAMEL.md"
+            brief_path.write_text(
+                brief.render_enamel_md(b, routes=routes, source_url="https://example.test"),
+                encoding="utf-8",
+            )
+
+            # Missing declared route files fail brief --check
+            self.assertEqual(brief.check_enamel_md(brief_path, self.palettes, self.typography, self.navigations), 1)
+
+            # Broken relative HTML link + dead hash anchor caught by audit.py
+            (site_dir / "index.html").write_text(
+                '<!DOCTYPE html><html><body><a href="missing.html">Bad</a><a href="#ghost">Ghost</a></body></html>',
+                encoding="utf-8",
+            )
+            bad_rules = {f.rule for f in audit.scan_file(site_dir / "index.html", site_dir, "web")}
+            self.assertIn("broken-local-link", bad_rules)
+            self.assertIn("dead-hash-anchor", bad_rules)
+
+            # Once all declared pages & anchors exist, both brief --check and audit pass cleanly
+            (site_dir / "index.html").write_text(
+                '<!DOCTYPE html><html><body><main id="top"><a href="#top">Top</a><a href="about.html#story">About</a></main></body></html>',
+                encoding="utf-8",
+            )
+            (site_dir / "about.html").write_text(
+                '<!DOCTYPE html><html><body><section id="story"><a href="index.html">Home</a></section></body></html>',
+                encoding="utf-8",
+            )
+            self.assertEqual(brief.check_enamel_md(brief_path, self.palettes, self.typography, self.navigations), 0)
+            self.assertEqual(audit.scan_file(site_dir / "index.html", site_dir, "web"), [])
+            self.assertEqual(audit.scan_file(site_dir / "about.html", site_dir, "web"), [])
+
 
 class TestManifestsRegistriesAndTriggerEvals(unittest.TestCase):
     def test_registries_cross_references_valid(self) -> None:

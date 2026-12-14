@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vellum — Correspondence, Unhurried (Enamel Migration of Smart Email Nexus)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shell.css" />
+  <style>
+    /* =====================================================================
+       HOME / DESK: Z-PLANE EDITORIAL SPREAD
+       ===================================================================== */
+    .desk-spread {
+      position: relative;
+      min-height: 100svh;
+      padding: clamp(78px, 9vh, 118px) clamp(24px, 5.2vw, 84px) clamp(56px, 8vh, 96px);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .spread-voice {
+      grid-column: 1 / 6;
+      z-index: 3;
+    }
+
+    .spread-voice h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3.6rem, 6.8vw, 6.6rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .spread-voice h1 em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--anchor);
+      margin-top: 0.08em;
+    }
+
+    .whisper {
+      margin-top: 22px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 32ch;
+      text-wrap: pretty;
+    }
+
+    .desk-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Sculptural Interactive Letter Sheet right above the fold */
+    .stationery-desk {
+      grid-column: 6 / 13;
+      position: relative;
+      z-index: 4;
+    }
+
+    .letter-sheet {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: clamp(22px, 3vw, 34px);
+      transform: rotate(-1.1deg);
+      box-shadow:
+        inset 0 1px 1px var(--sheet-specular),
+        var(--shadow-contact),
+        var(--shadow-ambient);
+      transition: transform 340ms var(--ease-enter);
+    }
+
+    .letter-sheet:focus-within {
+      transform: rotate(0deg);
+    }
+
+    .sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .tone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tone-chip {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 150ms var(--ease-enter), background-color 180ms ease, color 180ms ease;
+    }
+
+    .tone-chip[aria-pressed="true"] {
+      background: var(--anchor);
+      color: var(--on-anchor);
+      border-color: transparent;
+    }
+
+    .draft-panes {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pane-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .draft-input {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .draft-output {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--ground) 54%, var(--paper));
+      border-left: 3px solid var(--anchor);
+      font-size: 0.96rem;
+      line-height: 1.56;
+      color: var(--ink);
+      min-height: 112px;
+      white-space: pre-line;
+    }
+
+    .sheet-foot {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-draft {
+      min-height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 150ms var(--ease-enter);
+    }
+
+    /* =====================================================================
+       PART II: ASYMMETRIC MARGIN NOTES (#craft)
+       ===================================================================== */
+    .craft-notes,
+    .rhythm-band,
+    .trust-band,
+    .rates {
+      padding: clamp(56px, 9vh, 112px) clamp(24px, 5.2vw, 84px);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-cue {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      max-width: 15ch;
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+
+    .notes-drift {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(20px, 3vw, 40px);
+      align-items: start;
+    }
+
+    .margin-note {
+      padding-top: 18px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .note-1 { grid-column: 1 / 6; }
+    .note-2 { grid-column: 7 / 13; margin-top: 42px; }
+    .note-3 { grid-column: 2 / 7; margin-top: 12px; }
+    .note-4 { grid-column: 8 / 13; margin-top: 52px; }
+
+    .note-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--anchor);
+      margin-bottom: 10px;
+    }
+
+    .margin-note h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .margin-note p {
+      color: var(--muted);
+      max-width: 38ch;
+      font-size: 0.96rem;
+    }
+
+    /* =====================================================================
+       PART III: THREE-STAGE RHYTHM (Replaces broken empty 1550px #timeline)
+       ===================================================================== */
+    .rhythm-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 3vw, 40px);
+      border-top: 1px solid var(--hairline);
+      padding-top: 28px;
+    }
+
+    .rhythm-stage {
+      padding-right: 12px;
+    }
+
+    .stage-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--anchor);
+      margin-bottom: 10px;
+    }
+
+    .rhythm-stage h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .rhythm-stage p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 34ch;
+    }
+
+    /* =====================================================================
+       PART IV: QUIET TRUST LEDGER (Replaces fake testimonials at #trust)
+       ===================================================================== */
+    .trust-layout {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .trust-intro {
+      grid-column: 1 / 5;
+    }
+
+    .trust-intro p {
+      color: var(--muted);
+      max-width: 34ch;
+      margin-bottom: 24px;
+    }
+
+    .trust-facts {
+      grid-column: 6 / 13;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .trust-key {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--anchor);
+    }
+
+    .trust-val {
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    /* =====================================================================
+       PART V: HONEST EDITORIAL RATES LEDGER (#rates)
+       ===================================================================== */
+    .rates-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .billing-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--paper);
+    }
+
+    .bill-btn {
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bill-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .ledger {
+      display: grid;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 160px 175px;
+      gap: 20px;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .tier-scope {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .ledger-cta {
+      justify-self: end;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tone-chip:hover { transform: translateY(-1px); }
+      .copy-draft:hover { transform: translateY(-1px); }
+      .letter-sheet:hover { transform: rotate(0deg); }
+    }
+
+    .tone-chip:active,
+    .copy-draft:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 960px) {
+      .desk-spread { grid-template-columns: 1fr; }
+      .spread-voice, .stationery-desk { grid-column: 1 / -1; }
+      .letter-sheet { transform: none; }
+      .notes-drift { display: flex; flex-direction: column; gap: 28px; }
+      .note-2, .note-3, .note-4 { margin-top: 0; }
+      .rhythm-track { grid-template-columns: 1fr; }
+      .trust-layout { grid-template-columns: 1fr; }
+      .trust-intro, .trust-facts { grid-column: 1 / -1; }
+      .trust-row { grid-template-columns: 1fr; gap: 6px; }
+      .ledger-row { grid-template-columns: 1fr; gap: 10px; }
+      .tier-price { text-align: left; }
+      .ledger-cta { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="afternoon-light" aria-hidden="true"></div>
+  <div class="rag-grain" aria-hidden="true"></div>
+
+  <!-- Shared Vertical Left Margin Spine Navigation -->
+  <aside class="margin-spine" aria-label="Vellum site navigation">
+    <a class="wax-seal" href="redesign.html#desk" aria-label="Vellum home">V</a>
+    <nav class="spine-links" aria-label="Primary pages">
+      <a href="redesign.html#desk" aria-current="page">Desk</a>
+      <a href="redesign.html#craft">Craft</a>
+      <a href="redesign.html#rates">Rates</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="spine-trial" type="button" data-open-trial="Starter ($29 / mo)">Trial</button>
+  </aside>
+
+  <main>
+    <section class="desk-spread" id="desk">
+      <div class="page-meta-bar">
+        <a class="study-note" href="../../index.html">
+          <strong>Enamel Migration</strong> · smart-email-nexus (5 routes)
+        </a>
+      </div>
+
+      <div class="spread-voice">
+        <h1>
+          Write like
+          <em>a person.</em>
+        </h1>
+        <p class="whisper">
+          Draft clear replies in seconds—keep your own voice, drop the inbox friction.
+        </p>
+        <div class="desk-actions">
+          <button class="seal-btn" type="button" data-open-trial="Starter ($29 / mo)">Start 14-day trial</button>
+          <button class="ghost-btn" type="button" data-open-walkthrough>Walkthrough</button>
+        </div>
+      </div>
+
+      <!-- Interactive Correspondence Sheet right above the fold -->
+      <div class="stationery-desk">
+        <div class="letter-sheet">
+          <div class="sheet-head">
+            <span class="sheet-title">Drafting Sheet</span>
+            <div class="tone-chips" role="group" aria-label="Rewrite tone">
+              <button class="tone-chip" data-tone="brief" aria-pressed="true" type="button">Brief</button>
+              <button class="tone-chip" data-tone="warm" aria-pressed="false" type="button">Warm</button>
+              <button class="tone-chip" data-tone="formal" aria-pressed="false" type="button">Formal</button>
+              <button class="tone-chip" data-tone="clear" aria-pressed="false" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="draft-panes">
+            <div>
+              <div class="pane-label">
+                <label for="rawDraft">Your rough note</label>
+                <span id="rawCount">20 words</span>
+              </div>
+              <textarea class="draft-input" id="rawDraft">hey sorry for the delay on the Q3 numbers, had two supplier delays, can we move Thursday to Friday 2pm?</textarea>
+            </div>
+
+            <div>
+              <div class="pane-label">
+                <span>Refined draft</span>
+                <span id="toneReadout">Tone: Brief</span>
+              </div>
+              <div class="draft-output" id="refinedOut" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="sheet-foot">
+            <span id="outCount">20 words · ready to send</span>
+            <button class="copy-draft" id="copyDraftBtn" type="button">Copy draft</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-notes" id="craft" aria-label="Core capabilities">
+      <h2 class="section-cue">Four quiet habits.</h2>
+      <div class="notes-drift">
+        <article class="margin-note note-1">
+          <div class="note-num">01 · TRIAGE</div>
+          <h3>Sort without rules</h3>
+          <p>Threads group themselves by urgency and sender context so real people stay ahead of automated receipts.</p>
+        </article>
+
+        <article class="margin-note note-2">
+          <div class="note-num">02 · VOICE</div>
+          <h3>Replies in your cadence</h3>
+          <p>Learns your actual phrasing and closing habits instead of pasting stiff corporate filler into every thread.</p>
+        </article>
+
+        <article class="margin-note note-3">
+          <div class="note-num">03 · PRIVACY</div>
+          <h3>Zero training on your mail</h3>
+          <p>Messages stay encrypted in transit and are never folded into shared weights or third-party datasets.</p>
+        </article>
+
+        <article class="margin-note note-4">
+          <div class="note-num">04 · TIME</div>
+          <h3>Send at the right hour</h3>
+          <p>Schedules follow-ups around recipient time zones so late-night drafting never lands at midnight.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rhythm-band" id="rhythm" aria-label="Correspondence rhythm">
+      <h2 class="section-cue">Three-stage rhythm.</h2>
+      <div class="rhythm-track">
+        <article class="rhythm-stage">
+          <div class="stage-index">STAGE 01</div>
+          <h3>Calm triage</h3>
+          <p>Incoming threads separate into direct replies, team notes, and quiet reading—no cluttered badges.</p>
+        </article>
+        <article class="rhythm-stage">
+          <div class="stage-index">STAGE 02</div>
+          <h3>Draft in shorthand</h3>
+          <p>Jot the two facts that matter, pick a register, and let Vellum tighten phrasing while keeping your words.</p>
+        </article>
+        <article class="rhythm-stage">
+          <div class="stage-index">STAGE 03</div>
+          <h3>Timed dispatch</h3>
+          <p>Queue reminders and recipient-hour sends so follow-ups close cleanly without manual tracking spreadsheets.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust-band" id="trust" aria-label="Trust and security">
+      <div class="trust-layout">
+        <div class="trust-intro">
+          <h2 class="section-cue">Quiet trust.</h2>
+          <p>Built for legal practices, engineering leads, and founders who cannot afford leaky drafts or synthetic voice.</p>
+          <a class="ghost-btn" href="about.html#security">Read security ledger</a>
+        </div>
+        <div class="trust-facts">
+          <div class="trust-row">
+            <span class="trust-key">TRAINING POLICY</span>
+            <span class="trust-val">Zero retention for model training across Starter, Studio, and Custom workspaces.</span>
+          </div>
+          <div class="trust-row">
+            <span class="trust-key">ENCRYPTION</span>
+            <span class="trust-val">TLS 1.3 in transit and envelope-encrypted ephemeral draft sessions at rest.</span>
+          </div>
+          <div class="trust-row">
+            <span class="trust-key">COMPLIANCE</span>
+            <span class="trust-val">Annual independent SOC 2 Type II attestation with SSO/SAML on Custom plans.</span>
+          </div>
+          <div class="trust-row">
+            <span class="trust-key">EXIT GUARANTEE</span>
+            <span class="trust-val">Export custom tone profiles or purge workspace keys in one click at any time.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rates" id="rates" aria-label="Pricing">
+      <div class="rates-head">
+        <h2 class="section-cue">Plain rates.</h2>
+        <div class="billing-switch" role="group" aria-label="Billing interval">
+          <button class="bill-btn" data-bill="monthly" aria-pressed="true" type="button">Monthly</button>
+          <button class="bill-btn" data-bill="yearly" aria-pressed="false" type="button">Yearly (−20%)</button>
+        </div>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <div class="tier-name">Starter</div>
+          <div class="tier-scope">Up to 1,000 drafts / month · smart sorting · email support</div>
+          <div class="tier-price" data-monthly="$29 / mo" data-yearly="$23 / mo">$29 / mo</div>
+          <div class="ledger-cta">
+            <button class="ghost-btn" type="button" data-open-trial="Starter ($29 / mo)">Start 14-day trial</button>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div class="tier-name">Studio</div>
+          <div class="tier-scope">Unlimited drafts · tone memory · shared templates · priority support</div>
+          <div class="tier-price" data-monthly="$79 / mo" data-yearly="$63 / mo">$79 / mo</div>
+          <div class="ledger-cta">
+            <button class="seal-btn" type="button" data-open-trial="Studio ($79 / mo)">Start 14-day trial</button>
+          </div>
+        </div>
+
+        <div class="ledger-row">
+          <div class="tier-name">Custom</div>
+          <div class="tier-scope">Dedicated deployment · SAML SSO · custom compliance &amp; SLA</div>
+          <div class="tier-price" data-monthly="Custom" data-yearly="Custom">Custom</div>
+          <div class="ledger-cta">
+            <a class="ghost-btn" href="contact.html">Contact sales</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared 4-Column Editorial Footer (All links working — repairs live 404s & dead anchors) -->
+  <footer class="site-footer" aria-label="Vellum footer">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="redesign.html#desk">
+          <span class="wax-seal" aria-hidden="true">V</span>
+          <span class="footer-brand-name">Vellum</span>
+        </a>
+        <p class="footer-colophon">
+          Calm correspondence on warm rag paper—draft faster without losing your own voice.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="redesign.html#desk">Live Drafting Sheet</a></li>
+          <li><a href="redesign.html#craft">Four Quiet Habits</a></li>
+          <li><a href="redesign.html#rhythm">Three-Stage Rhythm</a></li>
+          <li><a href="redesign.html#rates">Plain Rates</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">About Vellum</a></li>
+          <li><a href="about.html#security">Trust &amp; Security</a></li>
+          <li><a href="contact.html">Contact Sales</a></li>
+          <li><a href="../../index.html">Enamel Design Study</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Connect &amp; Legal</h3>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="mailto:hello@vellum.press">hello@vellum.press</a></li>
+          <li><a href="https://github.com/Seme30/enamel" rel="noopener noreferrer">GitHub Repository</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Vellum · Migrated from smart-email-nexus.lovable.app with Enamel</span>
+      <div class="footer-legal-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Sales</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shell.js"></script>
+  <script>
+    const rawDraft = document.getElementById("rawDraft");
+    const rawCount = document.getElementById("rawCount");
+    const refinedOut = document.getElementById("refinedOut");
+    const outCount = document.getElementById("outCount");
+    const toneReadout = document.getElementById("toneReadout");
+    const copyDraftBtn = document.getElementById("copyDraftBtn");
+    const toneButtons = Array.from(document.querySelectorAll(".tone-chip"));
+
+    const defaultSource = rawDraft.value.trim();
+    const presets = {
+      brief: "Sorry for the wait on Q3—two supplier numbers just landed.\nCan we move Thursday's review to Friday at 2:00 PM?",
+      warm: "Thanks for your patience on the Q3 numbers—two supplier figures came in late.\nWould Friday at 2:00 PM work instead of Thursday so we can walk through everything cleanly?",
+      formal: "Apologies for the delay with the Q3 figures following two supplier revisions.\nMay we reschedule Thursday's review to Friday at 2:00 PM?",
+      clear: "Quick update on Q3: two supplier figures arrived late.\nProposal: move Thursday's review to Friday at 2:00 PM. Let me know if that slot works."
+    };
+
+    let activeTone = "brief";
+
+    function countWords(text) {
+      const tokens = text.trim().split(/\s+/).filter(Boolean);
+      return tokens.length;
+    }
+
+    function polishCustom(text, tone) {
+      const cleaned = text.trim().replace(/\s+/g, " ");
+      if (!cleaned) return "Write a rough thought above to see it shaped here.";
+      const sentence = cleaned.charAt(0).toUpperCase() + cleaned.slice(1).replace(/[.!?]*$/, ".");
+      if (tone === "brief") return sentence;
+      if (tone === "warm") return `Hope your week is going well.\n${sentence}\nLet me know what feels easiest.`;
+      if (tone === "formal") return `Hello,\n${sentence}\nPlease let me know if this works for your schedule.`;
+      return `Summary:\n${sentence}\nReply with any adjustments needed.`;
+    }
+
+    function renderDraft() {
+      const text = rawDraft.value.trim();
+      const rawWords = countWords(text);
+      rawCount.textContent = `${rawWords} ${rawWords === 1 ? "word" : "words"}`;
+
+      const output = text === defaultSource ? presets[activeTone] : polishCustom(text, activeTone);
+      refinedOut.textContent = output;
+      const outWords = countWords(output);
+      outCount.textContent = `${outWords} ${outWords === 1 ? "word" : "words"} · ready to send`;
+      toneReadout.textContent = `Tone: ${activeTone.charAt(0).toUpperCase() + activeTone.slice(1)}`;
+    }
+
+    toneButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTone = btn.dataset.tone;
+        toneButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderDraft();
+      });
+    });
+
+    rawDraft.addEventListener("input", renderDraft);
+
+    copyDraftBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(refinedOut.textContent);
+      } catch (_) {}
+      copyDraftBtn.textContent = "Copied";
+      setTimeout(() => { copyDraftBtn.textContent = "Copy draft"; }, 1400);
+    });
+
+    const billBtns = Array.from(document.querySelectorAll(".bill-btn"));
+    const prices = Array.from(document.querySelectorAll(".tier-price"));
+    billBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.bill;
+        billBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        prices.forEach((el) => {
+          el.textContent = mode === "yearly" ? el.dataset.yearly : el.dataset.monthly;
+        });
+      });
+    });
+
+    renderDraft();
+  </script>
+</body>
+</html>

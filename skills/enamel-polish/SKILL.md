@@ -24,17 +24,19 @@ starting from a blank canvas.
 
 ## Required Sequence
 
-1. **Snapshot Baseline with Math First:** Run the Enamel auditor to capture a
-   baseline **Craft Score** and findings:
+1. **Route, Flow & Baseline Inventory First:**
+   - For any existing site or multi-page app migration, inventory **every route, navigation item, modal/form flow, and footer column** before editing (see `../enamel/references/polish.md#multi-page-site-migration--shell-parity`). Never stop at the homepage or replace a real multi-column footer with a 1-line stub.
+   - Run the Enamel auditor to capture a baseline **Craft Score** and findings:
    ```bash
    python3 ../enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
    ```
 2. **Present the 5-Dimension Critique Card** (when asked to critique or review)
    from `../enamel/references/polish.md`, including the **Physical World
    Coherence** check (light angle, shadow tint, motion material, and type voice).
-3. **Load or Create `ENAMEL.md`:** Check if `ENAMEL.md` exists at the repo root.
+3. **Load or Create `ENAMEL.md` (with Site Map):** Check if `ENAMEL.md` exists at the repo root.
    If missing, generate persistent project memory with
-   `python3 ../enamel/scripts/brief.py "<product>" --write ./ENAMEL.md`.
+   `python3 ../enamel/scripts/brief.py "<product>" --routes "Home:index.html, ..." --write ./ENAMEL.md`
+   so every migrated page shares one unified token system, navigation shell, and full editorial footer.
 4. **Pick 1–2 Surgical Steering Verbs** from `../enamel/references/polish.md`:
    - `deslop` — strip neon gradients, laser glows, `transition: all`, hype pills,
      `// EYEBROW` tags, and bare `Inter`/`Roboto` display fonts.
@@ -59,6 +61,7 @@ starting from a blank canvas.
 
 ## Hard Rules
 
+- Never stop at the homepage on a site migration — cover every route, shared navigation shell (`aria-current="page"`), working modal/form, and complete editorial footer, repairing dead anchors or 404 legal links from the source site.
 - Never break existing functional state, routes, or event handlers while refactoring presentation.
 - Never replace one AI template with another—honor the project's physical metaphor.
 - Cap visual fix loops at **2 bounded passes**.
