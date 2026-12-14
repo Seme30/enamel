@@ -16,7 +16,7 @@ step "Python $("$PY" -c 'import sys; print(sys.version.split()[0])')"
 step "Unit tests & trigger evals"
 "$PY" -m unittest discover -s tests -v
 
-step "Palettes (WCAG 2.1 AA + OKLCH)"
+step "Palettes (WCAG 2.2 AA + OKLCH)"
 "$PY" "$AUDIT" --check-palettes
 
 step "Showcase, worlds, benchmark & live study (strict web)"

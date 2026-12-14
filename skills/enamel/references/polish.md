@@ -36,7 +36,7 @@ Match the user's critique to the right steering pass—do not rewrite everything
 | **`relight`** | *"Colors feel muddy, synthetic, or flat"* | Unify under one physical daylight or warm-dusk temperature (`data/palettes.json`). Apply the 60 / 25 / 12 / 3 proportion law, warm umber shadows, and subtle porcelain specular luster—never neon glows. |
 | **`distill`** | *"Too busy"*, *"too wordy"*, *"over-explained"* | Start silent: strip every card subtitle, helper caption under obvious buttons, fake metric badge, and redundant icon. Keep words only where a human would genuinely stall without them (`references/copy.md`). |
 | **`quiet`** | *"Too loud for a daily tool"*, *"calmer app"* | Shift posture toward *Quiet Workbench*: 85%+ calm ground, `1px` warm hairlines, `quiet-rail` or bottom thumb-zone primary action, bold anchor pigment reserved strictly for the primary action and active state. |
-| **`harden`** | *"Ship-ready polish"*, *"edge cases"*, *"accessibility"* | Run the **Bounded Visual QA & Edge-Case Gate** below: responsive `1440×900` + `390×844` check, `:focus-visible`, `>= 44×44px` tap targets, safe-area insets, dialog focus traps, empty/loading/error states, and reduced-motion parity. |
+| **`harden`** | *"Ship-ready polish"*, *"edge cases"*, *"accessibility"* | Run the **Bounded Visual QA & Edge-Case Gate** below: responsive `1440×900` + `390×844` check, `:focus-visible`, focus never hidden under fixed bars, `>= 24×24px` targets (44px on touch), a click or tap alternative to every drag, safe-area insets, dialog focus traps, empty/loading/error states, and reduced-motion parity. |
 
 ---
 
@@ -111,6 +111,7 @@ A page that passes every check below can still look like every other Enamel outp
 ### Pass 2 — Tactile, Modal, State & Accessibility Hardening
 - **Interactive affordances:** Draggable artifacts display clear tactile cues (`⋮⋮ drag`, grab cursor, dashed hover halo, `Tidy` reset); hover transforms are gated behind `@media (hover: hover) and (pointer: fine)` so touch taps never stick; buttons give `120–180ms` press feedback (`scale(0.97)`).
 - **Dialogs & drawers:** Use native `<dialog>` or trap keyboard focus inside open drawers, close on `Escape`, return focus to the opener, set `overscroll-behavior: contain`, and mark background inert.
-- **Keyboard & contrast:** Tab through every link/control and confirm unmistakable `:focus-visible` rings, `>= 44×44px` touch hit areas, and WCAG AA contrast (`>= 4.5:1` body, `>= 3:1` large display).
+- **Keyboard & contrast:** Tab through every link/control and confirm unmistakable `:focus-visible` rings that no fixed dock or sticky bar covers (`scroll-padding`), `>= 24×24px` hit areas (`44×44px` on touch), a non-drag alternative for every draggable item, and WCAG 2.2 AA contrast (`>= 4.5:1` body, `>= 3:1` large display and UI parts).
+- **Core Web Vitals:** INP ≤ 200ms, LCP ≤ 2.5s and CLS ≤ 0.1 at the 75th percentile. No layout reads in `pointermove`, one preloaded display font, no autoplay hero video, and sizes on every image.
 - **Honest states & overflow:** Verify empty state (1 honest sentence + 1 action), loading state (calm skeleton or quiet indicator—zero hype copy), error state (plain human recovery), and long names / non-Latin scripts (`text-wrap: balance`, no tight negative tracking on connected scripts).
 - **Media query parity:** Confirm `@media (prefers-reduced-motion: reduce)` stops continuous drift/canvas loops and `@media (prefers-contrast: more)` removes low-contrast translucency.

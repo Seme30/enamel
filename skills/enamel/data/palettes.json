@@ -1,6 +1,6 @@
 {
   "version": "2.1.0",
-  "description": "Enamel design-intelligence palette registry — 12 daylight, mineral, and atmospheric palettes verified for WCAG 2.1 AA contrast and natural OKLCH chroma, paired with declarative material optics.",
+  "description": "Enamel design-intelligence palette registry — 18 daylight, mineral, and atmospheric palettes verified for WCAG 2.2 AA contrast and natural OKLCH chroma, paired with declarative material optics.",
   "material_optics": {
     "porcelain": {
       "material": "Porcelain / Glazed Ceramic",

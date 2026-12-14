@@ -7,7 +7,7 @@
 Named after **enamel** — the translucent, sunlit outer armor of a human tooth and the vitreous glaze fired onto ceramic. Joyful daylight pigment on the surface; durable, honest craft underneath.
 
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero%20(Python%20stdlib)-1d4ed8?style=flat-square)](#cli-tools-pure-python-zero-dependencies)
-[![WCAG 2.1 AA/AAA](https://img.shields.io/badge/contrast-WCAG%202.1%20AA%2FAAA-1f6f50?style=flat-square)](#verified-audit--test-results)
+[![WCAG 2.2 AA/AAA](https://img.shields.io/badge/contrast-WCAG%202.2%20AA%2FAAA-1f6f50?style=flat-square)](#verified-audit--test-results)
 [![OKLCH Audited](https://img.shields.io/badge/color-OKLCH%20mineral%20pigment-c4532d?style=flat-square)](#cli-tools-pure-python-zero-dependencies)
 [![License: MIT](https://img.shields.io/badge/license-MIT-171512?style=flat-square)](LICENSE)
 
@@ -190,7 +190,7 @@ Real migrations cannot stop at a single landing page. We inspected a real live L
 
 1. **Interpret User Intent & Persist Memory (`ENAMEL.md`)** ([`interpret.md`](skills/enamel/references/interpret.md) · [`brief.py`](skills/enamel/scripts/brief.py)) — Translate any plain request into a verified 5-line Creative Brief (`Posture`, `Physical Metaphor`, `Spatial Architecture`, `Light & Pigment`, `Copy Cut`) and save it as persistent `ENAMEL.md` project memory so future sessions never drift.
 2. **Unconstrained Spatial Craft & Floating Navs** ([`space.md`](skills/enamel/references/space.md) · [`navigations.json`](skills/enamel/data/navigations.json)) — Choose from **8 spatial topologies** and a plain top bar plus **8 floating navigation paradigms** for exploratory subjects with genuine negative space (*ma*) and clean mobile degradation below `860px`.
-3. **Mineral Daylight Pigment, Type & Material Motion** ([`color.md`](skills/enamel/references/color.md) · [`typography.md`](skills/enamel/references/typography.md) · [`motion.md`](skills/enamel/references/motion.md)) — **18 WCAG 2.1 AA + OKLCH verified palettes** ([`palettes.json`](skills/enamel/data/palettes.json)), **12 curated non-slop font pairings** ([`typography.json`](skills/enamel/data/typography.json)), and weighted physical material motion with zero `transition: all` or `scale(0)` slop.
+3. **Mineral Daylight Pigment, Type & Material Motion** ([`color.md`](skills/enamel/references/color.md) · [`typography.md`](skills/enamel/references/typography.md) · [`motion.md`](skills/enamel/references/motion.md)) — **18 WCAG 2.2 AA + OKLCH verified palettes** ([`palettes.json`](skills/enamel/data/palettes.json)), **12 curated non-slop font pairings** ([`typography.json`](skills/enamel/data/typography.json)), and weighted physical material motion with zero `transition: all` or `scale(0)` slop.
 4. **Surgical De-Slop, Critique & Visual Hardening** ([`polish.md`](skills/enamel/references/polish.md) · [`enamel-polish`](skills/enamel-polish/SKILL.md)) — 7 steering verbs (`deslop`, `unbind`, `sculpt`, `relight`, `distill`, `quiet`, `harden`), a 5-dimension Critique Card, and a bounded 2-pass desktop/mobile Visual QA Gate.
 5. **Start Silent, Earn Every Word** ([`copy.md`](skills/enamel/references/copy.md)) — Cut decorative `// EYEBROW` tags, hype buzzwords, and subtitle bloat; name products with single grounded pre-AI nouns.
 6. **Core Pure, Platform Adapters Optional** — Optional handwritten CSS and native mobile adapters (`Compose`, `SwiftUI`, `Flutter`, `React Native`) live cleanly under [`skills/enamel/adapters/`](skills/enamel/adapters/) and [`skills/enamel-native/`](skills/enamel-native/SKILL.md).
@@ -224,7 +224,7 @@ The Craft Score is a floor, not a grade: 100 means no *known* anti-pattern was f
 Every rule has a live before/after specimen in [`docs/slop.html`](docs/slop.html).
 
 ```bash
-# Audit all 18 starter palettes (light + dark WCAG 2.1 AA + OKLCH)
+# Audit all 18 starter palettes (light + dark WCAG 2.2 AA + OKLCH)
 python3 skills/enamel/scripts/audit.py --check-palettes
 
 # Audit web files (outputs 0-100 Craft Score + actionable fix hints)
@@ -239,7 +239,7 @@ python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode n
 python3 skills/enamel/scripts/audit.py ./src --sarif
 ```
 
-Precision checks include lightness- and chroma-aware OKLCH electric neon detection, WCAG 2.1 contrast verification, CSS/Tailwind v3 & v4 neon gradients, CSS Color 4 & rgba glow shadows, `transition: all`, `scale(0)`/`scale: 0` reveals, `missing-reduced-motion`, bare `Inter`/`Roboto`/`Poppins` display fonts, locally scoped `outline: none`, pure `#000000` void canvases, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, cross-page HTML link & anchor integrity (`broken-local-link`, `dead-hash-anchor`), and native mobile checks. Inline (`enamel-ignore`) and next-line (`enamel-ignore-next-line`) suppressions are supported.
+Precision checks include lightness- and chroma-aware OKLCH electric neon detection, WCAG 2.2 contrast verification, CSS/Tailwind v3 & v4 neon gradients, CSS Color 4 & rgba glow shadows, `transition: all`, `scale(0)`/`scale: 0` reveals, `missing-reduced-motion`, bare `Inter`/`Roboto`/`Poppins` display fonts, locally scoped `outline: none`, pure `#000000` void canvases, decorative `// EYEBROW` labels, AI buzzwords / `[Vibe]+[Tech]` compound names, cross-page HTML link & anchor integrity (`broken-local-link`, `dead-hash-anchor`), and native mobile checks. Inline (`enamel-ignore`) and next-line (`enamel-ignore-next-line`) suppressions are supported.
 
 ### 3. Optional Unified Multi-Platform Token Compiler
 
@@ -275,7 +275,7 @@ All checks run automatically in [`.github/workflows/enamel-audit.yml`](.github/w
 | Verification Check | Command | Result |
 | --- | --- | --- |
 | Unit Tests, Regression & Trigger Eval Sanity | `python3 -m unittest discover -s tests -v` | **22/22 passing** |
-| 14 Starter Palettes (Light + Dark WCAG 2.1 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings · 100/100** |
+| 18 Starter Palettes (Light + Dark WCAG 2.2 AA + OKLCH) | `python3 skills/enamel/scripts/audit.py --check-palettes` | **0 findings · 100/100** |
 | Main Showcase + All 6 Live Worlds + Benchmark `after.html` | `audit.py docs/index.html`, `docs/worlds/`, `docs/benchmark/after.html --strict` | **0 findings · 100/100** |
 | Real-World 5-Page Migration (`docs/studies/smart-email-nexus/`) | `brief.py --check` + `audit.py docs/studies/smart-email-nexus/ --mode web --strict` | **7/7 files · 5/5 routes · 100/100** |
 | Optional Native Examples (Compose & SwiftUI) | `python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict` | **0 findings · 100/100** |

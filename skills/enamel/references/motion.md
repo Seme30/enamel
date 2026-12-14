@@ -64,7 +64,7 @@ dialog[open] {
 ```
 
 ### C. Pointer-Capability Gating, Touch Targets & Focus-Visible
-Gate hover lifts behind `@media (hover: hover) and (pointer: fine)` so touch devices never get stuck hover states, keep small floating porcelain beads at `>= 44×44px` hit areas, and pair press compression with clear keyboard focus:
+Gate hover lifts behind `@media (hover: hover) and (pointer: fine)` so touch devices never get stuck hover states, keep every target at least `24×24px` (WCAG 2.2 SC 2.5.8, the minimum) and aim for `44×44px` on touch, and pair press compression with clear keyboard focus:
 ```css
 .ceramic-btn {
   position: relative;
@@ -88,6 +88,21 @@ a:focus-visible {
   outline-offset: 3px;
 }
 ```
+
+### WCAG 2.2 checks for floating and draggable UI
+- **Focus Not Obscured (SC 2.4.11):** a fixed dock, spine, compass or sticky bar must never cover the element that has keyboard focus. Reserve its space with `scroll-padding-top` / `scroll-padding-left` on `html` (equal to the bar's size) and `scroll-margin` on anchored sections.
+- **Dragging Movements (SC 2.5.7):** anything that can be dragged also works with single clicks or taps: arrow buttons, a "Move to…" menu, or keyboard arrows on the focused item. A `Tidy` reset alone is not an alternative.
+- **Target Size (SC 2.5.8):** `24×24px` minimum hit area, or 24px of spacing around smaller targets; inline links in a sentence are exempt.
+
+```css
+html { scroll-padding-top: calc(var(--bar-height, 64px) + 16px); }
+```
+
+### Core Web Vitals for motion and type
+Measure at the 75th percentile of real visits: **INP ≤ 200ms**, **LCP ≤ 2.5s**, **CLS ≤ 0.1**.
+- **INP:** drag and spring handlers use pointer events and write only `transform`; never read layout (`getBoundingClientRect`, `offsetTop`) inside `pointermove`. Read once on `pointerdown`, then animate in `requestAnimationFrame`.
+- **LCP:** preload the one display font the hero uses (`<link rel="preload" as="font" type="font/woff2" crossorigin>`), give the hero image `fetchpriority="high"` and explicit `width`/`height`, and don't ship an autoplay hero video by default.
+- **CLS:** reserve space for images, embeds and late fonts (see the metric-matched fallback in `typography.md`).
 
 ### D. Three Signature Enamel Tactile Micro-Patterns
 1. **Single Sun-Vector Coherence:** Tie porcelain specular highlights and cast shadows to one physical light angle (`~135°` upper-left) rather than neon cursor spotlights.
