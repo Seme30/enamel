@@ -13,7 +13,7 @@ Named after **enamel** — the translucent, sunlit outer armor of a human tooth 
 
 <br />
 
-<img src="docs/screenshots/enamel-hero.png" alt="Enamel Showcase — Z-Plane Editorial Opening with 3D porcelain tooth navbar logo, sunlit studio photography, and live glazed palette pebbles" width="100%" />
+<img src="docs/screenshots/enamel-hero.jpg" alt="Enamel Showcase — Z-Plane Editorial Opening with 3D porcelain tooth navbar logo, sunlit studio photography, and live glazed palette pebbles" width="100%" />
 
 </div>
 
@@ -25,11 +25,11 @@ Named after **enamel** — the translucent, sunlit outer armor of a human tooth 
 # Full suite (skills.sh / Cursor / Codex / Antigravity / Gemini CLI)
 npx skills add Seme30/enamel
 
-# Or install a focused lens
-npx skills add Seme30/enamel --skill enamel-web
-npx skills add Seme30/enamel --skill enamel-polish
-npx skills add Seme30/enamel --skill enamel-copy
-npx skills add Seme30/enamel --skill enamel-native
+# Or install the core skill paired with a focused lens
+npx skills add Seme30/enamel --skill enamel --skill enamel-web
+npx skills add Seme30/enamel --skill enamel --skill enamel-polish
+npx skills add Seme30/enamel --skill enamel --skill enamel-copy
+npx skills add Seme30/enamel --skill enamel --skill enamel-native
 ```
 
 Also ships [`.claude-plugin/`](.claude-plugin/plugin.json) manifests for Claude Code marketplaces.
@@ -40,7 +40,7 @@ Also ships [`.claude-plugin/`](.claude-plugin/plugin.json) manifests for Claude 
 
 Enamel rejects rigid 12-column SaaS grids and cookie-cutter stacked bands. The main showcase ([`docs/index.html`](docs/index.html)) opens with a Z-plane editorial collage and flows into an interactive **Sunlit Atelier Table** where glazed ceramic principle stones, studio photography, and a live **Design Brief Interpreter** can be grabbed, dragged, scattered, tidied, and relit across 5 mineral daylight palettes (`Sunlit`, `Kiln`, `Garden`, `Coast`, `Dusk`).
 
-<img src="docs/screenshots/enamel-studio-table.png" alt="Enamel Studio Table — draggable glazed ceramic stones with tactile drag indicators and interactive Design Brief Interpreter" width="100%" />
+<img src="docs/screenshots/enamel-studio-table.jpg" alt="Enamel Studio Table — draggable glazed ceramic stones with tactile drag indicators and interactive Design Brief Interpreter" width="100%" />
 
 ---
 
@@ -52,7 +52,7 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
   <tr>
     <td width="50%" valign="top">
       <a href="docs/worlds/galactic.html">
-        <img src="docs/screenshots/world-astrolabe.png" alt="Astrolabe — Galactic Observatory showcase with bottom-right brass orbital compass" width="100%" />
+        <img src="docs/screenshots/world-astrolabe.jpg" alt="Astrolabe — Galactic Observatory showcase with bottom-right brass orbital compass" width="100%" />
       </a>
       <br />
       <strong>Astrolabe</strong> — <em>Galactic Observatory</em><br />
@@ -61,7 +61,7 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
     </td>
     <td width="50%" valign="top">
       <a href="docs/worlds/desert.html">
-        <img src="docs/screenshots/world-silt.png" alt="Silt — Soulless Alkali Desert showcase with left vertical milepost margin spine" width="100%" />
+        <img src="docs/screenshots/world-silt.jpg" alt="Silt — Soulless Alkali Desert showcase with left vertical milepost margin spine" width="100%" />
       </a>
       <br />
       <strong>Silt</strong> — <em>Alkali Desert Silence</em><br />
@@ -72,7 +72,7 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
   <tr>
     <td width="50%" valign="top">
       <a href="docs/worlds/greenery.html">
-        <img src="docs/screenshots/world-canopy.png" alt="Canopy — Living Greenery Civilization showcase with bottom-center botanical glass dock" width="100%" />
+        <img src="docs/screenshots/world-canopy.jpg" alt="Canopy — Living Greenery Civilization showcase with bottom-center botanical glass dock" width="100%" />
       </a>
       <br />
       <strong>Canopy</strong> — <em>Living Greenery Civilization</em><br />
@@ -81,7 +81,7 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
     </td>
     <td width="50%" valign="top">
       <a href="docs/worlds/wasteland.html">
-        <img src="docs/screenshots/world-rust.png" alt="Rust — Red Basin Wind-Citadel showcase with top-left cantilevered Corten steel louvers" width="100%" />
+        <img src="docs/screenshots/world-rust.jpg" alt="Rust — Red Basin Wind-Citadel showcase with top-left cantilevered Corten steel louvers" width="100%" />
       </a>
       <br />
       <strong>Rust</strong> — <em>Red Basin Wind-Citadel</em><br />
@@ -92,7 +92,7 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
   <tr>
     <td width="50%" valign="top">
       <a href="docs/worlds/fathom.html">
-        <img src="docs/screenshots/world-fathom.png" alt="Fathom — Hadal Ocean Bathysphere showcase with right-edge hydrostatic wire-depth scrubber" width="100%" />
+        <img src="docs/screenshots/world-fathom.jpg" alt="Fathom — Hadal Ocean Bathysphere showcase with right-edge hydrostatic wire-depth scrubber" width="100%" />
       </a>
       <br />
       <strong>Fathom</strong> — <em>−6,400m Hadal Bathysphere</em><br />
@@ -101,7 +101,7 @@ To prove Enamel is a **universal craft discipline** rather than a single recycle
     </td>
     <td width="50%" valign="top">
       <a href="docs/worlds/cirrus.html">
-        <img src="docs/screenshots/world-cirrus.png" alt="Cirrus — High-Altitude Wind Monastery showcase with top-center suspended catenary wind-pennant tether" width="100%" />
+        <img src="docs/screenshots/world-cirrus.jpg" alt="Cirrus — High-Altitude Wind Monastery showcase with top-center suspended catenary wind-pennant tether" width="100%" />
       </a>
       <br />
       <strong>Cirrus</strong> — <em>+4,820m Cloud Monastery</em><br />
@@ -172,6 +172,18 @@ python3 skills/enamel/adapters/compile_tokens.py \
   --out ./theme
 ```
 
+### 4. Multi-Harness Exporter & Claude Code Auto-Audit Hook
+
+Distribute Enamel (and optionally your project's `ENAMEL.md`) to **Cursor**, **GitHub Copilot**, **Windsurf**, **Cline**, **OpenAI Codex (`AGENTS.md`)**, and **Claude Code** (`PostToolUse` auto-audit hook):
+
+```bash
+# Export to Cursor (.cursor/rules/enamel.mdc) + Copilot (.github/copilot-instructions.md)
+python3 skills/enamel/adapters/export_harness.py --targets cursor copilot --out .
+
+# Export to all harnesses + install non-blocking Claude Code PostToolUse hook synced with ENAMEL.md
+python3 skills/enamel/adapters/export_harness.py --targets all --from-brief ./ENAMEL.md --out .
+```
+
 ---
 
 ## Verified Audit & Test Results
@@ -206,6 +218,7 @@ To host publicly on GitHub Pages, enable **Settings → Pages → Deploy from a 
 
 ```text
 enamel/
+├── AGENTS.md                                # Universal Codex / Amp / Goose instructions
 ├── .claude-plugin/
 │   ├── marketplace.json
 │   └── plugin.json
@@ -241,10 +254,11 @@ enamel/
 │   │   ├── scripts/
 │   │   │   ├── brief.py                     # Design intelligence & ENAMEL.md memory engine
 │   │   │   └── audit.py                     # Zero-dep OKLCH, WCAG, motion & Craft Score auditor
-│   │   ├── adapters/                        # Optional platform layer
+│   │   ├── adapters/                        # Optional platform & harness layer
 │   │   │   ├── web-css.md
 │   │   │   ├── native-mobile.md
 │   │   │   ├── compile_tokens.py
+│   │   │   ├── export_harness.py            # Cursor, Copilot, Windsurf, Cline, Codex & Claude hook
 │   │   │   └── examples/
 │   │   │       ├── quiet-compose.kt
 │   │   │       └── quiet-swiftui.swift

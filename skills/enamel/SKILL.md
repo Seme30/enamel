@@ -8,6 +8,13 @@ description: >-
   draggable spring motion, floating navigation, WCAG accessibility, or UI copy so
   interfaces feel sculptural and human rather than vibe-coded SaaS slop. Do not
   use for backend APIs, databases, DevOps, or non-UI code.
+license: MIT
+compatibility: Zero-dependency Markdown skill; Python 3.10+ stdlib only for optional scripts/brief.py, scripts/audit.py, and adapters/.
+metadata:
+  author: Arkias
+  version: "2.3.0"
+  repository: https://github.com/Seme30/enamel
+  category: design-system
 ---
 
 # Enamel
@@ -72,3 +79,4 @@ nature, physical light, and unconstrained space.
 | Critique, de-slop, steer, or harden an existing UI | [references/polish.md](./references/polish.md) |
 | Cut AI copy bloat & choose pre-AI names | [references/copy.md](./references/copy.md) |
 | Export CSS, `ENAMEL.md`/`DESIGN.md`, or native mobile tokens | [adapters/web-css.md](./adapters/web-css.md) · [adapters/native-mobile.md](./adapters/native-mobile.md) · `./adapters/compile_tokens.py` |
+| Export rules to Cursor, Copilot, Windsurf, Cline, Codex & Claude hook | `./adapters/export_harness.py` |

@@ -19,8 +19,9 @@ python3 skills/enamel/scripts/audit.py --check-palettes
 python3 skills/enamel/scripts/audit.py docs/ --mode web --strict
 python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
 python3 skills/enamel/adapters/compile_tokens.py --palette sunlit --targets css design-md compose swiftui flutter rn --out /tmp/enamel_ci_check
+python3 skills/enamel/adapters/export_harness.py --targets all --out /tmp/enamel_ci_harness
 python3 skills/enamel/scripts/audit.py /tmp/enamel_ci_check --strict
-rm -rf /tmp/enamel_ci_check
+rm -rf /tmp/enamel_ci_check /tmp/enamel_ci_harness
 ```
 
 Every check must report **0 findings** with zero external Python packages required.

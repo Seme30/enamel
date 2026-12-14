@@ -28,6 +28,7 @@ sys.path.insert(0, str(ADAPTERS_DIR))
 import audit  # noqa: E402
 import brief  # noqa: E402
 import compile_tokens  # noqa: E402
+import export_harness  # noqa: E402
 
 
 class TestAuditEngine(unittest.TestCase):
@@ -342,26 +343,36 @@ class TestManifestsRegistriesAndTriggerEvals(unittest.TestCase):
 
     def test_plugin_manifest_skill_frontmatter_and_trigger_separation(self) -> None:
         plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
         evals = json.loads(EVALS_PATH.read_text(encoding="utf-8"))
 
+        self.assertEqual(marketplace["plugins"][0]["version"], plugin["version"], "marketplace.json version must match plugin.json")
         plugin_skills = [Path(s).name for s in plugin["skills"]]
         self.assertEqual(set(plugin_skills), set(evals["skills"]), "plugin.json and trigger-evals.json skills must match")
 
-        # Parse every SKILL.md frontmatter description and validate agentskills.io limits
+        # Parse every SKILL.md frontmatter description and validate full agentskills.io constraints
         skill_tokens: dict[str, set[str]] = {}
         stop = {"the", "and", "for", "with", "use", "when", "not", "into", "from", "that", "this", "our", "your", "are", "you", "can", "all", "its"}
         for s_rel in plugin["skills"]:
+            skill_name = Path(s_rel).name
+            self.assertRegex(skill_name, r"^[a-z0-9-]+$")
+            self.assertLessEqual(len(skill_name), 64)
             skill_md = ROOT / s_rel / "SKILL.md"
             self.assertTrue(skill_md.is_file(), f"Missing {skill_md}")
             text = skill_md.read_text(encoding="utf-8")
             m = re.match(r"^---\n(.*?)\n---", text, re.S)
             self.assertIsNotNone(m, f"Missing YAML frontmatter in {skill_md}")
             fm = m.group(1)
-            self.assertIn(f"name: {Path(s_rel).name}", fm)
+            self.assertIn(f"name: {skill_name}", fm)
             self.assertIn("description:", fm)
-            # Keep description concise per agentskills.io (<= 1024 chars)
-            desc_text = fm.split("description:", 1)[1].strip()
+            self.assertIn("license: MIT", fm)
+            self.assertIn("compatibility:", fm)
+            self.assertIn("metadata:", fm)
+            self.assertIn(f'version: "{plugin["version"]}"', fm)
+            desc_text = fm.split("description:", 1)[1].split("license:", 1)[0].strip()
             self.assertLessEqual(len(desc_text), 1024)
+            compat_text = fm.split("compatibility:", 1)[1].split("metadata:", 1)[0].strip()
+            self.assertLessEqual(len(compat_text), 500)
             # Only positive trigger portion (before "Do not use")
             pos_desc = desc_text.split("Do not use", 1)[0]
             toks = {w[:5] for w in re.findall(r"[a-z]{3,}", pos_desc.lower()) if w not in stop}
@@ -390,6 +401,120 @@ class TestManifestsRegistriesAndTriggerEvals(unittest.TestCase):
         for item in evals["should_not_trigger"]:
             self.assertNotIn(item["id"], seen_ids)
             seen_ids.add(item["id"])
+
+    def test_harness_exporter_all_targets_and_claude_hook(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            # Pre-seed existing AGENTS.md, copilot-instructions.md, and .claude/settings.json
+            agents_path = out_dir / "AGENTS.md"
+            agents_path.write_text("# Existing Project Rules\nKeep backend strict.\n", encoding="utf-8")
+            copilot_path = out_dir / ".github" / "copilot-instructions.md"
+            copilot_path.parent.mkdir(parents=True, exist_ok=True)
+            copilot_path.write_text("# Existing Copilot Rules\n", encoding="utf-8")
+            settings_path = out_dir / ".claude" / "settings.json"
+            settings_path.parent.mkdir(parents=True, exist_ok=True)
+            settings_path.write_text(json.dumps({"permissions": {"allow": ["Read"]}}), encoding="utf-8")
+
+            brief_path = out_dir / "ENAMEL.md"
+            brief_path.write_text("# ENAMEL.md\nCustom bakery brief.\n", encoding="utf-8")
+
+            written = export_harness.export_targets(out_dir, list(export_harness.ALL_TARGETS), brief_path=brief_path)
+            self.assertEqual(len(written), 7)
+
+            # Verify canonical Cursor comma-separated globs & non-destructive marker merging
+            cursor_mdc = (out_dir / ".cursor" / "rules" / "enamel.mdc").read_text(encoding="utf-8")
+            self.assertIn("globs: **/*.html, **/*.css", cursor_mdc)
+            self.assertIn("Custom bakery brief.", cursor_mdc)
+
+            agents_after = agents_path.read_text(encoding="utf-8")
+            self.assertIn("# Existing Project Rules", agents_after)
+            self.assertIn("<!-- enamel:start -->", agents_after)
+            self.assertIn("# Existing Copilot Rules", copilot_path.read_text(encoding="utf-8"))
+
+            # Idempotent re-run must not duplicate marker block or Claude hook
+            export_harness.export_targets(out_dir, ["codex", "claude-hook"], brief_path=brief_path)
+            self.assertEqual(agents_path.read_text(encoding="utf-8").count("<!-- enamel:start -->"), 1)
+            merged = json.loads(settings_path.read_text(encoding="utf-8"))
+            self.assertEqual(merged["permissions"]["allow"], ["Read"])
+            self.assertEqual(len(merged["hooks"]["PostToolUse"]), 1)
+            hook_entry = merged["hooks"]["PostToolUse"][0]["hooks"][0]
+            self.assertIn("CLAUDE_PROJECT_DIR", hook_entry["command"])
+            self.assertEqual(hook_entry["timeout"], 5)
+
+            # Default generated hook must NEVER leak local absolute machine paths
+            hook_script = out_dir / ".claude" / "hooks" / "enamel_audit_hook.py"
+            hook_src = hook_script.read_text(encoding="utf-8")
+            self.assertNotIn(str(ROOT), hook_src)
+            self.assertIn("EXPLICIT_AUDIT = None", hook_src)
+
+            # CLI missing --from-brief exits cleanly with code 2 (no NameError)
+            p_miss = subprocess.run(
+                [sys.executable, str(ADAPTERS_DIR / "export_harness.py"), "--from-brief", str(out_dir / "missing.md"), "--out", str(out_dir)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p_miss.returncode, 2)
+
+            # Execute hook with ENAMEL_AUDIT_SCRIPT env var, relative file_path, subdirectory cwd, non-dict JSON, and non-UI file
+            sub = out_dir / "src"
+            sub.mkdir()
+            slop_css = sub / "bad.css"
+            slop_css.write_text("h1 { background: linear-gradient(90deg, #a855f7, #06b6d4); -webkit-background-clip: text; }\n", encoding="utf-8")
+            clean_css = sub / "good.css"
+            clean_css.write_text("body { background: #fbf6ec; color: #1e1a17; }\n", encoding="utf-8")
+            py_file = sub / "backend.py"
+            py_file.write_text("x = 1\n", encoding="utf-8")
+
+            env_with_audit = {"PATH": "", "ENAMEL_AUDIT_SCRIPT": str(SCRIPTS_DIR / "audit.py"), "CLAUDE_PROJECT_DIR": str(out_dir)}
+            p_slop = subprocess.run(
+                [sys.executable, str(hook_script)],
+                input=json.dumps({"cwd": str(sub), "tool_input": {"file_path": "src/bad.css"}}),
+                cwd=str(sub),
+                env=env_with_audit,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p_slop.returncode, 0)
+            hook_out = json.loads(p_slop.stdout)
+            self.assertIn("gradient-text", hook_out["hookSpecificOutput"]["additionalContext"])
+
+            p_clean = subprocess.run(
+                [sys.executable, str(hook_script)],
+                input=json.dumps({"cwd": str(out_dir), "tool_input": {"file_path": str(clean_css)}}),
+                env=env_with_audit,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p_clean.returncode, 0)
+            self.assertEqual(p_clean.stdout.strip(), "")
+
+            for bad_payload in ("null", "[]", '"str"', "{broken"):
+                p_bad = subprocess.run(
+                    [sys.executable, str(hook_script)],
+                    input=bad_payload,
+                    env=env_with_audit,
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(p_bad.returncode, 0)
+                self.assertEqual(p_bad.stdout.strip(), "")
+
+            p_py = subprocess.run(
+                [sys.executable, str(hook_script)],
+                input=json.dumps({"cwd": str(out_dir), "tool_input": {"file_path": str(py_file)}}),
+                env=env_with_audit,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(p_py.returncode, 0)
+            self.assertEqual(p_py.stdout.strip(), "")
+
+    def test_readme_screenshots_exist(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        imgs = re.findall(r'src="(docs/screenshots/[^"]+)"', readme)
+        self.assertGreaterEqual(len(imgs), 8)
+        for rel in imgs:
+            self.assertTrue((ROOT / rel).is_file(), f"README image missing: {rel}")
 
 
 if __name__ == "__main__":

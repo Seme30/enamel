@@ -29,10 +29,11 @@ jobs:
       - name: Audit optional native adapter examples (strict native mode)
         run: python3 skills/enamel/scripts/audit.py skills/enamel/adapters/examples/ --mode native --strict
 
-      - name: Smoke-test brief.py, ENAMEL.md memory & multi-platform token compiler
+      - name: Smoke-test brief.py, harness exporter & multi-platform token compiler
         run: |
           python3 skills/enamel/scripts/brief.py "Himalayan alpine cloud tea house" --write /tmp/enamel_ci_brief.md
           python3 skills/enamel/scripts/brief.py --check /tmp/enamel_ci_brief.md
+          python3 skills/enamel/adapters/export_harness.py --targets all --from-brief /tmp/enamel_ci_brief.md --out /tmp/enamel_ci_harness
           python3 skills/enamel/adapters/compile_tokens.py --from-brief /tmp/enamel_ci_brief.md --targets css design-md compose swiftui flutter rn --out /tmp/enamel_ci_from_brief
           python3 skills/enamel/scripts/audit.py /tmp/enamel_ci_from_brief --strict
           for palette in sunlit kiln garden coast dusk astrolabe silt canopy rust fathom cirrus amber; do

@@ -1,8 +1,13 @@
 {
   "name": "enamel",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Unconstrained human-first design philosophy, ENAMEL.md creative brief engine, porcelain glaze optics, de-slop steering workflows, and zero-dependency OKLCH/WCAG/motion/a11y auditor.",
+  "author": {
+    "name": "Arkias"
+  },
   "license": "MIT",
+  "repository": "https://github.com/Seme30/enamel",
+  "homepage": "https://seme30.github.io/enamel/",
   "keywords": [
     "design-system",
     "anti-ai-slop",

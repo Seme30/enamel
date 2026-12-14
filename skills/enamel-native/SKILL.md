@@ -1,6 +1,19 @@
 ---
 name: enamel-native
-description: Optional native mobile adapter lens for the Enamel design system (Jetpack Compose, SwiftUI, Flutter, React Native). Use ONLY when the user is building a native iOS, Android, or cross-platform mobile app and wants Enamel's calm, sunlit daylight surfaces instead of noisy dark neon chrome.
+description: >-
+  Optional native mobile adapter lens for the Enamel design system (Jetpack
+  Compose, SwiftUI, Flutter, React Native). Use ONLY when building or
+  refactoring a native iOS, Android, or cross-platform mobile app screen or
+  exporting mobile theme tokens for calm daylight surfaces without noisy dark
+  neon chrome or top-bar gradients. Do not use for web HTML/CSS, native runtime
+  memory/crash debugging, or backend APIs.
+license: MIT
+compatibility: Zero-dependency native mobile lens; Python 3.10+ stdlib only for optional compile_tokens.py and audit.py --mode native.
+metadata:
+  author: Arkias
+  version: "2.3.0"
+  repository: https://github.com/Seme30/enamel
+  category: mobile-design
 ---
 
 # Enamel Native — Optional Mobile Adapter
@@ -17,11 +30,11 @@ An optional platform adapter for the core `enamel` design system. Use this lens 
    - One dominant primary action per screen; zero subtitle lectures beneath titles or buttons.
 4. **Optionally compile native tokens** only when requested:
    ```bash
-   python3 skills/enamel/adapters/compile_tokens.py --palette sunlit --targets compose swiftui --out ./theme
+   python3 ../enamel/adapters/compile_tokens.py --palette sunlit --targets compose swiftui --out ./theme
    ```
 5. **Audit native files** with:
    ```bash
-   python3 skills/enamel/scripts/audit.py <target> --mode native
+   python3 ../enamel/scripts/audit.py <target> --mode native
    ```
 
 ## Reference Examples

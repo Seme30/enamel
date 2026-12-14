@@ -6,6 +6,13 @@ description: >-
   motivational clutter, or redundant button/card subtitles, writing crisp
   2-word labels and headlines, or choosing grounded single-noun product names.
   Do not use for backend logs, API schemas, or legal contracts.
+license: MIT
+compatibility: Zero-dependency copywriting and naming lens; Python 3.10+ stdlib only for optional audit.py verification.
+metadata:
+  author: Arkias
+  version: "2.3.0"
+  repository: https://github.com/Seme30/enamel
+  category: ux-copywriting
 ---
 
 # Enamel Copy — Start Silent, Earn Every Word
@@ -27,5 +34,5 @@ A focused copywriting and naming lens for `enamel`. Use it whenever an interface
 ## Verification
 
 ```bash
-python3 skills/enamel/scripts/audit.py <target> --mode web
+python3 ../enamel/scripts/audit.py <target> --mode web
 ```

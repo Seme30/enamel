@@ -10,8 +10,13 @@
     {
       "name": "enamel",
       "source": "./",
+      "author": {
+        "name": "Arkias"
+      },
+      "license": "MIT",
+      "repository": "https://github.com/Seme30/enamel",
       "description": "Core Enamel design skill + enamel-web, enamel-polish, enamel-native, and enamel-copy lenses, 12 verified pigment studies, 10 typography pairings, 8 floating navs, brief.py memory engine, and zero-dependency auditor with Craft Score.",
-      "version": "2.2.0"
+      "version": "2.3.0"
     }
   ]
 }

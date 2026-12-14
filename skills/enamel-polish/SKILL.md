@@ -7,6 +7,13 @@ description: >-
   calm down, sculpt, relight, unbox, fix jerky animations, reduced-motion,
   focus-visible, or run desktop/mobile visual QA. Do not use for backend APIs,
   database migrations, DevOps, or non-UI logic bugs.
+license: MIT
+compatibility: Zero-dependency refinement lens; Python 3.10+ stdlib only for optional audit.py Craft Score and baseline deltas.
+metadata:
+  author: Arkias
+  version: "2.3.0"
+  repository: https://github.com/Seme30/enamel
+  category: ui-audit
 ---
 
 # Enamel Polish — Critique, De-Slop & Harden Existing UI
@@ -20,14 +27,14 @@ starting from a blank canvas.
 1. **Snapshot Baseline with Math First:** Run the Enamel auditor to capture a
    baseline **Craft Score** and findings:
    ```bash
-   python3 skills/enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
+   python3 ../enamel/scripts/audit.py <target> --json > /tmp/enamel_before.json
    ```
 2. **Present the 5-Dimension Critique Card** (when asked to critique or review)
    from `../enamel/references/polish.md`, including the **Physical World
    Coherence** check (light angle, shadow tint, motion material, and type voice).
 3. **Load or Create `ENAMEL.md`:** Check if `ENAMEL.md` exists at the repo root.
    If missing, generate persistent project memory with
-   `python3 skills/enamel/scripts/brief.py "<product>" --write ./ENAMEL.md`.
+   `python3 ../enamel/scripts/brief.py "<product>" --write ./ENAMEL.md`.
 4. **Pick 1–2 Surgical Steering Verbs** from `../enamel/references/polish.md`:
    - `deslop` — strip neon gradients, laser glows, `transition: all`, hype pills,
      `// EYEBROW` tags, and bare `Inter`/`Roboto` display fonts.
@@ -45,7 +52,7 @@ starting from a blank canvas.
 5. **Prove Improvement & Visually Verify (Max 2 Passes):**
    - Compare against baseline:
      ```bash
-     python3 skills/enamel/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
+     python3 ../enamel/scripts/audit.py <target> --baseline /tmp/enamel_before.json --strict
      ```
    - Inspect rendered desktop (`1440×900`) and mobile (`390×844`) views for
      zero overlap, zero clipping, and zero horizontal overflow.

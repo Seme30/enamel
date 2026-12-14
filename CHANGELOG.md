@@ -2,6 +2,17 @@
 
 All notable changes to **Enamel** are documented here.
 
+## [2.3.0] — Universal Harness Distribution, Full `agentskills.io` Spec & Lean Packaging
+
+### Added
+- **Full `agentskills.io` Frontmatter Compliance** across all 5 skills (`license`, `compatibility`, `metadata.author`, `metadata.version`, `metadata.repository`, `metadata.category`, plus explicit `Do not use for...` negative boundaries).
+- **Root `AGENTS.md`** for OpenAI Codex, Amp, Goose, and universal repository agent discovery.
+- **Multi-Harness Exporter (`skills/enamel/adapters/export_harness.py`)** generating native rules for Cursor (`.cursor/rules/enamel.mdc`), GitHub Copilot (`.github/copilot-instructions.md`), Windsurf (`.windsurfrules`), Cline (`.clinerules`), Codex (`AGENTS.md`), and a non-blocking **Claude Code `PostToolUse` auto-audit hook** (`.claude/hooks/enamel_audit_hook.py` + safe `.claude/settings.json` merging), optionally synced with `--from-brief ./ENAMEL.md`.
+- **Harness & README Integrity Unit Tests** in `tests/test_enamel.py` verifying all 6 harness outputs, hook execution on UI vs. non-UI files, and README screenshot paths.
+
+### Changed
+- Optimized `docs/assets/` (`6.9M -> 3.5M`) and converted `docs/screenshots/` to crisp `1440px` JPEGs (`4.2M -> 1.1M`), cutting showcase media weight by 58% for faster `npx skills add` installs.
+
 ## [2.2.0] — Craft Depth, Offline Design Intelligence, De-Slop Steering & Automated Verification
 
 ### Added
