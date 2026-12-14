@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Acceptance tests for open GitHub issues on Seme30/enamel.
+
+Each test describes the fixed behavior and fails against today's code, so it is
+marked with @open_issue(n). The PR that fixes issue n removes the decorator; an
+unexpected pass also fails CI, so a fix cannot land with its marker left on.
+
+Run the open-issue tests as plain tests to see why each one fails today:
+    ENAMEL_RUN_OPEN_ISSUES=1 python3 -m unittest tests.test_issues -v
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILLS_DIR = ROOT / "skills"
+ENAMEL_DIR = SKILLS_DIR / "enamel"
+DATA_DIR = ENAMEL_DIR / "data"
+REFS_DIR = ENAMEL_DIR / "references"
+
+sys.path.insert(0, str(ENAMEL_DIR / "scripts"))
+
+import audit  # noqa: E402
+import brief  # noqa: E402
+
+
+def open_issue(number: int):
+    def decorate(fn):
+        fn.enamel_issue = number
+        if os.environ.get("ENAMEL_RUN_OPEN_ISSUES"):
+            return fn
+        return unittest.expectedFailure(fn)
+    return decorate
+
+
+ZERO_SIGNAL_PROMPTS = [
+    "law firm website",
+    "website for a small family law practice: divorce, custody, mediation",
+    "hospital patient portal",
+    "crypto trading terminal",
+    "fitness app landing page",
+    "B2B invoicing dashboard for accountants",
+    "veterinary clinic appointment booking",
+    "city council public meeting notices",
+    "accounting firm homepage",
+    "insurance claims status page",
+    "dental clinic website",
+    "recruiting agency job board",
+]
+
+TRUST_PROMPTS = [
+    "law firm website",
+    "hospital patient portal",
+    "developer docs for a CLI tool",
+    "city council public meeting notices",
+    "insurance claims status page",
+]
+
+NOVELTY_SPACES = {
+    "Sunlit Atelier Table",
+    "Orbital / Constellation Field",
+    "Pinned Spatial Journey",
+    "Pannable Specimen Wall",
+    "Diagonal Ribbon & Horizon Drift",
+}
+
+CRAFT_WORDS = re.compile(r"\b(?:porcelain|kiln|glaze[ds]?|glazing|atelier|ceramics?|pottery|clay)\b", re.I)
+
+OVERUSED_FACES = {"fraunces", "instrument serif", "playfair display", "space grotesk", "syne", "plus jakarta sans"}
+
+
+def oklch(hex_color: str) -> tuple[float, float, float]:
+    h = hex_color.lstrip("#")
+    return audit.rgb_to_oklch(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16))
+
+
+def hue_gap(a: float, b: float) -> float:
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+def first_face(stack: str) -> str:
+    return stack.split(",", 1)[0].strip().strip("\"'").lower()
+
+
+def generic_family(stack: str) -> str:
+    return stack.rsplit(",", 1)[-1].strip().strip("\"'").lower()
+
+
+class _Registries(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.palettes, cls.optics, cls.typography, cls.navigations = brief.load_registries()
+
+    def recommend(self, prompt: str) -> dict:
+        return brief.recommend_brief(prompt, self.palettes, self.optics, self.typography, self.navigations)
+
+
+class TestIssue2ZeroSignalFallback(_Registries):
+    @open_issue(2)
+    def test_zero_signal_prompts_do_not_get_the_sunlit_atelier_preset(self) -> None:
+        for prompt in ZERO_SIGNAL_PROMPTS:
+            with self.subTest(prompt=prompt):
+                b = self.recommend(prompt)
+                preset = (b.get("palette_key"), b.get("typography_key"), b.get("space"))
+                self.assertNotEqual(preset, ("sunlit", "porcelain-editorial", "Sunlit Atelier Table"))
+
+    @open_issue(2)
+    def test_unrelated_prompts_do_not_collapse_to_one_brief(self) -> None:
+        combos = [
+            (b.get("palette_key"), b.get("typography_key"), b.get("space"))
+            for b in map(self.recommend, ZERO_SIGNAL_PROMPTS)
+        ]
+        most_common = max(combos.count(c) for c in combos)
+        self.assertLessEqual(most_common, len(combos) // 3, combos)
+
+
+class TestIssue3PaletteSpread(_Registries):
+    @open_issue(3)
+    def test_some_palettes_have_a_colored_ground(self) -> None:
+        grounds = {k: oklch(p["ground"]) for k, p in self.palettes.items()}
+        colored = [k for k, (L, C, H) in grounds.items() if C >= 0.03]
+        self.assertGreaterEqual(len(colored), 2, {k: round(C, 3) for k, (L, C, H) in grounds.items()})
+
+    @open_issue(3)
+    def test_dark_palette_anchors_span_distinct_hues(self) -> None:
+        hues = {
+            k: oklch(p["anchor"])[2]
+            for k, p in self.palettes.items()
+            if oklch(p["ground"])[0] < 0.35
+        }
+        self.assertGreaterEqual(len(hues), 2)
+        spread = max(hue_gap(a, b) for a in hues.values() for b in hues.values())
+        self.assertGreaterEqual(spread, 60, hues)
+
+    @open_issue(3)
+    def test_accents_are_not_mostly_ochre(self) -> None:
+        ochre = [k for k, p in self.palettes.items() if 50 <= oklch(p["accent"])[2] <= 95]
+        self.assertLessEqual(len(ochre), len(self.palettes) // 2, ochre)
+
+
+class TestIssue4TypographyDefaults(_Registries):
+    @open_issue(4)
+    def test_serif_display_faces_are_at_most_half_the_pairings(self) -> None:
+        serif = [k for k, t in self.typography.items() if generic_family(t["display"]) == "serif"]
+        self.assertLessEqual(len(serif), len(self.typography) // 2, serif)
+
+    @open_issue(4)
+    def test_overused_ai_default_faces_appear_in_at_most_two_pairings(self) -> None:
+        hits = [
+            k for k, t in self.typography.items()
+            if {first_face(t["display"]), first_face(t["body"])} & OVERUSED_FACES
+        ]
+        self.assertLessEqual(len(hits), 2, hits)
+
+    @open_issue(4)
+    def test_auditor_warns_on_overused_display_face_without_a_brief(self) -> None:
+        css = "h1 {\n  font-family: \"Fraunces\", Georgia, serif;\n}\n"
+        findings = audit.scan_text(css, "page.css", ".css", "web")
+        self.assertTrue(
+            any(audit.RULE_SCOPES.get(f.rule) == "type" for f in findings),
+            [f.rule for f in findings],
+        )
+
+
+class TestIssue5ReferenceCopyExamples(unittest.TestCase):
+    FRAGMENT_SLOGAN = re.compile(r"^(?:[A-Z][\w'’-]*(?: [\w'’-]+){0,3}\.)(?: [A-Z][\w'’-]*(?: [\w'’-]+){0,3}\.)+$")
+
+    def human_craft_examples(self) -> list[str]:
+        rows = []
+        for line in (REFS_DIR / "copy.md").read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 4 and cells[2].startswith("`"):
+                rows.extend(re.findall(r"`([^`]+)`", cells[2]))
+        return rows
+
+    @open_issue(5)
+    def test_good_copy_examples_are_not_fragment_slogans(self) -> None:
+        examples = self.human_craft_examples()
+        self.assertTrue(examples)
+        slogans = [e for e in examples if self.FRAGMENT_SLOGAN.match(e)]
+        self.assertEqual(slogans, [])
+
+    @open_issue(5)
+    def test_typography_reference_does_not_teach_italic_tagline_headlines(self) -> None:
+        text = (REFS_DIR / "typography.md").read_text(encoding="utf-8")
+        self.assertNotIn("Italic Breath", text)
+
+    def test_good_copy_examples_pass_the_auditor_copy_rules(self) -> None:
+        examples = self.human_craft_examples()
+        html = "\n".join(f"<p>{e}</p>" for e in examples)
+        findings = audit.scan_text(html, "copy.html", ".html", "web", scopes={"copy"})
+        self.assertEqual([f.rule for f in findings], [])
+
+
+class TestIssue6CraftVocabulary(_Registries):
+    @open_issue(6)
+    def test_non_craft_briefs_do_not_inherit_ceramic_vocabulary(self) -> None:
+        for prompt in TRUST_PROMPTS:
+            with self.subTest(prompt=prompt):
+                md = brief.render_enamel_md(self.recommend(prompt))
+                self.assertEqual(sorted(set(m.lower() for m in CRAFT_WORDS.findall(md))), [])
+
+
+class TestIssue7ConventionalLayouts(_Registries):
+    @open_issue(7)
+    def test_trust_driven_subjects_never_get_novelty_layouts(self) -> None:
+        for prompt in TRUST_PROMPTS:
+            with self.subTest(prompt=prompt):
+                self.assertNotIn(self.recommend(prompt).get("space"), NOVELTY_SPACES)
+
+
+class TestIssue8AuditorGaps(_Registries):
+    @open_issue(8)
+    def test_uppercase_mono_label_above_heading_is_flagged_without_eyebrow_class(self) -> None:
+        html = (
+            "<style>\n"
+            ".marker-km {\n  font-family: \"IBM Plex Mono\", monospace;\n  text-transform: uppercase;\n  font-size: 0.72rem;\n}\n"
+            "</style>\n"
+            "<div class=\"marker\">\n"
+            "  <div class=\"marker-km\">MILEPOST 00</div>\n"
+            "  <h2>Alkali Crust</h2>\n"
+            "</div>\n"
+        )
+        findings = audit.scan_text(html, "page.html", ".html", "web")
+        self.assertTrue(any(audit.RULE_SCOPES.get(f.rule) == "copy" for f in findings), [f.rule for f in findings])
+
+    @open_issue(8)
+    def test_tailwind_default_palette_hex_is_flagged(self) -> None:
+        css = ".cta {\n  background: #1d4ed8;\n  color: #f9fafb;\n}\n"
+        findings = audit.scan_text(css, "page.css", ".css", "web")
+        self.assertTrue(any(audit.RULE_SCOPES.get(f.rule) == "color" for f in findings), [f.rule for f in findings])
+
+    @open_issue(8)
+    def test_brief_contract_does_not_auto_allow_void_black(self) -> None:
+        b = self.recommend("warm kiln pottery desk")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ENAMEL.md"
+            path.write_text(brief.render_enamel_md(b), encoding="utf-8")
+            self.assertNotIn("#000000", audit.load_brief_contract(path)["colors"])
+
+
+class TestIssue10NavigationLabels(_Registries):
+    @open_issue(10)
+    def test_mobile_collapse_never_hides_link_labels_without_aria_label(self) -> None:
+        for key, nav in self.navigations.items():
+            with self.subTest(nav=key):
+                rule = nav.get("mobile_collapse", "")
+                if re.search(r"\bhide\b[^.;]*\blabel", rule, re.I):
+                    self.assertIn("aria-label", rule)
+
+
+class TestIssue11ReleaseHousekeeping(unittest.TestCase):
+    def test_versions_match_across_manifests_skills_and_changelog(self) -> None:
+        plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
+        market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))["plugins"][0]["version"]
+        changelog = re.search(r"^## \[([^\]]+)\]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M).group(1)
+        skills = {
+            p.parent.name: re.search(r'version:\s*"([^"]+)"', p.read_text(encoding="utf-8")).group(1)
+            for p in SKILLS_DIR.glob("*/SKILL.md")
+        }
+        self.assertEqual({plugin, market, changelog, *skills.values()}, {plugin}, skills)
+
+    @open_issue(11)
+    def test_slop_specimen_is_linked_from_the_site_or_readme(self) -> None:
+        linked = any(
+            "slop.html" in (ROOT / f).read_text(encoding="utf-8")
+            for f in ("docs/index.html", "README.md")
+        )
+        self.assertTrue(linked)
+
+
+if __name__ == "__main__":
+    unittest.main()

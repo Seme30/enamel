@@ -30,6 +30,7 @@ Every check must pass with zero external Python packages. Add new verification s
 - `main` is protected: changes land only through pull requests, and the `verify` check (all Python versions) must pass.
 - Open an issue first for anything beyond a small fix, using one of the issue forms.
 - Fill in the PR template checklist and link the issue with `Fixes #<n>`.
+- Open issues with a testable outcome have an acceptance test in `tests/test_issues.py` marked `@open_issue(<n>)`. A fix PR removes that marker; CI fails if a marked test starts passing, so the marker can't be forgotten. See why each one fails today with `ENAMEL_RUN_OPEN_ISSUES=1 python3 -m unittest tests.test_issues -v`.
 
 ## Craft Guidelines
 
