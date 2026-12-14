@@ -155,13 +155,11 @@ class TestIssue2ZeroSignalFallback(_Registries):
 
 
 class TestIssue3PaletteSpread(_Registries):
-    @open_issue(3)
     def test_some_palettes_have_a_colored_ground(self) -> None:
         grounds = {k: oklch(p["ground"]) for k, p in self.palettes.items()}
         colored = [k for k, (L, C, H) in grounds.items() if C >= 0.03]
         self.assertGreaterEqual(len(colored), 2, {k: round(C, 3) for k, (L, C, H) in grounds.items()})
 
-    @open_issue(3)
     def test_dark_palette_anchors_span_distinct_hues(self) -> None:
         hues = {
             k: oklch(p["anchor"])[2]
@@ -172,7 +170,6 @@ class TestIssue3PaletteSpread(_Registries):
         spread = max(hue_gap(a, b) for a in hues.values() for b in hues.values())
         self.assertGreaterEqual(spread, 60, hues)
 
-    @open_issue(3)
     def test_accents_are_not_mostly_ochre(self) -> None:
         ochre = [k for k, p in self.palettes.items() if 50 <= oklch(p["accent"])[2] <= 95]
         self.assertLessEqual(len(ochre), len(self.palettes) // 2, ochre)
